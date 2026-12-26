@@ -1,63 +1,62 @@
 # Effects engine
 
-181 effects and caption styles, written as web pages that are drawn frame by frame. The same second always gives the same picture, so what you see in a still is what you get in the video.
+213 effects, backgrounds, transitions and caption styles, written as web pages that are drawn frame by frame. The same second always gives the same picture, so a still shows exactly what the film will show.
 
-The person in the clip is cut out first. That is how words can sit behind a head and rooms can change behind a person.
+When a filmed clip is used, the person can be cut out of the background. That is how words sit behind a head. The studio cuts out only the frames where an effect needs it, because this is slow work.
 
-## Three steps
+Most people don't need this folder. Use `python studio.py render`, which checks the plan, makes missing cut-outs, draws, mixes the sound and checks the film.
+
+## Files
+
+| File | What it does |
+|---|---|
+| `prep.py` | turns a clip into frames and face positions, and cuts out the person where a plan needs it |
+| `render.mjs` | draws a plan as a film or as pictures |
+| `sheet.mjs`, `gallery.mjs` | pictures of effects, to choose by eye |
+| `preview.mjs`, `preview/` | the preview page in the browser |
+| `catalog.mjs` | writes `effects.json` and `docs/EFFECTS.md` from the effects |
+| `web/engine.js`, `web/kit.js` | the engine and the shared drawing helpers |
+| `web/fx/*.js` | the effects themselves |
+| `effects.json` | every effect with its options and limits; made by `catalog.mjs`, don't edit it |
+| `models/` | cut-out, face and text finder models |
+
+## Use the parts alone
 
 ```bash
-python studio.py prep clip.mp4 work           # frames, cut-out, face position (about 90 s for 8 s of video)
-node fx/render.mjs plan.json stills --still 1.2,3.4      # look first
-node fx/render.mjs plan.json out.mp4                     # then render
+python fx/prep.py clip.mp4 projects/mine/work                          # frames and face positions
+python fx/prep.py --cut projects/mine/work --plan projects/mine/plan.json   # cut-outs this plan needs
+node fx/render.mjs projects/mine/plan.json pictures --still 1.2,3.4
+node fx/render.mjs projects/mine/plan.json out.mp4
 ```
 
-Leave `work` out of the plan to make graphics with no footage.
-
-## The plan
-
-```json
-{
-  "work": "work",
-  "words": "words.json",
-  "duration": 8.0,
-  "audio": "voice.wav",
-  "effects": [
-    {"fx": "grade", "start": 0, "end": 8, "opts": {"look": "clean"}},
-    {"fx": "tight-type", "start": 0.4, "end": 2.6, "opts": {"text": "DON'T|SELL|THE CAR", "pick": "2"}},
-    {"fx": "cap-clean-pop", "start": 2.6, "end": 8, "opts": {"hl": "#ffe23f"}}
-  ]
-}
-```
-
-- Times are seconds. Paths are relative to the plan.
-- `words.json` is `[{"w": "word", "s": 0.4, "e": 0.7}]`. Captions follow it. Put stars around a key word: `*cash*`.
-- `images`: a folder or a picture for effects that show screenshots, posts or photos.
-- No `audio`: the sound of the clip is kept.
-- Options: `--scale 0.5` draft size, `--jobs 4` pages at once, `--still 1,2` pictures only, `--crf 17` quality.
+Use the Python that setup made: `.venv/bin/python`, or `.venv\Scripts\python.exe` on Windows. The plan is explained in [docs/plan-format.md](../docs/plan-format.md). Options of `render.mjs`: `--scale 0.5` for a small picture, `--jobs 4` for the number of pages at once, `--crf 17` for quality, `--gpu on|off`, `--fresh` to draw every part again.
 
 ## Find an effect
 
-`python studio.py effects money` searches by word. The full list with every option is in [docs/EFFECTS.md](../docs/EFFECTS.md).
-
-## Rules that keep it looking good
-
-1. Replace every sample text. The renderer prints `SAMPLE TEXT STILL IN USE` when something is left.
-2. One or two effects for each idea, 1.5 to 4 seconds each. Captions step aside when an effect shows the same words.
-3. Look at stills before every full render. Check the face is clear and the text is spelled right.
-4. `NEEDS A CLIP` means the effect is empty without footage.
+`python studio.py effects money` searches by word. `python studio.py describe NAME` shows one with its options. `python studio.py sheet - out.jpg tight-type,glass-pill` draws them side by side. The full list is in [docs/EFFECTS.md](../docs/EFFECTS.md).
 
 ## Add your own
 
 Add a file in `web/fx/`, or add to one that is there:
 
 ```js
-import {def} from '../engine.js';
+import { def } from '../engine.js';
 import * as K from '../kit.js';
-def('my-title', {cat: 'statement', cue: 'when to use it', desc: 'What it does', opts: {text: 'Hello'}}, c => {
+def('my-title', { cat: 'statement', cue: 'when to use it', desc: 'What it does', opts: { text: 'Hello' } }, (c) => {
   const box = K.el(c.front, K.abs(60, c.y(200), 960) + `font:800 120px/1 ${K.F.mont};color:#fff`, K.esc(c.o.text));
-  return t => K.put(box, {y: K.lerp(80, 0, K.pr(t, 0, .3, 'back')), o: K.pr(t, 0, .1)});
+  return (t) => K.put(box, { y: K.lerp(80, 0, K.pr(t, 0, 0.3, 'back')), o: K.pr(t, 0, 0.1) });
 });
 ```
 
-`c.front` is over the person, `c.behind` is between person and room, `c.y(h)` is a safe height below the chin, `c.person({s, x, y})` moves the cut-out. Never use the clock or plain `Math.random()`: use `t` and `c.r()`, or frames will not match.
+- `c.front` is over the person, `c.behind` is between the person and the room.
+- `c.y(200)` is the top of a 200 pixel high box at a safe height below the chin.
+- `c.person({ s, x, y })` moves the cut-out.
+- Never use the clock or plain `Math.random()`. Use `t` and `c.r()`, or the frames will not match.
+
+Then write the lists again, and look at your effect:
+
+```bash
+node fx/catalog.mjs --write
+python studio.py describe my-title
+python studio.py sheet - my-title.jpg my-title
+```

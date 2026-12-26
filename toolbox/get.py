@@ -2,13 +2,20 @@
 """Download open tools from their own GitHub pages, at the version that was checked.
   get.py                 list them
   get.py NAME [NAME...]  download to toolbox/tools/NAME
+  get.py test [NAME...]  is each downloaded tool whole, is it the checked version, and where does it start?
 Read toolbox/README.md first: it says which tool fits which job, and which ones to be careful with.
 """
+
+import shutil
 import subprocess
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+from core import report  # noqa: E402
+from core.plan import nearest  # noqa: E402
+
 TOOLS = [
     ('vibha-video-effects', 'Vibha-Ramprakash/claude-video-effects', '0d0b3aae07'),
     ('askeditor-video-effects', 'AskEditor/ai-video-editing-skills', 'e20000b262'),
@@ -52,23 +59,69 @@ TOOLS = [
 ]
 
 
+def git(folder, *args):
+    return subprocess.run(['git', '-C', str(folder), *args], capture_output=True, text=True)
+
+
 def fetch(name, repo, commit):
+    """Download one tool. -> what happened, as a check for the report"""
     d = HERE / 'tools' / name
-    if d.exists(): print(name, 'is already in', d); return
+    if d.exists():
+        return look(name, repo, commit)
     d.mkdir(parents=True)
-    git = lambda *a: subprocess.run(['git', '-C', str(d), *a], capture_output=True, text=True)
-    git('init', '-q'); git('remote', 'add', 'origin', f'https://github.com/{repo}.git')
-    full = subprocess.run(['git', '-C', str(d), 'fetch', '-q', '--filter=blob:none', 'origin'], capture_output=True, text=True)
-    if git('checkout', '-q', commit).returncode == 0: print(f'{name}: {d} (checked version {commit})')
-    elif full.returncode == 0 and git('checkout', '-q', 'FETCH_HEAD').returncode == 0: print(f'{name}: {d} (newest version, the checked one is gone)')
-    else: print(f'{name}: could not download. {full.stderr.strip()[:200]}')
+    git(d, 'init', '-q')
+    git(d, 'remote', 'add', 'origin', f'https://github.com/{repo}.git')
+    got = git(d, 'fetch', '-q', '--filter=blob:none', 'origin')
+    if git(d, 'checkout', '-q', commit).returncode and git(d, 'checkout', '-q', 'FETCH_HEAD').returncode:
+        shutil.rmtree(d, ignore_errors=True)  # nothing half done stays behind
+        return dict(name=name, ok=False, value='could not download. ' + got.stderr.strip()[:200])
+    return look(name, repo, commit)
+
+
+def look(name, repo, commit):
+    """Read a downloaded tool without running it: version, where to start, what it needs."""
+    d = HERE / 'tools' / name
+    if not d.exists():
+        return dict(name=name, ok=False, value=f'not downloaded; run: python studio.py toolbox {name}')
+    at = git(d, 'rev-parse', 'HEAD').stdout.strip()
+    if git(d, 'status', '--porcelain').stdout.strip():
+        return dict(
+            name=name, ok=False, value=f'files were changed or lost; delete {d} and download it again'
+        )
+    files = [Path(f) for f in git(d, 'ls-files').stdout.splitlines()]
+    skills = [f for f in files if f.name == 'SKILL.md']
+    readme = next((f for f in files if f.name.lower() == 'readme.md' and len(f.parts) == 1), None)
+    start = skills[0] if len(skills) == 1 else readme or (skills[0] if skills else None)
+    needs = sorted({f.name for f in files if f.name in ('package.json', 'requirements.txt', 'pyproject.toml', 'go.mod')})  # fmt: skip
+    value = ('checked version' if at.startswith(commit) else 'newest version, the checked one is gone') + f', start with {d / start}' * bool(start)  # fmt: skip
+    if len(skills) > 1:
+        value += f', {len(skills)} skills'
+    if needs:
+        value += ', needs ' + ' and '.join(needs)
+    return dict(name=name, ok=bool(start), value=value if start else 'nothing to start from was found')
+
+
+def main():
+    want = sys.argv[1:]
+    known = {t[0]: t for t in TOOLS}
+    if not want or want[0] in ('-h', '--help'):
+        print(__doc__)
+        for name, repo, _ in TOOLS:
+            print(f'  {name:30} https://github.com/{repo}')
+        report.done(tools={name: f'https://github.com/{repo}' for name, repo, _ in TOOLS})
+        return 0
+    job = look if want[0] == 'test' else fetch
+    if want[0] == 'test':
+        want = want[1:] or sorted(p.name for p in (HERE / 'tools').glob('*') if p.is_dir())
+    if not want:
+        raise report.Stop('No tool is downloaded yet', next='python studio.py toolbox NAME')
+    for w in want:
+        if w not in known:
+            near = nearest(w, known)
+            raise report.Stop(f'No tool called "{w}"', next='did you mean: ' + ', '.join(near) if near else 'run it with no name to see the list')  # fmt: skip
+    ok = report.done(checks=[job(*known[w]) for w in want])
+    return 0 if ok else 1
 
 
 if __name__ == '__main__':
-    want = sys.argv[1:]
-    if not want or want[0] in ('-h', '--help'):
-        print(__doc__)
-        for n, r, _ in TOOLS: print(f'  {n:30} https://github.com/{r}')
-    for w in want if want and want[0][0] != '-' else []:
-        t = next((t for t in TOOLS if t[0] == w), None)
-        fetch(*t) if t else print('No tool called', w)
+    report.run(main)

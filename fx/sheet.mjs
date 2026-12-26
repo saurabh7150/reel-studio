@@ -1,14 +1,68 @@
 #!/usr/bin/env node
-// node sheet.mjs workdir|- out.jpg id[@seconds],id... [words.json] : one still per effect, to check by eye ("-" = no footage)
-import fs from 'fs';import os from 'os';import path from 'path';import {execFileSync} from 'child_process';import {fileURLToPath} from 'url';
-const HERE=path.dirname(fileURLToPath(import.meta.url)),[work,out,ids,wordsFile]=process.argv.slice(2);
-if(!ids){console.log('node sheet.mjs workdir|- out.jpg id[@seconds],id... [words.json]');process.exit(1)}
-const D=3,list=ids.split(',').map(x=>x.split('@')),tmp=fs.mkdtempSync(path.join(os.tmpdir(),'sheet-'));
-const words=wordsFile?JSON.parse(fs.readFileSync(wordsFile)):[];
-const plan={...(work==='-'?{}:{work:path.resolve(work)}),duration:list.length*D,effects:list.map((x,i)=>({fx:x[0],start:i*D,end:i*D+D,words}))};
-fs.writeFileSync(path.join(tmp,'plan.json'),JSON.stringify(plan));
-const times=list.map((x,i)=>(i*D+(+x[1]||1.9)).toFixed(2));
-execFileSync('node',[path.join(HERE,'render.mjs'),path.join(tmp,'plan.json'),tmp,'--still',times.join(','),'--scale','.35'],{stdio:['ignore','inherit','inherit']});
-const col=Math.min(8,list.length),place=times.map((_,i)=>`${(i%col)*384}_${(i/col|0)*680}`).join('|');
-execFileSync('ffmpeg',['-v','error','-y',...times.flatMap(t=>['-i',path.join(tmp,`t${t}.jpg`)]),'-filter_complex',times.length>1?times.map((_,i)=>`[${i}]`).join('')+`xstack=inputs=${times.length}:layout=${place}:fill=white`:'null',out]);
-fs.rmSync(tmp,{recursive:true,force:true});console.log(out);
+// One still of each effect you name, on one sheet, to choose by eye.
+//   node sheet.mjs PROJECT/work|- out.jpg id[@seconds],id... [words.json]
+// "-" draws without footage. A whole group can be named too: statement, money, captions, hook ...
+import fs from 'fs';
+import os from 'os';
+import path from 'path';
+import { execFileSync } from 'child_process';
+import { fileURLToPath } from 'url';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const EACH = 3; // seconds given to an effect
+const [work, out, ids, wordsFile] = process.argv.slice(2);
+
+function stop(message) {
+  console.error('STOPPED: ' + message);
+  if (process.env.STUDIO_RESULT)
+    fs.writeFileSync(process.env.STUDIO_RESULT, JSON.stringify({ ok: false, error: message }));
+  process.exit(2);
+}
+if (!ids) stop('usage: studio.py sheet PROJECT/work|- out.jpg effect[@seconds],effect,...');
+
+const known = JSON.parse(fs.readFileSync(path.join(HERE, 'effects.json'), 'utf8'));
+const list = ids.split(',').flatMap((x) => {
+  const [id, at] = x.trim().split('@');
+  if (known.some((e) => e.id === id)) return [{ id, at: +at || 1.9 }];
+  const group = known.filter((e) => e.group === id || e.kind === id);
+  if (!group.length) stop(`No effect or group called "${id}"`);
+  return group.map((e) => ({ id: e.id, at: 1.9 }));
+});
+const words = wordsFile
+  ? JSON.parse(fs.readFileSync(wordsFile, 'utf8'))
+  : 'Yeh *idea* aaj se kaam karega'.split(' ').map((w, i) => ({ w, s: i * 0.3, e: i * 0.3 + 0.27 }));
+
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'sheet-'));
+try {
+  const plan = {
+    ...(work === '-' ? {} : { work: path.resolve(work) }),
+    duration: list.length * EACH,
+    effects: list.map((e, i) => ({ fx: e.id, start: i * EACH, end: (i + 1) * EACH, words })),
+  };
+  fs.writeFileSync(path.join(tmp, 'plan.json'), JSON.stringify(plan));
+  const times = list.map((e, i) => (i * EACH + Math.min(e.at, EACH - 0.05)).toFixed(2));
+  const render = [path.join(HERE, 'render.mjs'), path.join(tmp, 'plan.json'), tmp];
+  execFileSync('node', [...render, '--still', times.join(','), '--scale', '.35'], { stdio: 'inherit' });
+  const across = Math.min(8, list.length);
+  const place = times.map((_, i) => `${(i % across) * 384}_${Math.floor(i / across) * 680}`).join('|');
+  const join =
+    times.map((_, i) => `[${i}]`).join('') + `xstack=inputs=${times.length}:layout=${place}:fill=white`;
+  const inputs = times.flatMap((t) => ['-i', path.join(tmp, `t${t}.jpg`)]);
+  execFileSync('ffmpeg', [
+    '-v',
+    'error',
+    '-y',
+    ...inputs,
+    '-filter_complex',
+    times.length > 1 ? join : 'null',
+    out,
+  ]);
+} finally {
+  fs.rmSync(tmp, { recursive: true, force: true });
+}
+console.log(`${out}: ${list.map((e) => e.id).join(', ')} (left to right, 8 in a row)`);
+if (process.env.STUDIO_RESULT)
+  fs.writeFileSync(
+    process.env.STUDIO_RESULT,
+    JSON.stringify({ ok: true, files: { sheet: out }, order: list.map((e) => e.id) }),
+  );

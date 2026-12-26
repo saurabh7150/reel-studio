@@ -1,0 +1,172 @@
+{
+ "paper": {
+  "for": "cut-paper people, things and places, 12 poses a second",
+  "paper": true,
+  "music": "desi",
+  "caption": ["cap-paper", {}],
+  "cuts": ["paper-rip", "paper-sheets", "paper-strips"],
+  "colors": ["#F5B72E", "#E2412E", "#1F8A84", "#533D76"],
+  "sfx": 0.62
+ },
+ "bold": {
+  "for": "comic yellow and sunset, huge type; offers and loud claims",
+  "music": "upbeat",
+  "caption": ["cap-sticker", {"y": "0.68"}],
+  "cuts": ["cut-bars", "cut-bars", "cut-flash"],
+  "colors": ["#ff3d2e", "#ffd400", "#241a52"],
+  "sfx": 0.55,
+  "backs": [
+   ["bg-halftone", {}],
+   ["bg-gradient", {"color": "#5a0f2e", "color2": "#ff3d2e", "color3": "#ffb020"}],
+   ["bg-sunset", {}],
+   ["bg-halftone", {"color": "#19c3b2", "color2": "#0b3f5c"}]
+  ],
+  "own_words": ["tight-type", "giant-two", "strike-swap", "basic-headline"],
+  "cues": {
+   "open": [
+    ["tight-type", {"text": "$STACK", "pick": "2", "hl": "#ff3d2e", "color": "#1a1024"}]
+   ],
+   "number": [
+    ["payoff-tag", {"text": "$NUM", "label": "$REST", "color": "#ffffff"}],
+    ["milestone-counter", {"to": "$NUM", "label": "$REST", "color": "#ffd400"}]
+   ],
+   "list": [
+    ["rising-checklist", {"items": "$LIST"}],
+    ["fan-deck", {"items": "$LIST", "color": "#ffffff"}]
+   ],
+   "neg": [
+    ["struck-pill", {"text": "$NOT", "lead": ""}],
+    ["stamp-slam", {"text": "$NOTUP", "color": "#d3202b"}]
+   ],
+   "key": [
+    ["stamp-slam", {"text": "$KEY", "color": "#b3123f"}],
+    ["basic-headline", {"text": "$MARKED", "color": "#ff3d2e"}],
+    ["golden-slam", {"text": "$KEY"}]
+   ],
+   "end": [
+    ["basic-headline", {"text": "$MARKED", "color": "#ff3d2e"}]
+   ]
+  },
+  "backs_for": {
+   "neg": [["bg-gradient", {"color": "#241a52", "color2": "#7b4dff", "color3": "#ff3d2e"}]],
+   "list": [
+    ["bg-gradient", {"color": "#5a0f2e", "color2": "#ff3d2e", "color3": "#ffb020"}]
+   ],
+   "key": [
+    ["bg-sunset", {}],
+    ["bg-halftone", {"color": "#19c3b2", "color2": "#0b3f5c"}],
+    ["bg-gradient", {"color": "#241a52", "color2": "#7b4dff", "color3": "#ff7a59"}]
+   ]
+  }
+ },
+ "neon": {
+  "for": "dark grid and glowing lines; apps, data, technology",
+  "music": "bold",
+  "caption": ["cap-caps-key", {"y": "0.63"}],
+  "cuts": ["cut-flash", "cut-iris"],
+  "colors": ["#35f0c0", "#3d7bff"],
+  "sfx": 0.5,
+  "backs": [
+   ["bg-grid", {}],
+   ["bg-gradient", {"color": "#070b1c", "color2": "#1f49d6", "color3": "#0fb6a0"}],
+   ["bg-grid", {"color": "#120a22", "color2": "#a03dff"}]
+  ],
+  "own_words": ["tight-type", "comet-words", "basic-headline", "slot-word"],
+  "cues": {
+   "open": [
+    ["tight-type", {"text": "$TITLE", "pick": "2", "hl": "#35f0c0"}]
+   ],
+   "number": [
+    ["milestone-counter", {"to": "$NUM", "label": "$REST", "color": "#35f0c0"}],
+    ["golden-slam", {"text": "$NUM"}]
+   ],
+   "list": [
+    ["flow-neon", {"items": "$LIST"}],
+    ["flow-glass", {"items": "$LIST"}]
+   ],
+   "neg": [
+    ["struck-pill", {"text": "$NOT", "lead": ""}]
+   ],
+   "key": [
+    ["glass-pill", {"text": "$key", "icon": "$ICON"}],
+    ["tight-type", {"text": "$STACK", "pick": "2", "hl": "#35f0c0"}],
+    ["slot-word", {"text": "$SPIN", "lead": "$BEFORE", "color": "#35f0c0"}]
+   ],
+   "end": [
+    ["glass-pill", {"text": "$key", "icon": "$ICON"}]
+   ]
+  }
+ },
+ "class": {
+  "for": "chalkboard, notebook and blueprint; lessons and how-to",
+  "music": "upbeat",
+  "caption": ["cap-chalk", {"y": "0.68"}],
+  "cuts": ["cut-bars", "cut-iris"],
+  "colors": ["#ffd76a", "#8fd0b5"],
+  "sfx": 0.5,
+  "backs": [
+   ["bg-chalkboard", {}],
+   ["bg-blueprint", {"drawing": "none"}],
+   ["bg-chalkboard", {"color": "#2a3350"}]
+  ],
+  "own_words": ["basic-headline", "whiteboard"],
+  "cues": {
+   "open": [
+    ["basic-headline", {"text": "$MARKED", "color": "#ffd76a"}]
+   ],
+   "number": [
+    ["payoff-tag", {"text": "$NUM", "label": "$REST", "color": "#ffd76a"}]
+   ],
+   "list": [
+    ["flow-sticky", {"items": "$LIST"}],
+    ["flow-steps", {"items": "$LIST", "color": "#ffd76a"}]
+   ],
+   "neg": [
+    ["struck-pill", {"text": "$NOT", "lead": ""}],
+    ["stamp-slam", {"text": "$NOTUP", "color": "#ff8a7a"}]
+   ],
+   "key": [
+    ["glass-pill", {"text": "$key", "icon": "$ICON"}],
+    ["basic-headline", {"text": "$MARKED", "color": "#8fd0b5"}]
+   ],
+   "end": [
+    ["basic-headline", {"text": "$MARKED", "color": "#ffd76a"}]
+   ]
+  }
+ },
+ "luxe": {
+  "for": "spotlight, gold and quiet serif; premium products and stories",
+  "music": "calm",
+  "caption": ["cap-editorial", {"y": "0.68", "hl": "#ffd9a0"}],
+  "cuts": ["cut-iris", "cut-flash"],
+  "colors": ["#ffd9a0", "#c99a4b"],
+  "sfx": 0.4,
+  "backs": [
+   ["bg-spotlight", {}],
+   ["bg-gradient", {"color": "#120d0a", "color2": "#5b3a1c", "color3": "#a8793a"}]
+  ],
+  "own_words": ["serif-close", "basic-headline"],
+  "cues": {
+   "open": [
+    ["serif-close", {"text": "$MARKED"}]
+   ],
+   "number": [
+    ["golden-slam", {"text": "$NUM"}],
+    ["payoff-tag", {"text": "$NUM", "label": "$REST", "color": "#ffd9a0"}]
+   ],
+   "list": [
+    ["rising-checklist", {"items": "$LIST", "color": "#ffd9a0"}]
+   ],
+   "neg": [
+    ["struck-pill", {"text": "$NOT", "lead": ""}]
+   ],
+   "key": [
+    ["glass-pill", {"text": "$key", "icon": "$ICON"}],
+    ["golden-slam", {"text": "$KEY"}]
+   ],
+   "end": [
+    ["serif-close", {"text": "$MARKED"}]
+   ]
+  }
+ }
+}

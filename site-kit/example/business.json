@@ -1,6 +1,143 @@
-{"name":"Asha Dental Care","type":"dental clinic","schema_type":"Dentist","tagline":"Your teeth, explained before they are treated","about":"A made-up clinic that shows what this kit builds. Replace every line with real facts.","look":"calm","url":"https://ashadental.example","phone":"+91 00000 00000","whatsapp":"+91 00000 00000","email":"hello@ashadental.example",
-"address":{"street":"12 Example Road","city":"Pune","region":"Maharashtra","postcode":"411001","country":"IN"},"areas":["Camp","Koregaon Park","Kalyani Nagar"],
-"hours":{"Mon":"10 am - 7 pm","Tue":"10 am - 7 pm","Wed":"10 am - 7 pm","Thu":"10 am - 7 pm","Fri":"10 am - 7 pm","Sat":"10 am - 2 pm","Sun":""},
-"services":[{"name":"Check-up and X-ray","what":"A full look, with the pictures shown to you on a screen.","price":"₹500"},{"name":"Cleaning","what":"Scaling and polishing in one visit of 40 minutes.","price":"₹1,200"},{"name":"Root canal","what":"Usually two visits. You get the full price before we start.","price":"from ₹4,500"},{"name":"Children's teeth","what":"First visit is only a chat and a count of the teeth.","price":"₹400"}],
-"faq":[{"q":"Does a root canal hurt?","a":"The tooth is numbed first, so most people feel pressure, not pain. It can be sore for two or three days after."},{"q":"Can I pay in parts?","a":"Yes, for treatment above ₹5,000 you can pay in three parts."},{"q":"Do you see patients without an appointment?","a":"Yes, if you are in pain. Call first so we can keep a chair free."}],
-"pages":[{"question":"What does a root canal cost in Pune?","answer":"At our clinic it starts at ₹4,500 for a front tooth and includes the X-rays and both visits.","more":["A back tooth has more roots and takes longer, so it costs more. You get the exact price in writing after the X-ray, before any treatment.","A crown is separate and is often needed on a back tooth."]}]}
+{
+ "name": "Asha Dental Care",
+ "type": "dental clinic",
+ "schema_type": "Dentist",
+ "tagline": "Your teeth, explained before they are treated",
+ "about": "A made-up clinic that shows what this kit builds. Replace every line with real facts.",
+ "look": "calm",
+ "url": "https://ashadental.example",
+ "phone": "+91 00000 00000",
+ "whatsapp": "+91 00000 00000",
+ "email": "hello@ashadental.example",
+ "address": {
+  "street": "12 Example Road",
+  "city": "Pune",
+  "region": "Maharashtra",
+  "postcode": "411001",
+  "country": "IN"
+ },
+ "areas": [
+  "Camp",
+  "Koregaon Park",
+  "Kalyani Nagar"
+ ],
+ "hours": {
+  "Mon": "10 am - 7 pm",
+  "Tue": "10 am - 7 pm",
+  "Wed": "10 am - 7 pm",
+  "Thu": "10 am - 7 pm",
+  "Fri": "10 am - 7 pm",
+  "Sat": "10 am - 2 pm",
+  "Sun": ""
+ },
+ "services": [
+  {
+   "name": "Check-up and X-ray",
+   "what": "A full look, with the pictures shown to you on a screen.",
+   "price": "₹500"
+  },
+  {
+   "name": "Cleaning",
+   "what": "Scaling and polishing in one visit of 40 minutes.",
+   "price": "₹1,200"
+  },
+  {
+   "name": "Root canal",
+   "what": "Usually two visits. You get the full price before we start.",
+   "price": "from ₹4,500"
+  },
+  {
+   "name": "Children's teeth",
+   "what": "First visit is only a chat and a count of the teeth.",
+   "price": "₹400"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Does a root canal hurt?",
+   "a": "The tooth is numbed first, so most people feel pressure, not pain. It can be sore for two or three days after."
+  },
+  {
+   "q": "Can I pay in parts?",
+   "a": "Yes, for treatment above ₹5,000 you can pay in three parts."
+  },
+  {
+   "q": "Do you see patients without an appointment?",
+   "a": "Yes, if you are in pain. Call first so we can keep a chair free."
+  }
+ ],
+ "pages": [
+  {
+   "question": "What does a root canal cost in Pune?",
+   "answer": "At our clinic it starts at ₹4,500 for a front tooth and includes the X-rays and both visits.",
+   "more": [
+    "A back tooth has more roots and takes longer, so it costs more. You get the exact price in writing after the X-ray, before any treatment.",
+    "A crown is separate and is often needed on a back tooth."
+   ]
+  }
+ ],
+ "layout": "split",
+ "hindi": {
+  "name": "आशा डेंटल केयर",
+  "type": "दाँतों का क्लिनिक",
+  "tagline": "पहले समझाते हैं, फिर इलाज करते हैं",
+  "about": "यह एक बनाया हुआ क्लिनिक है, जो दिखाता है कि यह किट क्या बनाती है। हर लाइन में असली जानकारी लिखें।",
+  "areas": [
+   "कैंप",
+   "कोरेगाँव पार्क",
+   "कल्याणी नगर"
+  ],
+  "services": [
+   {
+    "name": "जाँच और एक्स-रे",
+    "what": "पूरी जाँच, और तस्वीरें आपको स्क्रीन पर दिखाई जाती हैं।",
+    "price": "₹500"
+   },
+   {
+    "name": "दाँतों की सफ़ाई",
+    "what": "40 मिनट की एक ही विज़िट में सफ़ाई और पॉलिश।",
+    "price": "₹1,200"
+   },
+   {
+    "name": "रूट कैनाल",
+    "what": "आम तौर पर दो विज़िट। शुरू करने से पहले पूरा दाम बताया जाता है।",
+    "price": "₹4,500 से"
+   },
+   {
+    "name": "बच्चों के दाँत",
+    "what": "पहली विज़िट में सिर्फ़ बातचीत और दाँतों की गिनती।",
+    "price": "₹400"
+   }
+  ],
+  "faq": [
+   {
+    "q": "क्या रूट कैनाल में दर्द होता है?",
+    "a": "पहले दाँत सुन्न किया जाता है, इसलिए ज़्यादातर लोगों को दबाव महसूस होता है, दर्द नहीं। बाद में दो-तीन दिन हल्का दर्द रह सकता है।"
+   },
+   {
+    "q": "क्या मैं किस्तों में पैसे दे सकता हूँ?",
+    "a": "हाँ, ₹5,000 से ऊपर के इलाज के लिए तीन किस्तों में दे सकते हैं।"
+   },
+   {
+    "q": "क्या बिना अपॉइंटमेंट के आ सकते हैं?",
+    "a": "हाँ, अगर दर्द है तो आइए। पहले कॉल कर दें, ताकि हम कुर्सी खाली रखें।"
+   }
+  ],
+  "pages": [
+   {
+    "question": "पुणे में रूट कैनाल का खर्च कितना है?",
+    "answer": "हमारे क्लिनिक में आगे के दाँत के लिए ₹4,500 से शुरू होता है। इसमें एक्स-रे और दोनों विज़िट शामिल हैं।",
+    "more": [
+     "पीछे के दाँत में जड़ें ज़्यादा होती हैं और समय ज़्यादा लगता है, इसलिए खर्च भी ज़्यादा है। एक्स-रे के बाद, इलाज से पहले, सही दाम लिखकर दिया जाता है।",
+     "कैप अलग से लगती है और पीछे के दाँत में अक्सर ज़रूरी होती है।"
+    ],
+    "file": "root-canal-kharch-pune"
+   }
+  ],
+  "address": {
+   "street": "12 उदाहरण रोड",
+   "city": "पुणे",
+   "region": "महाराष्ट्र"
+  }
+ }
+}

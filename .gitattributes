@@ -1,0 +1,11 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+*.onnx binary
+*.jpg binary
+*.png binary
+*.mp4 binary
+*.mp3 binary
+*.ogg binary
+*.wav binary
+*.flac binary
+*.npz binary

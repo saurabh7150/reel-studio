@@ -1,0 +1,133 @@
+// What every effect option means, so a person or an AI can fill it in without guessing.
+//   kind   text     words on screen; "|" starts a new line
+//          list     several entries split by "|"; "::" splits an entry in two (label::value)
+//          color    #rrggbb or any CSS colour        colors   several, split by "|"
+//          number   with min and max                 choice   one of `choices`
+//          data     a technical value, see `help`
+//   shown  true when the value appears on screen, so it must be real and is checked against the script
+import { F, ICON } from '../web/kit.js';
+import { MOODS, POSES, WHO } from '../web/people.js';
+import { PROPS } from '../web/props.js';
+
+const text = (help = 'words on screen') => ({ kind: 'text', shown: true, help });
+const list = (help = 'entries split by |') => ({ kind: 'list', shown: true, help });
+const color = (help = 'colour') => ({ kind: 'color', help });
+const number = (min, max, help) => ({ kind: 'number', min, max, help });
+const choice = (choices, help) => ({ kind: 'choice', choices, help });
+const data = (help) => ({ kind: 'data', help });
+const LOOKS = ['clean', 'warm', 'cool', 'moody', 'mono', 'soft', 'film', 'vivid'];
+const FONTS = Object.keys(F);
+const PEOPLE = Object.keys(WHO).join(', '),
+  MOVES = Object.keys(POSES).join(', '),
+  FEEL = Object.keys(MOODS).join(', ');
+const icons = () => choice(Object.keys(ICON), 'picture');
+
+const COMMON = {
+  text: text('words on screen; | starts a new line where the effect has lines'),
+  title: text('heading'),
+  sub: text('small line under the main words'),
+  label: text('small label'),
+  name: text('name or handle shown'),
+  num: text('the number shown'),
+  price: text('the price shown'),
+  items: list(),
+  lead: text('words before the main word'),
+  tag: text('small tag'),
+  cta: text('button words'),
+  reply: text('the answer shown'),
+  clock: text('time shown, hh:mm:ss'),
+  file: text('file name shown'),
+  bar: text('words over the bar'),
+  by: text('source line; use your own page, never a newspaper that did not write it'),
+  me: text('your handle'),
+  month: text('heading of the calendar'),
+  keep: text('the one that stays'),
+  no: text('the other button'),
+  yes: text('the button that is pressed'),
+  left: text('title::line for the left side'),
+  right: text('title::line for the right side'),
+  ticks: list('labels under the graph, split by |'),
+  from: text('start value or place'),
+  to: text('end value or place'),
+  done: text('words when finished'),
+  color: color('main colour'),
+  color2: color('second colour'),
+  color3: color('third colour'),
+  colors: { kind: 'colors', help: 'colours split by |' },
+  accent: color('accent colour'),
+  hl: color('highlight colour'),
+  bg: color('background colour'),
+  ink: color('ink colour'),
+  ink1: color('first ink'),
+  ink2: color('second ink'),
+  paper: color('paper colour'),
+  border: color('border colour'),
+  good: color('colour of the right answer'),
+  top: color('colour at the top'),
+  bottom: color('colour at the bottom'),
+  icon: icons(),
+  side: choice(['left', 'right'], 'side of the screen'),
+  look: choice(LOOKS, 'colour look'),
+  font: choice(FONTS, 'letter style'),
+  fit: choice(['cover', 'contain'], 'fill the frame, or show the whole picture'),
+  size: number(0.4, 2, 'size, 1 is normal'),
+  y: number(0, 1, 'height on screen, 0 top to 1 bottom; empty places it below the face'),
+  x: number(0, 1, 'across the screen, 0 left to 1 right'),
+  words: number(1, 8, 'words shown at a time; empty uses the style'),
+  zoom: number(0.5, 3, 'how close, 1 is the full frame'),
+  push: number(0, 0.3, 'slow extra zoom while it is held'),
+  angle: number(-45, 45, 'tilt in degrees'),
+  amount: number(0, 2, 'strength'),
+  grain: number(0, 1, 'film grain'),
+  vignette: number(0, 1, 'darker corners'),
+  speed: number(0.1, 5, 'speed, 1 is normal'),
+  width: number(2, 60, 'line width in pixels'),
+  steps: number(1, 5, 'how many punches'),
+  count: number(1, 60, 'how many'),
+  pick: number(1, 12, 'which entry is chosen, counted from 1'),
+  r: number(60, 500, 'radius in pixels'),
+  chars: data('letters from dark to light'),
+  before: data('CSS filter for the first look'),
+  spot: data('box to zoom on: left,top,width,height, each 0 to 1'),
+  spots: data('boxes to mark, split by |: left,top,width,height, each 0 to 1'),
+  at: number(0, 60, 'second when it happens'),
+  cast: {
+    kind: 'data',
+    help: `up to 4 people split by |, each who::pose::mood. who: ${PEOPLE}. pose: ${MOVES}. mood: ${FEEL}. Add ::voice to the one whose mouth moves with the voice`,
+  },
+  item: choice(['confetti', ...PROPS], 'what falls'),
+  stop: choice(['yes', 'no'], 'stop in the middle, or drive through'),
+};
+
+/** Where an option means something else in one effect. */
+const SPECIAL = {
+  'paper-things.items': list(`things split by |, each thing or thing::label. Things: ${PROPS.join(', ')}`),
+  'paper-things.colors': {
+    kind: 'colors',
+    help: 'a colour for each thing, split by |; empty keeps their own',
+  },
+  'paper-chart.items': list('bars split by |, each label::number'),
+  'bg-blueprint.drawing': choice(['house', 'none'], 'what draws itself on the paper'),
+  'paper-drive.item': choice(['car', 'bike'], 'what drives'),
+  'paper-title.border': color('sticker edge of the first line'),
+  'select-drag.to': number(0.5, 2, 'size after dragging'),
+  'growth-graph.from': { ...number(0, 1e9, 'first value of the graph'), shown: true },
+  'growth-graph.to': { ...number(0, 1e9, 'last value of the graph'), shown: true },
+  'globe-flight.from': text('place::latitude,longitude'),
+  'globe-flight.to': text('place::latitude,longitude'),
+  'mission-dots.done': { ...number(0, 1000, 'dots filled'), shown: true },
+  'mission-dots.total': { ...number(1, 1000, 'dots in all'), shown: true },
+  'pauses-removed.done': text('word shown when finished'),
+  'calendar-week.pick': text('the entry that is circled; must be one of items'),
+  'paper-window.shape': choice(['circle', 'heart'], 'shape of the hole'),
+  'alarm-clock.y': number(-5, 5, 'height in the 3D scene; empty is automatic'),
+  'pixel-me.size': number(6, 60, 'size of one block in pixels'),
+  'look-picker.items': list('look names split by |'),
+  'system-panels.at': data('seconds when each panel opens, split by |; empty spreads them evenly'),
+};
+
+export function describeOption(effect, key, value) {
+  const known = SPECIAL[`${effect}.${key}`] || COMMON[key];
+  if (!known) throw Error(`Say what the option "${key}" of ${effect} means in fx/lib/options.mjs`);
+  return { ...known, default: String(value ?? '') };
+}

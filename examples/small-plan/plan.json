@@ -1,0 +1,18 @@
+{
+ "duration": 8,
+ "script": "script.txt",
+ "words": [
+  {"w": "Your", "s": 0.2, "e": 0.4}, {"w": "plants", "s": 0.4, "e": 0.8}, {"w": "are", "s": 0.8, "e": 0.9},
+  {"w": "not", "s": 0.9, "e": 1.2}, {"w": "*thirsty.*", "s": 1.2, "e": 1.8},
+  {"w": "Check", "s": 2.4, "e": 2.7}, {"w": "the", "s": 2.7, "e": 2.8}, {"w": "*soil*", "s": 2.8, "e": 3.2},
+  {"w": "with", "s": 3.2, "e": 3.4}, {"w": "one", "s": 3.4, "e": 3.6}, {"w": "finger.", "s": 3.6, "e": 4.1},
+  {"w": "Then", "s": 4.8, "e": 5.0}, {"w": "give", "s": 5.0, "e": 5.2}, {"w": "200", "s": 5.2, "e": 5.8},
+  {"w": "millilitres", "s": 5.8, "e": 6.5}, {"w": "and", "s": 6.5, "e": 6.6}, {"w": "stop.", "s": 6.6, "e": 7.1}
+ ],
+ "effects": [
+  {"fx": "bg-gradient", "start": 0, "end": 8, "opts": {"color": "#0b3f5c", "color2": "#1f8a84", "color3": "#f5b72e"}},
+  {"fx": "tight-type", "start": 0, "end": 2.2, "opts": {"text": "PLANTS ARE|NOT THIRSTY", "pick": "2", "hl": "#f5b72e"}},
+  {"fx": "cap-clean-pop", "start": 2.2, "end": 8, "opts": {"y": "0.68", "hl": "#f5b72e"}},
+  {"fx": "payoff-tag", "on": "200 millilitres", "for": 2.6, "opts": {"text": "200 ml", "label": "then stop"}, "sfx": "ding"}
+ ]
+}

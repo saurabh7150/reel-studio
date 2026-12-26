@@ -4,7 +4,7 @@ Free tools for making and editing short videos, plus marketing tools, with when 
 
 These are other people's tools, free on GitHub. They are not copied into this repository: `python studio.py toolbox NAME` downloads one from its own page, at the version that was checked. For the tools that were closed or paid, this studio has its own versions (see the main README): use those first where they fit.
 
-## For Claude: how to use this file
+## For an AI: how to use this file
 
 1. Find the job in **Pick by job**. Use the first choice, and read only that tool's row.
 2. Install a tool only when a job needs it. Don't install everything.
@@ -20,7 +20,9 @@ python studio.py toolbox                 # the names
 python studio.py toolbox ffmpeg-skill    # goes to toolbox/tools/ffmpeg-skill
 ```
 
-Then tell Claude: "Read toolbox/tools/ffmpeg-skill and use it for this job." Some tools also have their own one-line install in their README.
+`python studio.py toolbox test` says whether each downloaded tool is whole and where it starts.
+
+Then tell your AI: "Read toolbox/tools/ffmpeg-skill and use it for this job." Some tools also have their own one-line install in their README.
 
 **How far these were checked:** ✅ = run on a real talking clip. 👁 = judged from its code, instructions or samples, not run. Everything without a mark is 👁.
 
@@ -42,9 +44,9 @@ Then tell Claude: "Read toolbox/tools/ffmpeg-skill and use it for this job." Som
 | Cut, join, resize, captions, loudness | [ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) | plain ffmpeg | |
 | Edit by hand | [Concat](https://github.com/jub0t/Concat) | | iPhone: no version |
 | Check a video before posting | [AskEditor](https://github.com/AskEditor/ai-video-editing-skills) `qc-check` ✅ | check scripts in [claude-video-editing-skills](https://github.com/justlowys/claude-video-editing-skills) ✅ | |
-| Check a sound mix Claude can't hear | [earshot](https://github.com/Leonxlnx/earshot) `describe` and `timeline` ✅ | | Trusting its guess of what each sound is |
+| Check a sound mix your AI can't hear | [earshot](https://github.com/Leonxlnx/earshot) `describe` and `timeline` ✅ | | Trusting its guess of what each sound is |
 | Sound effects | [earshot](https://github.com/Leonxlnx/earshot) | [lumina-sfx](https://github.com/LuminaBench/lumina-sfx) | |
-| Let Claude watch a video link | [claude-video](https://github.com/bradautomates/claude-video) | | Private videos |
+| Let your AI watch a video link | [claude-video](https://github.com/bradautomates/claude-video) | | Private videos |
 | Instagram hooks, captions, plans | [instagram-agent-skill](https://github.com/Jakeschincariol/instagram-agent-skill) | [marketingskills](https://github.com/coreyhaines31/marketingskills) | |
 | Study a competitor | [reverse-engineer-marketing](https://github.com/dansugc/reverse-engineer-marketing) | [marketingskills](https://github.com/coreyhaines31/marketingskills) | |
 | Check paid ads | [claude-ads](https://github.com/AgriciDaniel/claude-ads) | [boring-marketing-skills](https://github.com/boringmarketer/boring-marketing-skills) | |
@@ -113,14 +115,14 @@ Then tell Claude: "Read toolbox/tools/ffmpeg-skill and use it for this job." Som
 
 ## Test results (24 December 2026)
 
-Run on Linux with 4 CPU cores and no graphics card, on an 8-second vertical clip of a presenter speaking Hindi, and on a finished 88-second reel.
+Run on Linux with 4 CPU cores and no graphics card, on an 8-second vertical clip of a person speaking Hindi, and on a finished 88-second reel.
 
 | Tool | What was run | Result |
 |---|---|---|
-| claude-video-effects | 4 effects: word behind head, spotlight, face brackets, checklist | Works. 37 seconds to render 8 seconds. Clean edges around hair. The checklist card slipped behind her head and hid a word, so keep list items short and check stills |
+| claude-video-effects | 4 effects: word behind head, spotlight, face brackets, checklist | Works. 37 seconds to render 8 seconds. Clean edges around hair. The checklist card slipped behind the head and hid a word, so keep list items short and check stills |
 | AskEditor | Quality check, colour look, word listing | Check took 7 seconds and works. The "moody" look is good but dark. Word listing failed on Hindi |
 | claude-video-editing-skills | Loudness check, frame check, checklist scene template | All work. The template rendered 4 seconds in 33 seconds as a draft. The frame check also flags slow, calm shots, so look before you fix. Style copying not tried |
-| earshot | Describe and timeline of a full mix | Works. Loudness, timing and "music plus a woman speaking" were right. Its names for single sounds are often wrong. Making sounds not tried |
+| earshot | Describe and timeline of a full mix | Works. Loudness, timing and "music plus a voice" were right. Its names for single sounds are often wrong. Making sounds not tried |
 
 If downloads are limited on your machine: set `HF_HUB_DISABLE_XET=1` for earshot's models, and put GSAP from npm in `templates/.cache/gsap-3.14.2.min.js` for claude-video-editing-skills. Set `HYPERFRAMES_NO_TELEMETRY=1` to turn off HyperFrames usage reports.
 

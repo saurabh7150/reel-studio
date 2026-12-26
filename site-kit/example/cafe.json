@@ -1,0 +1,65 @@
+{
+ "name": "Kulhad Corner",
+ "type": "tea and snack cafe",
+ "schema_type": "CafeOrCoffeeShop",
+ "tagline": "Chai at 6 in the morning, samosa until midnight",
+ "about": "A made-up cafe that shows the \"prices\" layout. Replace every line with real facts.",
+ "look": "fresh",
+ "layout": "prices",
+ "url": "https://kulhadcorner.example",
+ "phone": "+91 00000 00000",
+ "whatsapp": "+91 00000 00000",
+ "address": {
+  "street": "4 Example Lane",
+  "city": "Jaipur",
+  "region": "Rajasthan",
+  "postcode": "302001",
+  "country": "IN"
+ },
+ "hours": {
+  "Mon": "6 am - 12 am",
+  "Tue": "6 am - 12 am",
+  "Wed": "6 am - 12 am",
+  "Thu": "6 am - 12 am",
+  "Fri": "6 am - 2 am",
+  "Sat": "6 am - 2 am",
+  "Sun": "8 am - 10 pm"
+ },
+ "services": [
+  {
+   "name": "Kulhad chai",
+   "what": "Ginger or cardamom.",
+   "price": "₹30"
+  },
+  {
+   "name": "Samosa, two pieces",
+   "what": "Fried when you order.",
+   "price": "₹50"
+  },
+  {
+   "name": "Bun maska",
+   "what": "With white butter.",
+   "price": "₹45"
+  },
+  {
+   "name": "Poha",
+   "what": "Until 11 in the morning.",
+   "price": "₹60"
+  },
+  {
+   "name": "Party tray",
+   "what": "40 pieces, ordered a day before.",
+   "price": "₹900"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Do you deliver?",
+   "a": "Within 3 km, for orders above ₹200. Send the order on WhatsApp."
+  },
+  {
+   "q": "Can I book the place?",
+   "a": "Yes, up to 25 people, on weekdays after 3 pm."
+  }
+ ]
+}

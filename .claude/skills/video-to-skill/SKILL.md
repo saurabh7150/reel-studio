@@ -1,6 +1,6 @@
 ---
 name: video-to-skill
-description: Turn a YouTube tutorial, transcript or how-to video into a Claude skill, a step-by-step SOP, a prompt and an agent file, with a quality score. Use for "make a skill from this video" or "write down the steps in this video".
+description: Turn a YouTube tutorial, transcript or how-to video into an AI skill, a step-by-step procedure, a prompt and an agent file, with a quality score. Use for "make a skill from this video" or "write down the steps in this video". Not for a plain summary.
 ---
 
 # Video to skill
@@ -15,4 +15,4 @@ description: Turn a YouTube tutorial, transcript or how-to video into a Claude s
    - Leave out jokes, sponsors and claims about results. Never add a step the video does not show without saying so.
    - Delete `drafted_by`.
 4. `python studio.py skill build projects/NAME` writes SKILL.md, SOP.md, prompt.txt and agent.json and scores it. Fix what it lists until it reaches 80 or more.
-5. `python studio.py skill install projects/NAME` puts it in `.claude/skills`, once the person agrees.
+5. `python studio.py skill install projects/NAME` puts it in `.claude/skills`, once the person agrees. Then run `python core/skills.py`, so other AIs see it too.

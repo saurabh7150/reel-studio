@@ -1,0 +1,6662 @@
+[
+ {
+  "id": "bg-blueprint",
+  "group": "background",
+  "say": "plan, build, property",
+  "does": "Technical drawing paper: fine squares and a house plan that draws itself",
+  "kind": "backdrop",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/l_scenery.js",
+  "options": {
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#1d4e9e"
+   },
+   "drawing": {
+    "kind": "choice",
+    "choices": [
+     "house",
+     "none"
+    ],
+    "help": "what draws itself on the paper",
+    "default": "house"
+   }
+  }
+ },
+ {
+  "id": "bg-chalkboard",
+  "group": "background",
+  "say": "lesson, maths, how to",
+  "does": "A school board with chalk dust, a wooden frame and drawings that appear at the edges",
+  "kind": "backdrop",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/l_scenery.js",
+  "options": {
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#1f4037"
+   }
+  }
+ },
+ {
+  "id": "bg-gradient",
+  "group": "background",
+  "say": "calm, modern",
+  "does": "Large soft clouds of colour drift into each other",
+  "kind": "backdrop",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/l_scenery.js",
+  "options": {
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#241a52"
+   },
+   "color2": {
+    "kind": "color",
+    "help": "second colour",
+    "default": "#7b4dff"
+   },
+   "color3": {
+    "kind": "color",
+    "help": "third colour",
+    "default": "#ff7a59"
+   }
+  }
+ },
+ {
+  "id": "bg-grid",
+  "group": "background",
+  "say": "tech, data, app",
+  "does": "Dark floor of light lines runs toward you under a glow",
+  "kind": "backdrop",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/l_scenery.js",
+  "options": {
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#0a0f1f"
+   },
+   "color2": {
+    "kind": "color",
+    "help": "second colour",
+    "default": "#3d7bff"
+   }
+  }
+ },
+ {
+  "id": "bg-halftone",
+  "group": "background",
+  "say": "loud, comic, offer",
+  "does": "Comic print: rays and dots that swell from one corner",
+  "kind": "backdrop",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/l_scenery.js",
+  "options": {
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffd400"
+   },
+   "color2": {
+    "kind": "color",
+    "help": "second colour",
+    "default": "#ff3d2e"
+   }
+  }
+ },
+ {
+  "id": "bg-notebook",
+  "group": "background",
+  "say": "notes, study, tips",
+  "does": "A ruled page with a red margin, holes and a coffee ring",
+  "kind": "backdrop",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/l_scenery.js",
+  "options": {
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#fbf6e9"
+   },
+   "color2": {
+    "kind": "color",
+    "help": "second colour",
+    "default": "#9cc3e6"
+   }
+  }
+ },
+ {
+  "id": "bg-paper-city",
+  "group": "background",
+  "say": "market, street, business",
+  "does": "A paper street with houses, clouds and a road",
+  "kind": "backdrop",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/k_paper.js",
+  "options": {
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#8CCBE6"
+   },
+   "color2": {
+    "kind": "color",
+    "help": "second colour",
+    "default": "#F4745B"
+   },
+   "push": {
+    "kind": "number",
+    "min": 0,
+    "max": 0.3,
+    "help": "slow extra zoom while it is held",
+    "default": "0.05"
+   }
+  }
+ },
+ {
+  "id": "bg-paper-desk",
+  "group": "background",
+  "say": "steps, how to, list",
+  "does": "A craft table from above: cutting mat, scraps, pencil and scissors",
+  "kind": "backdrop",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/k_paper.js",
+  "options": {
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#C99C66"
+   },
+   "color2": {
+    "kind": "color",
+    "help": "second colour",
+    "default": "#1F8A84"
+   },
+   "push": {
+    "kind": "number",
+    "min": 0,
+    "max": 0.3,
+    "help": "slow extra zoom while it is held",
+    "default": "0.04"
+   }
+  }
+ },
+ {
+  "id": "bg-paper-hills",
+  "group": "background",
+  "say": "village, growth, calm",
+  "does": "Green paper hills with trees under a big sun",
+  "kind": "backdrop",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/k_paper.js",
+  "options": {
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#8CCBE6"
+   },
+   "color2": {
+    "kind": "color",
+    "help": "second colour",
+    "default": "#3F9B57"
+   },
+   "push": {
+    "kind": "number",
+    "min": 0,
+    "max": 0.3,
+    "help": "slow extra zoom while it is held",
+    "default": "0.05"
+   }
+  }
+ },
+ {
+  "id": "bg-paper-night",
+  "group": "background",
+  "say": "story, worry, dream",
+  "does": "Night sky with a moon, stars and sleeping houses",
+  "kind": "backdrop",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/k_paper.js",
+  "options": {
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#2B2350"
+   },
+   "color2": {
+    "kind": "color",
+    "help": "second colour",
+    "default": "#533D76"
+   },
+   "push": {
+    "kind": "number",
+    "min": 0,
+    "max": 0.3,
+    "help": "slow extra zoom while it is held",
+    "default": "0.05"
+   }
+  }
+ },
+ {
+  "id": "bg-paper-rays",
+  "group": "background",
+  "say": "hook, big claim",
+  "does": "Folded paper rays turn slowly behind the scene",
+  "kind": "backdrop",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/k_paper.js",
+  "options": {
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#533D76"
+   },
+   "push": {
+    "kind": "number",
+    "min": 0,
+    "max": 0.3,
+    "help": "slow extra zoom while it is held",
+    "default": "0.05"
+   }
+  }
+ },
+ {
+  "id": "bg-paper-room",
+  "group": "background",
+  "say": "home, family, office",
+  "does": "A paper room with a window, a picture and a plant",
+  "kind": "backdrop",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/k_paper.js",
+  "options": {
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#F2C48D"
+   },
+   "color2": {
+    "kind": "color",
+    "help": "second colour",
+    "default": "#1F8A84"
+   },
+   "push": {
+    "kind": "number",
+    "min": 0,
+    "max": 0.3,
+    "help": "slow extra zoom while it is held",
+    "default": "0.05"
+   }
+  }
+ },
+ {
+  "id": "bg-paper-stage",
+  "group": "background",
+  "say": "reveal, prize, announcement",
+  "does": "A paper theatre: curtains open, lights and a round floor",
+  "kind": "backdrop",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/k_paper.js",
+  "options": {
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#B72F22"
+   },
+   "color2": {
+    "kind": "color",
+    "help": "second colour",
+    "default": "#1F8A84"
+   },
+   "push": {
+    "kind": "number",
+    "min": 0,
+    "max": 0.3,
+    "help": "slow extra zoom while it is held",
+    "default": "0.04"
+   }
+  }
+ },
+ {
+  "id": "bg-spotlight",
+  "group": "background",
+  "say": "premium, reveal, product",
+  "does": "A dark studio with a light cone and floating dust",
+  "kind": "backdrop",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/l_scenery.js",
+  "options": {
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#15161c"
+   },
+   "color2": {
+    "kind": "color",
+    "help": "second colour",
+    "default": "#ffd9a0"
+   }
+  }
+ },
+ {
+  "id": "bg-sunset",
+  "group": "background",
+  "say": "travel, freedom, retro",
+  "does": "A striped sun sinks behind layered hills and a shining sea",
+  "kind": "backdrop",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/l_scenery.js",
+  "options": {
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ff5f6d"
+   },
+   "color2": {
+    "kind": "color",
+    "help": "second colour",
+    "default": "#ffc371"
+   },
+   "color3": {
+    "kind": "color",
+    "help": "third colour",
+    "default": "#2b1b4d"
+   }
+  }
+ },
+ {
+  "id": "grade",
+  "group": "camera",
+  "say": "whole reel",
+  "does": "Colour look: clean, warm, cool, moody, mono, soft, film, vivid. Add grain 0 to 1",
+  "kind": "camera",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/a_words.js",
+  "options": {
+   "look": {
+    "kind": "choice",
+    "choices": [
+     "clean",
+     "warm",
+     "cool",
+     "moody",
+     "mono",
+     "soft",
+     "film",
+     "vivid"
+    ],
+    "help": "colour look",
+    "default": "clean"
+   },
+   "grain": {
+    "kind": "number",
+    "min": 0,
+    "max": 1,
+    "help": "film grain",
+    "default": "0"
+   },
+   "vignette": {
+    "kind": "number",
+    "min": 0,
+    "max": 1,
+    "help": "darker corners",
+    "default": "0"
+   }
+  }
+ },
+ {
+  "id": "zoom-hold",
+  "group": "camera",
+  "say": "on a cut",
+  "does": "Holds a closer framing on the face for a stretch, with a slow push",
+  "kind": "camera",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/a_words.js",
+  "options": {
+   "zoom": {
+    "kind": "number",
+    "min": 0.5,
+    "max": 3,
+    "help": "how close, 1 is the full frame",
+    "default": "1.12"
+   },
+   "push": {
+    "kind": "number",
+    "min": 0,
+    "max": 0.3,
+    "help": "slow extra zoom while it is held",
+    "default": "0.03"
+   }
+  }
+ },
+ {
+  "id": "cap-basic",
+  "group": "captions",
+  "say": "while you talk",
+  "does": "Clean white words, the spoken one brightens",
+  "kind": "caption",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/j_captions.js",
+  "options": {
+   "y": {
+    "kind": "number",
+    "min": 0,
+    "max": 1,
+    "help": "height on screen, 0 top to 1 bottom; empty places it below the face",
+    "default": ""
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffffff"
+   },
+   "hl": {
+    "kind": "color",
+    "help": "highlight colour",
+    "default": "#ffe23f"
+   },
+   "size": {
+    "kind": "number",
+    "min": 0.4,
+    "max": 2,
+    "help": "size, 1 is normal",
+    "default": "1"
+   },
+   "words": {
+    "kind": "number",
+    "min": 1,
+    "max": 8,
+    "help": "words shown at a time; empty uses the style",
+    "default": ""
+   }
+  }
+ },
+ {
+  "id": "cap-block-slide",
+  "group": "captions",
+  "say": "while you talk",
+  "does": "A solid block slides from word to word",
+  "kind": "caption",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/j_captions.js",
+  "options": {
+   "y": {
+    "kind": "number",
+    "min": 0,
+    "max": 1,
+    "help": "height on screen, 0 top to 1 bottom; empty places it below the face",
+    "default": ""
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffffff"
+   },
+   "hl": {
+    "kind": "color",
+    "help": "highlight colour",
+    "default": "#5b5bff"
+   },
+   "size": {
+    "kind": "number",
+    "min": 0.4,
+    "max": 2,
+    "help": "size, 1 is normal",
+    "default": "1"
+   },
+   "words": {
+    "kind": "number",
+    "min": 1,
+    "max": 8,
+    "help": "words shown at a time; empty uses the style",
+    "default": ""
+   }
+  }
+ },
+ {
+  "id": "cap-blue-italic",
+  "group": "captions",
+  "say": "while you talk",
+  "does": "Soft blue italic serif, words drift in",
+  "kind": "caption",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/j_captions.js",
+  "options": {
+   "y": {
+    "kind": "number",
+    "min": 0,
+    "max": 1,
+    "help": "height on screen, 0 top to 1 bottom; empty places it below the face",
+    "default": ""
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#cfe2ff"
+   },
+   "hl": {
+    "kind": "color",
+    "help": "highlight colour",
+    "default": "#6fa8ff"
+   },
+   "size": {
+    "kind": "number",
+    "min": 0.4,
+    "max": 2,
+    "help": "size, 1 is normal",
+    "default": "1"
+   },
+   "words": {
+    "kind": "number",
+    "min": 1,
+    "max": 8,
+    "help": "words shown at a time; empty uses the style",
+    "default": ""
+   }
+  }
+ },
+ {
+  "id": "cap-boil",
+  "group": "captions",
+  "say": "while you talk",
+  "does": "Hand-lettered words that never sit still, redrawn eight times a second",
+  "kind": "caption",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/j_captions.js",
+  "options": {
+   "y": {
+    "kind": "number",
+    "min": 0,
+    "max": 1,
+    "help": "height on screen, 0 top to 1 bottom; empty places it below the face",
+    "default": ""
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffffff"
+   },
+   "hl": {
+    "kind": "color",
+    "help": "highlight colour",
+    "default": "#ff6a3d"
+   },
+   "size": {
+    "kind": "number",
+    "min": 0.4,
+    "max": 2,
+    "help": "size, 1 is normal",
+    "default": "1"
+   },
+   "words": {
+    "kind": "number",
+    "min": 1,
+    "max": 8,
+    "help": "words shown at a time; empty uses the style",
+    "default": ""
+   }
+  }
+ },
+ {
+  "id": "cap-boot",
+  "group": "captions",
+  "say": "while you talk",
+  "does": "Thick chunky letters with a deep stacked shadow that stomp in",
+  "kind": "caption",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/j_captions.js",
+  "options": {
+   "y": {
+    "kind": "number",
+    "min": 0,
+    "max": 1,
+    "help": "height on screen, 0 top to 1 bottom; empty places it below the face",
+    "default": ""
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffffff"
+   },
+   "hl": {
+    "kind": "color",
+    "help": "highlight colour",
+    "default": "#ff7a1a"
+   },
+   "size": {
+    "kind": "number",
+    "min": 0.4,
+    "max": 2,
+    "help": "size, 1 is normal",
+    "default": "1"
+   },
+   "words": {
+    "kind": "number",
+    "min": 1,
+    "max": 8,
+    "help": "words shown at a time; empty uses the style",
+    "default": ""
+   }
+  }
+ },
+ {
+  "id": "cap-bounce",
+  "group": "captions",
+  "say": "while you talk",
+  "does": "Words hop up like a ball as they are said",
+  "kind": "caption",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/j_captions.js",
+  "options": {
+   "y": {
+    "kind": "number",
+    "min": 0,
+    "max": 1,
+    "help": "height on screen, 0 top to 1 bottom; empty places it below the face",
+    "default": ""
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffffff"
+   },
+   "hl": {
+    "kind": "color",
+    "help": "highlight colour",
+    "default": "#7dff6a"
+   },
+   "size": {
+    "kind": "number",
+    "min": 0.4,
+    "max": 2,
+    "help": "size, 1 is normal",
+    "default": "1"
+   },
+   "words": {
+    "kind": "number",
+    "min": 1,
+    "max": 8,
+    "help": "words shown at a time; empty uses the style",
+    "default": ""
+   }
+  }
+ },
+ {
+  "id": "cap-breakup",
+  "group": "captions",
+  "say": "while you talk",
+  "does": "Big words that burst into flying pieces before the next line",
+  "kind": "caption",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/j_captions.js",
+  "options": {
+   "y": {
+    "kind": "number",
+    "min": 0,
+    "max": 1,
+    "help": "height on screen, 0 top to 1 bottom; empty places it below the face",
+    "default": ""
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffffff"
+   },
+   "hl": {
+    "kind": "color",
+    "help": "highlight colour",
+    "default": "#ff3b30"
+   },
+   "size": {
+    "kind": "number",
+    "min": 0.4,
+    "max": 2,
+    "help": "size, 1 is normal",
+    "default": "1"
+   },
+   "words": {
+    "kind": "number",
+    "min": 1,
+    "max": 8,
+    "help": "words shown at a time; empty uses the style",
+    "default": ""
+   }
+  }
+ },
+ {
+  "id": "cap-caps-key",
+  "group": "captions",
+  "say": "while you talk",
+  "does": "Small calm words, the key word in huge capitals on its own line",
+  "kind": "caption",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/j_captions.js",
+  "options": {
+   "y": {
+    "kind": "number",
+    "min": 0,
+    "max": 1,
+    "help": "height on screen, 0 top to 1 bottom; empty places it below the face",
+    "default": ""
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffffff"
+   },
+   "hl": {
+    "kind": "color",
+    "help": "highlight colour",
+    "default": "#ffffff"
+   },
+   "size": {
+    "kind": "number",
+    "min": 0.4,
+    "max": 2,
+    "help": "size, 1 is normal",
+    "default": "1"
+   },
+   "words": {
+    "kind": "number",
+    "min": 1,
+    "max": 8,
+    "help": "words shown at a time; empty uses the style",
+    "default": ""
+   }
+  }
+ },
+ {
+  "id": "cap-chalk",
+  "group": "captions",
+  "say": "while you talk",
+  "does": "Chalk handwriting with dusty edges, scribbled in letter by letter",
+  "kind": "caption",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/j_captions.js",
+  "options": {
+   "y": {
+    "kind": "number",
+    "min": 0,
+    "max": 1,
+    "help": "height on screen, 0 top to 1 bottom; empty places it below the face",
+    "default": ""
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#fdfaf0"
+   },
+   "hl": {
+    "kind": "color",
+    "help": "highlight colour",
+    "default": "#ffd87a"
+   },
+   "size": {
+    "kind": "number",
+    "min": 0.4,
+    "max": 2,
+    "help": "size, 1 is normal",
+    "default": "1"
+   },
+   "words": {
+    "kind": "number",
+    "min": 1,
+    "max": 8,
+    "help": "words shown at a time; empty uses the style",
+    "default": ""
+   }
+  }
+ },
+ {
+  "id": "cap-cheesy",
+  "group": "captions",
+  "say": "while you talk",
+  "does": "Fat rounded yellow letters that wobble like jelly",
+  "kind": "caption",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/j_captions.js",
+  "options": {
+   "y": {
+    "kind": "number",
+    "min": 0,
+    "max": 1,
+    "help": "height on screen, 0 top to 1 bottom; empty places it below the face",
+    "default": ""
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffd21f"
+   },
+   "hl": {
+    "kind": "color",
+    "help": "highlight colour",
+    "default": "#ff6b2c"
+   },
+   "size": {
+    "kind": "number",
+    "min": 0.4,
+    "max": 2,
+    "help": "size, 1 is normal",
+    "default": "1"
+   },
+   "words": {
+    "kind": "number",
+    "min": 1,
+    "max": 8,
+    "help": "words shown at a time; empty uses the style",
+    "default": ""
+   }
+  }
+ },
+ {
+  "id": "cap-classic",
+  "group": "captions",
+  "say": "while you talk",
+  "does": "Film subtitle: two calm lines on a soft black strip",
+  "kind": "caption",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/j_captions.js",
+  "options": {
+   "y": {
+    "kind": "number",
+    "min": 0,
+    "max": 1,
+    "help": "height on screen, 0 top to 1 bottom; empty places it below the face",
+    "default": ""
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffffff"
+   },
+   "hl": {
+    "kind": "color",
+    "help": "highlight colour",
+    "default": "#ffe23f"
+   },
+   "size": {
+    "kind": "number",
+    "min": 0.4,
+    "max": 2,
+    "help": "size, 1 is normal",
+    "default": "1"
+   },
+   "words": {
+    "kind": "number",
+    "min": 1,
+    "max": 8,
+    "help": "words shown at a time; empty uses the style",
+    "default": ""
+   }
+  }
+ },
+ {
+  "id": "cap-clean-pop",
+  "group": "captions",
+  "say": "while you talk",
+  "does": "One or two words at a time, simple crisp pop",
+  "kind": "caption",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/j_captions.js",
+  "options": {
+   "y": {
+    "kind": "number",
+    "min": 0,
+    "max": 1,
+    "help": "height on screen, 0 top to 1 bottom; empty places it below the face",
+    "default": ""
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffffff"
+   },
+   "hl": {
+    "kind": "color",
+    "help": "highlight colour",
+    "default": "#ffe23f"
+   },
+   "size": {
+    "kind": "number",
+    "min": 0.4,
+    "max": 2,
+    "help": "size, 1 is normal",
+    "default": "1"
+   },
+   "words": {
+    "kind": "number",
+    "min": 1,
+    "max": 8,
+    "help": "words shown at a time; empty uses the style",
+    "default": ""
+   }
+  }
+ },
+ {
+  "id": "cap-command",
+  "group": "captions",
+  "say": "while you talk",
+  "does": "A command line types what you say",
+  "kind": "caption",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/j_captions.js",
+  "options": {
+   "y": {
+    "kind": "number",
+    "min": 0,
+    "max": 1,
+    "help": "height on screen, 0 top to 1 bottom; empty places it below the face",
+    "default": ""
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#d8ffe4"
+   },
+   "hl": {
+    "kind": "color",
+    "help": "highlight colour",
+    "default": "#39ff88"
+   },
+   "size": {
+    "kind": "number",
+    "min": 0.4,
+    "max": 2,
+    "help": "size, 1 is normal",
+    "default": "1"
+   },
+   "words": {
+    "kind": "number",
+    "min": 1,
+    "max": 8,
+    "help": "words shown at a time; empty uses the style",
+    "default": ""
+   }
+  }
+ },
+ {
+  "id": "cap-cube-bounce",
+  "group": "captions",
+  "say": "while you talk",
+  "does": "Phrases sit on a turning cube that bounces between faces",
+  "kind": "caption",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/j_captions.js",
+  "options": {
+   "y": {
+    "kind": "number",
+    "min": 0,
+    "max": 1,
+    "help": "height on screen, 0 top to 1 bottom; empty places it below the face",
+    "default": ""
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffffff"
+   },
+   "hl": {
+    "kind": "color",
+    "help": "highlight colour",
+    "default": "#ffcf2e"
+   },
+   "size": {
+    "kind": "number",
+    "min": 0.4,
+    "max": 2,
+    "help": "size, 1 is normal",
+    "default": "1"
+   },
+   "words": {
+    "kind": "number",
+    "min": 1,
+    "max": 8,
+    "help": "words shown at a time; empty uses the style",
+    "default": ""
+   }
+  }
+ },
+ {
+  "id": "cap-drum-roll",
+  "group": "captions",
+  "say": "while you talk",
+  "does": "Phrases roll over a drum: last one leaves above, next one arrives below",
+  "kind": "caption",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/j_captions.js",
+  "options": {
+   "y": {
+    "kind": "number",
+    "min": 0,
+    "max": 1,
+    "help": "height on screen, 0 top to 1 bottom; empty places it below the face",
+    "default": ""
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffffff"
+   },
+   "hl": {
+    "kind": "color",
+    "help": "highlight colour",
+    "default": "#ffffff"
+   },
+   "size": {
+    "kind": "number",
+    "min": 0.4,
+    "max": 2,
+    "help": "size, 1 is normal",
+    "default": "1"
+   },
+   "words": {
+    "kind": "number",
+    "min": 1,
+    "max": 8,
+    "help": "words shown at a time; empty uses the style",
+    "default": ""
+   }
+  }
+ },
+ {
+  "id": "cap-editorial",
+  "group": "captions",
+  "say": "while you talk",
+  "does": "Magazine serif, a marker pen swipes behind the key word",
+  "kind": "caption",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/j_captions.js",
+  "options": {
+   "y": {
+    "kind": "number",
+    "min": 0,
+    "max": 1,
+    "help": "height on screen, 0 top to 1 bottom; empty places it below the face",
+    "default": ""
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffffff"
+   },
+   "hl": {
+    "kind": "color",
+    "help": "highlight colour",
+    "default": "#ffe44d"
+   },
+   "size": {
+    "kind": "number",
+    "min": 0.4,
+    "max": 2,
+    "help": "size, 1 is normal",
+    "default": "1"
+   },
+   "words": {
+    "kind": "number",
+    "min": 1,
+    "max": 8,
+    "help": "words shown at a time; empty uses the style",
+    "default": ""
+   }
+  }
+ },
+ {
+  "id": "cap-extrude",
+  "group": "captions",
+  "say": "while you talk",
+  "does": "3D extruded capitals that swing into place",
+  "kind": "caption",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/j_captions.js",
+  "options": {
+   "y": {
+    "kind": "number",
+    "min": 0,
+    "max": 1,
+    "help": "height on screen, 0 top to 1 bottom; empty places it below the face",
+    "default": ""
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffffff"
+   },
+   "hl": {
+    "kind": "color",
+    "help": "highlight colour",
+    "default": "#ffcf2e"
+   },
+   "size": {
+    "kind": "number",
+    "min": 0.4,
+    "max": 2,
+    "help": "size, 1 is normal",
+    "default": "1"
+   },
+   "words": {
+    "kind": "number",
+    "min": 1,
+    "max": 8,
+    "help": "words shown at a time; empty uses the style",
+    "default": ""
+   }
+  }
+ },
+ {
+  "id": "cap-glass-focus",
+  "group": "captions",
+  "say": "while you talk",
+  "does": "All words are blurred glass; the spoken one comes into focus",
+  "kind": "caption",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/j_captions.js",
+  "options": {
+   "y": {
+    "kind": "number",
+    "min": 0,
+    "max": 1,
+    "help": "height on screen, 0 top to 1 bottom; empty places it below the face",
+    "default": ""
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffffff"
+   },
+   "hl": {
+    "kind": "color",
+    "help": "highlight colour",
+    "default": "#ffe23f"
+   },
+   "size": {
+    "kind": "number",
+    "min": 0.4,
+    "max": 2,
+    "help": "size, 1 is normal",
+    "default": "1"
+   },
+   "words": {
+    "kind": "number",
+    "min": 1,
+    "max": 8,
+    "help": "words shown at a time; empty uses the style",
+    "default": ""
+   }
+  }
+ },
+ {
+  "id": "cap-glass-pill",
+  "group": "captions",
+  "say": "while you talk",
+  "does": "A liquid glass pill that resizes to fit each phrase",
+  "kind": "caption",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/j_captions.js",
+  "options": {
+   "y": {
+    "kind": "number",
+    "min": 0,
+    "max": 1,
+    "help": "height on screen, 0 top to 1 bottom; empty places it below the face",
+    "default": ""
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffffff"
+   },
+   "hl": {
+    "kind": "color",
+    "help": "highlight colour",
+    "default": "#ffe23f"
+   },
+   "size": {
+    "kind": "number",
+    "min": 0.4,
+    "max": 2,
+    "help": "size, 1 is normal",
+    "default": "1"
+   },
+   "words": {
+    "kind": "number",
+    "min": 1,
+    "max": 8,
+    "help": "words shown at a time; empty uses the style",
+    "default": ""
+   }
+  }
+ },
+ {
+  "id": "cap-glow-box",
+  "group": "captions",
+  "say": "while you talk",
+  "does": "The spoken word sits in a glowing box",
+  "kind": "caption",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/j_captions.js",
+  "options": {
+   "y": {
+    "kind": "number",
+    "min": 0,
+    "max": 1,
+    "help": "height on screen, 0 top to 1 bottom; empty places it below the face",
+    "default": ""
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffffff"
+   },
+   "hl": {
+    "kind": "color",
+    "help": "highlight colour",
+    "default": "#a06bff"
+   },
+   "size": {
+    "kind": "number",
+    "min": 0.4,
+    "max": 2,
+    "help": "size, 1 is normal",
+    "default": "1"
+   },
+   "words": {
+    "kind": "number",
+    "min": 1,
+    "max": 8,
+    "help": "words shown at a time; empty uses the style",
+    "default": ""
+   }
+  }
+ },
+ {
+  "id": "cap-gold-chrome",
+  "group": "captions",
+  "say": "while you talk",
+  "does": "Polished gold letters with a moving shine",
+  "kind": "caption",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/j_captions.js",
+  "options": {
+   "y": {
+    "kind": "number",
+    "min": 0,
+    "max": 1,
+    "help": "height on screen, 0 top to 1 bottom; empty places it below the face",
+    "default": ""
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffffff"
+   },
+   "hl": {
+    "kind": "color",
+    "help": "highlight colour",
+    "default": "#ffe23f"
+   },
+   "size": {
+    "kind": "number",
+    "min": 0.4,
+    "max": 2,
+    "help": "size, 1 is normal",
+    "default": "1"
+   },
+   "words": {
+    "kind": "number",
+    "min": 1,
+    "max": 8,
+    "help": "words shown at a time; empty uses the style",
+    "default": ""
+   }
+  }
+ },
+ {
+  "id": "cap-hierarchy",
+  "group": "captions",
+  "say": "while you talk",
+  "does": "Key word big, the rest small, stacked like a poster",
+  "kind": "caption",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/j_captions.js",
+  "options": {
+   "y": {
+    "kind": "number",
+    "min": 0,
+    "max": 1,
+    "help": "height on screen, 0 top to 1 bottom; empty places it below the face",
+    "default": ""
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffe9c4"
+   },
+   "hl": {
+    "kind": "color",
+    "help": "highlight colour",
+    "default": "#ffffff"
+   },
+   "size": {
+    "kind": "number",
+    "min": 0.4,
+    "max": 2,
+    "help": "size, 1 is normal",
+    "default": "1"
+   },
+   "words": {
+    "kind": "number",
+    "min": 1,
+    "max": 8,
+    "help": "words shown at a time; empty uses the style",
+    "default": ""
+   }
+  }
+ },
+ {
+  "id": "cap-hud",
+  "group": "captions",
+  "say": "while you talk",
+  "does": "Lab-style readout: brackets, index numbers and a thin line to the word",
+  "kind": "caption",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/j_captions.js",
+  "options": {
+   "y": {
+    "kind": "number",
+    "min": 0,
+    "max": 1,
+    "help": "height on screen, 0 top to 1 bottom; empty places it below the face",
+    "default": ""
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#eafcff"
+   },
+   "hl": {
+    "kind": "color",
+    "help": "highlight colour",
+    "default": "#7cf0ff"
+   },
+   "size": {
+    "kind": "number",
+    "min": 0.4,
+    "max": 2,
+    "help": "size, 1 is normal",
+    "default": "1"
+   },
+   "words": {
+    "kind": "number",
+    "min": 1,
+    "max": 8,
+    "help": "words shown at a time; empty uses the style",
+    "default": ""
+   }
+  }
+ },
+ {
+  "id": "cap-karaoke",
+  "group": "captions",
+  "say": "while you talk",
+  "does": "A colour fills each word from left to right in time",
+  "kind": "caption",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/j_captions.js",
+  "options": {
+   "y": {
+    "kind": "number",
+    "min": 0,
+    "max": 1,
+    "help": "height on screen, 0 top to 1 bottom; empty places it below the face",
+    "default": ""
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffffff"
+   },
+   "hl": {
+    "kind": "color",
+    "help": "highlight colour",
+    "default": "#ff4f7b"
+   },
+   "size": {
+    "kind": "number",
+    "min": 0.4,
+    "max": 2,
+    "help": "size, 1 is normal",
+    "default": "1"
+   },
+   "words": {
+    "kind": "number",
+    "min": 1,
+    "max": 8,
+    "help": "words shown at a time; empty uses the style",
+    "default": ""
+   }
+  }
+ },
+ {
+  "id": "cap-kinetic",
+  "group": "captions",
+  "say": "while you talk",
+  "does": "Words enter from different sides at different sizes and settle",
+  "kind": "caption",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/j_captions.js",
+  "options": {
+   "y": {
+    "kind": "number",
+    "min": 0,
+    "max": 1,
+    "help": "height on screen, 0 top to 1 bottom; empty places it below the face",
+    "default": ""
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffffff"
+   },
+   "hl": {
+    "kind": "color",
+    "help": "highlight colour",
+    "default": "#ff4a6e"
+   },
+   "size": {
+    "kind": "number",
+    "min": 0.4,
+    "max": 2,
+    "help": "size, 1 is normal",
+    "default": "1"
+   },
+   "words": {
+    "kind": "number",
+    "min": 1,
+    "max": 8,
+    "help": "words shown at a time; empty uses the style",
+    "default": ""
+   }
+  }
+ },
+ {
+  "id": "cap-kinetic-right",
+  "group": "captions",
+  "say": "while you talk",
+  "does": "Right-aligned stack; each word pushes the last one up",
+  "kind": "caption",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/j_captions.js",
+  "options": {
+   "y": {
+    "kind": "number",
+    "min": 0,
+    "max": 1,
+    "help": "height on screen, 0 top to 1 bottom; empty places it below the face",
+    "default": ""
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffffff"
+   },
+   "hl": {
+    "kind": "color",
+    "help": "highlight colour",
+    "default": "#7cf0ff"
+   },
+   "size": {
+    "kind": "number",
+    "min": 0.4,
+    "max": 2,
+    "help": "size, 1 is normal",
+    "default": "1"
+   },
+   "words": {
+    "kind": "number",
+    "min": 1,
+    "max": 8,
+    "help": "words shown at a time; empty uses the style",
+    "default": ""
+   }
+  }
+ },
+ {
+  "id": "cap-mint-box",
+  "group": "captions",
+  "say": "while you talk",
+  "does": "Mint label boxes, one per word, stacked like tags",
+  "kind": "caption",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/j_captions.js",
+  "options": {
+   "y": {
+    "kind": "number",
+    "min": 0,
+    "max": 1,
+    "help": "height on screen, 0 top to 1 bottom; empty places it below the face",
+    "default": ""
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#b6f5d8"
+   },
+   "hl": {
+    "kind": "color",
+    "help": "highlight colour",
+    "default": "#0d3b2e"
+   },
+   "size": {
+    "kind": "number",
+    "min": 0.4,
+    "max": 2,
+    "help": "size, 1 is normal",
+    "default": "1"
+   },
+   "words": {
+    "kind": "number",
+    "min": 1,
+    "max": 8,
+    "help": "words shown at a time; empty uses the style",
+    "default": ""
+   }
+  }
+ },
+ {
+  "id": "cap-neon",
+  "group": "captions",
+  "say": "while you talk",
+  "does": "Neon tube letters flicker on",
+  "kind": "caption",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/j_captions.js",
+  "options": {
+   "y": {
+    "kind": "number",
+    "min": 0,
+    "max": 1,
+    "help": "height on screen, 0 top to 1 bottom; empty places it below the face",
+    "default": ""
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ff5bd1"
+   },
+   "hl": {
+    "kind": "color",
+    "help": "highlight colour",
+    "default": "#5bf0ff"
+   },
+   "size": {
+    "kind": "number",
+    "min": 0.4,
+    "max": 2,
+    "help": "size, 1 is normal",
+    "default": "1"
+   },
+   "words": {
+    "kind": "number",
+    "min": 1,
+    "max": 8,
+    "help": "words shown at a time; empty uses the style",
+    "default": ""
+   }
+  }
+ },
+ {
+  "id": "cap-old-tv",
+  "group": "captions",
+  "say": "while you talk",
+  "does": "Old television text with colour split, scan lines and a roll",
+  "kind": "caption",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/j_captions.js",
+  "options": {
+   "y": {
+    "kind": "number",
+    "min": 0,
+    "max": 1,
+    "help": "height on screen, 0 top to 1 bottom; empty places it below the face",
+    "default": ""
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#f4f7ff"
+   },
+   "hl": {
+    "kind": "color",
+    "help": "highlight colour",
+    "default": "#ffe23f"
+   },
+   "size": {
+    "kind": "number",
+    "min": 0.4,
+    "max": 2,
+    "help": "size, 1 is normal",
+    "default": "1"
+   },
+   "words": {
+    "kind": "number",
+    "min": 1,
+    "max": 8,
+    "help": "words shown at a time; empty uses the style",
+    "default": ""
+   }
+  }
+ },
+ {
+  "id": "cap-outline",
+  "group": "captions",
+  "say": "while you talk",
+  "does": "Heavy white capitals, black outline, the spoken word turns yellow and lifts",
+  "kind": "caption",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/j_captions.js",
+  "options": {
+   "y": {
+    "kind": "number",
+    "min": 0,
+    "max": 1,
+    "help": "height on screen, 0 top to 1 bottom; empty places it below the face",
+    "default": ""
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffffff"
+   },
+   "hl": {
+    "kind": "color",
+    "help": "highlight colour",
+    "default": "#ffe23f"
+   },
+   "size": {
+    "kind": "number",
+    "min": 0.4,
+    "max": 2,
+    "help": "size, 1 is normal",
+    "default": "1"
+   },
+   "words": {
+    "kind": "number",
+    "min": 1,
+    "max": 8,
+    "help": "words shown at a time; empty uses the style",
+    "default": ""
+   }
+  }
+ },
+ {
+  "id": "cap-paper",
+  "group": "captions",
+  "say": "while you talk",
+  "does": "Each word is a little strip of cut paper that lands crooked; the key word is on a coloured strip",
+  "kind": "caption",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/j_captions.js",
+  "options": {
+   "y": {
+    "kind": "number",
+    "min": 0,
+    "max": 1,
+    "help": "height on screen, 0 top to 1 bottom; empty places it below the face",
+    "default": ""
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#1b1530"
+   },
+   "hl": {
+    "kind": "color",
+    "help": "highlight colour",
+    "default": "#e2412e"
+   },
+   "size": {
+    "kind": "number",
+    "min": 0.4,
+    "max": 2,
+    "help": "size, 1 is normal",
+    "default": "1"
+   },
+   "words": {
+    "kind": "number",
+    "min": 1,
+    "max": 8,
+    "help": "words shown at a time; empty uses the style",
+    "default": ""
+   }
+  }
+ },
+ {
+  "id": "cap-paper-plane",
+  "group": "captions",
+  "say": "while you talk",
+  "does": "A paper plane flies along and drops the words behind it",
+  "kind": "caption",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/j_captions.js",
+  "options": {
+   "y": {
+    "kind": "number",
+    "min": 0,
+    "max": 1,
+    "help": "height on screen, 0 top to 1 bottom; empty places it below the face",
+    "default": ""
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffffff"
+   },
+   "hl": {
+    "kind": "color",
+    "help": "highlight colour",
+    "default": "#ffd84a"
+   },
+   "size": {
+    "kind": "number",
+    "min": 0.4,
+    "max": 2,
+    "help": "size, 1 is normal",
+    "default": "1"
+   },
+   "words": {
+    "kind": "number",
+    "min": 1,
+    "max": 8,
+    "help": "words shown at a time; empty uses the style",
+    "default": ""
+   }
+  }
+ },
+ {
+  "id": "cap-phrase-pops",
+  "group": "captions",
+  "say": "while you talk",
+  "does": "The whole phrase pops as one, tilting a different way each time",
+  "kind": "caption",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/j_captions.js",
+  "options": {
+   "y": {
+    "kind": "number",
+    "min": 0,
+    "max": 1,
+    "help": "height on screen, 0 top to 1 bottom; empty places it below the face",
+    "default": ""
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffffff"
+   },
+   "hl": {
+    "kind": "color",
+    "help": "highlight colour",
+    "default": "#ffe23f"
+   },
+   "size": {
+    "kind": "number",
+    "min": 0.4,
+    "max": 2,
+    "help": "size, 1 is normal",
+    "default": "1"
+   },
+   "words": {
+    "kind": "number",
+    "min": 1,
+    "max": 8,
+    "help": "words shown at a time; empty uses the style",
+    "default": ""
+   }
+  }
+ },
+ {
+  "id": "cap-retro-type",
+  "group": "captions",
+  "say": "while you talk",
+  "does": "Typewriter letters on a paper strip with uneven ink",
+  "kind": "caption",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/j_captions.js",
+  "options": {
+   "y": {
+    "kind": "number",
+    "min": 0,
+    "max": 1,
+    "help": "height on screen, 0 top to 1 bottom; empty places it below the face",
+    "default": ""
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#1c1610"
+   },
+   "hl": {
+    "kind": "color",
+    "help": "highlight colour",
+    "default": "#b3261e"
+   },
+   "size": {
+    "kind": "number",
+    "min": 0.4,
+    "max": 2,
+    "help": "size, 1 is normal",
+    "default": "1"
+   },
+   "words": {
+    "kind": "number",
+    "min": 1,
+    "max": 8,
+    "help": "words shown at a time; empty uses the style",
+    "default": ""
+   }
+  }
+ },
+ {
+  "id": "cap-rolodex",
+  "group": "captions",
+  "say": "while you talk",
+  "does": "Each word flips over like a card index",
+  "kind": "caption",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/j_captions.js",
+  "options": {
+   "y": {
+    "kind": "number",
+    "min": 0,
+    "max": 1,
+    "help": "height on screen, 0 top to 1 bottom; empty places it below the face",
+    "default": ""
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffffff"
+   },
+   "hl": {
+    "kind": "color",
+    "help": "highlight colour",
+    "default": "#ffe23f"
+   },
+   "size": {
+    "kind": "number",
+    "min": 0.4,
+    "max": 2,
+    "help": "size, 1 is normal",
+    "default": "1"
+   },
+   "words": {
+    "kind": "number",
+    "min": 1,
+    "max": 8,
+    "help": "words shown at a time; empty uses the style",
+    "default": ""
+   }
+  }
+ },
+ {
+  "id": "cap-scatter",
+  "group": "captions",
+  "say": "while you talk",
+  "does": "Words land in loose places around you, not in a row",
+  "kind": "caption",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/j_captions.js",
+  "options": {
+   "y": {
+    "kind": "number",
+    "min": 0,
+    "max": 1,
+    "help": "height on screen, 0 top to 1 bottom; empty places it below the face",
+    "default": ""
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffffff"
+   },
+   "hl": {
+    "kind": "color",
+    "help": "highlight colour",
+    "default": "#ffe23f"
+   },
+   "size": {
+    "kind": "number",
+    "min": 0.4,
+    "max": 2,
+    "help": "size, 1 is normal",
+    "default": "1"
+   },
+   "words": {
+    "kind": "number",
+    "min": 1,
+    "max": 8,
+    "help": "words shown at a time; empty uses the style",
+    "default": ""
+   }
+  }
+ },
+ {
+  "id": "cap-scrap-bubble",
+  "group": "captions",
+  "say": "while you talk",
+  "does": "Cut-paper speech bubbles with handwriting",
+  "kind": "caption",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/j_captions.js",
+  "options": {
+   "y": {
+    "kind": "number",
+    "min": 0,
+    "max": 1,
+    "help": "height on screen, 0 top to 1 bottom; empty places it below the face",
+    "default": ""
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#fff7dd"
+   },
+   "hl": {
+    "kind": "color",
+    "help": "highlight colour",
+    "default": "#e0412f"
+   },
+   "size": {
+    "kind": "number",
+    "min": 0.4,
+    "max": 2,
+    "help": "size, 1 is normal",
+    "default": "1"
+   },
+   "words": {
+    "kind": "number",
+    "min": 1,
+    "max": 8,
+    "help": "words shown at a time; empty uses the style",
+    "default": ""
+   }
+  }
+ },
+ {
+  "id": "cap-script-hero",
+  "group": "captions",
+  "say": "while you talk",
+  "does": "A flowing script key word with small capitals around it",
+  "kind": "caption",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/j_captions.js",
+  "options": {
+   "y": {
+    "kind": "number",
+    "min": 0,
+    "max": 1,
+    "help": "height on screen, 0 top to 1 bottom; empty places it below the face",
+    "default": ""
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffffff"
+   },
+   "hl": {
+    "kind": "color",
+    "help": "highlight colour",
+    "default": "#ffd9ec"
+   },
+   "size": {
+    "kind": "number",
+    "min": 0.4,
+    "max": 2,
+    "help": "size, 1 is normal",
+    "default": "1"
+   },
+   "words": {
+    "kind": "number",
+    "min": 1,
+    "max": 8,
+    "help": "words shown at a time; empty uses the style",
+    "default": ""
+   }
+  }
+ },
+ {
+  "id": "cap-seam",
+  "group": "captions",
+  "say": "while you talk",
+  "does": "The key word splits along a seam and the rest of the line shows between the halves",
+  "kind": "caption",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/j_captions.js",
+  "options": {
+   "y": {
+    "kind": "number",
+    "min": 0,
+    "max": 1,
+    "help": "height on screen, 0 top to 1 bottom; empty places it below the face",
+    "default": ""
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#17130a"
+   },
+   "hl": {
+    "kind": "color",
+    "help": "highlight colour",
+    "default": "#ffffff"
+   },
+   "size": {
+    "kind": "number",
+    "min": 0.4,
+    "max": 2,
+    "help": "size, 1 is normal",
+    "default": "1"
+   },
+   "words": {
+    "kind": "number",
+    "min": 1,
+    "max": 8,
+    "help": "words shown at a time; empty uses the style",
+    "default": ""
+   }
+  }
+ },
+ {
+  "id": "cap-select-box",
+  "group": "captions",
+  "say": "while you talk",
+  "does": "A design-tool selection box hugs the spoken word",
+  "kind": "caption",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/j_captions.js",
+  "options": {
+   "y": {
+    "kind": "number",
+    "min": 0,
+    "max": 1,
+    "help": "height on screen, 0 top to 1 bottom; empty places it below the face",
+    "default": ""
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffffff"
+   },
+   "hl": {
+    "kind": "color",
+    "help": "highlight colour",
+    "default": "#0d99ff"
+   },
+   "size": {
+    "kind": "number",
+    "min": 0.4,
+    "max": 2,
+    "help": "size, 1 is normal",
+    "default": "1"
+   },
+   "words": {
+    "kind": "number",
+    "min": 1,
+    "max": 8,
+    "help": "words shown at a time; empty uses the style",
+    "default": ""
+   }
+  }
+ },
+ {
+  "id": "cap-serif-hero",
+  "group": "captions",
+  "say": "while you talk",
+  "does": "Large elegant serif, one word glows into the next",
+  "kind": "caption",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/j_captions.js",
+  "options": {
+   "y": {
+    "kind": "number",
+    "min": 0,
+    "max": 1,
+    "help": "height on screen, 0 top to 1 bottom; empty places it below the face",
+    "default": ""
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffffff"
+   },
+   "hl": {
+    "kind": "color",
+    "help": "highlight colour",
+    "default": "#ffe0b0"
+   },
+   "size": {
+    "kind": "number",
+    "min": 0.4,
+    "max": 2,
+    "help": "size, 1 is normal",
+    "default": "1"
+   },
+   "words": {
+    "kind": "number",
+    "min": 1,
+    "max": 8,
+    "help": "words shown at a time; empty uses the style",
+    "default": ""
+   }
+  }
+ },
+ {
+  "id": "cap-smoke",
+  "group": "captions",
+  "say": "while you talk",
+  "does": "Words are solid while you speak, then drift away as smoke",
+  "kind": "caption",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/j_captions.js",
+  "options": {
+   "y": {
+    "kind": "number",
+    "min": 0,
+    "max": 1,
+    "help": "height on screen, 0 top to 1 bottom; empty places it below the face",
+    "default": ""
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffffff"
+   },
+   "hl": {
+    "kind": "color",
+    "help": "highlight colour",
+    "default": "#ffe23f"
+   },
+   "size": {
+    "kind": "number",
+    "min": 0.4,
+    "max": 2,
+    "help": "size, 1 is normal",
+    "default": "1"
+   },
+   "words": {
+    "kind": "number",
+    "min": 1,
+    "max": 8,
+    "help": "words shown at a time; empty uses the style",
+    "default": ""
+   }
+  }
+ },
+ {
+  "id": "cap-sticker",
+  "group": "captions",
+  "say": "while you talk",
+  "does": "Die-cut stickers: white border, colour fill, slapped on",
+  "kind": "caption",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/j_captions.js",
+  "options": {
+   "y": {
+    "kind": "number",
+    "min": 0,
+    "max": 1,
+    "help": "height on screen, 0 top to 1 bottom; empty places it below the face",
+    "default": ""
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#2b6bff"
+   },
+   "hl": {
+    "kind": "color",
+    "help": "highlight colour",
+    "default": "#ff4d8d"
+   },
+   "size": {
+    "kind": "number",
+    "min": 0.4,
+    "max": 2,
+    "help": "size, 1 is normal",
+    "default": "1"
+   },
+   "words": {
+    "kind": "number",
+    "min": 1,
+    "max": 8,
+    "help": "words shown at a time; empty uses the style",
+    "default": ""
+   }
+  }
+ },
+ {
+  "id": "cap-tutorial",
+  "group": "captions",
+  "say": "while you talk",
+  "does": "Clear yellow tutorial text with black outline, easy on any video",
+  "kind": "caption",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/j_captions.js",
+  "options": {
+   "y": {
+    "kind": "number",
+    "min": 0,
+    "max": 1,
+    "help": "height on screen, 0 top to 1 bottom; empty places it below the face",
+    "default": ""
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffe500"
+   },
+   "hl": {
+    "kind": "color",
+    "help": "highlight colour",
+    "default": "#ffe23f"
+   },
+   "size": {
+    "kind": "number",
+    "min": 0.4,
+    "max": 2,
+    "help": "size, 1 is normal",
+    "default": "1"
+   },
+   "words": {
+    "kind": "number",
+    "min": 1,
+    "max": 8,
+    "help": "words shown at a time; empty uses the style",
+    "default": ""
+   }
+  }
+ },
+ {
+  "id": "cap-type-on",
+  "group": "captions",
+  "say": "while you talk",
+  "does": "Letters type on at the speed you speak, with a thin cursor",
+  "kind": "caption",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/j_captions.js",
+  "options": {
+   "y": {
+    "kind": "number",
+    "min": 0,
+    "max": 1,
+    "help": "height on screen, 0 top to 1 bottom; empty places it below the face",
+    "default": ""
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffffff"
+   },
+   "hl": {
+    "kind": "color",
+    "help": "highlight colour",
+    "default": "#ffffff"
+   },
+   "size": {
+    "kind": "number",
+    "min": 0.4,
+    "max": 2,
+    "help": "size, 1 is normal",
+    "default": "1"
+   },
+   "words": {
+    "kind": "number",
+    "min": 1,
+    "max": 8,
+    "help": "words shown at a time; empty uses the style",
+    "default": ""
+   }
+  }
+ },
+ {
+  "id": "cap-underline",
+  "group": "captions",
+  "say": "while you talk",
+  "does": "Quiet words with a hand-drawn underline that follows the key word",
+  "kind": "caption",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/j_captions.js",
+  "options": {
+   "y": {
+    "kind": "number",
+    "min": 0,
+    "max": 1,
+    "help": "height on screen, 0 top to 1 bottom; empty places it below the face",
+    "default": ""
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffffff"
+   },
+   "hl": {
+    "kind": "color",
+    "help": "highlight colour",
+    "default": "#ff5a36"
+   },
+   "size": {
+    "kind": "number",
+    "min": 0.4,
+    "max": 2,
+    "help": "size, 1 is normal",
+    "default": "1"
+   },
+   "words": {
+    "kind": "number",
+    "min": 1,
+    "max": 8,
+    "help": "words shown at a time; empty uses the style",
+    "default": ""
+   }
+  }
+ },
+ {
+  "id": "cap-warm-key",
+  "group": "captions",
+  "say": "while you talk",
+  "does": "Cream words with the key word in warm orange italic",
+  "kind": "caption",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/j_captions.js",
+  "options": {
+   "y": {
+    "kind": "number",
+    "min": 0,
+    "max": 1,
+    "help": "height on screen, 0 top to 1 bottom; empty places it below the face",
+    "default": ""
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#fff3e0"
+   },
+   "hl": {
+    "kind": "color",
+    "help": "highlight colour",
+    "default": "#ff9d5c"
+   },
+   "size": {
+    "kind": "number",
+    "min": 0.4,
+    "max": 2,
+    "help": "size, 1 is normal",
+    "default": "1"
+   },
+   "words": {
+    "kind": "number",
+    "min": 1,
+    "max": 8,
+    "help": "words shown at a time; empty uses the style",
+    "default": ""
+   }
+  }
+ },
+ {
+  "id": "presenter-split",
+  "group": "comparison",
+  "say": "these instead",
+  "does": "You move to the lower half; a full comparison card takes the top",
+  "kind": "graphic",
+  "needs_footage": true,
+  "uses_cutout": false,
+  "file": "fx/web/fx/g_looks.js",
+  "options": {
+   "left": {
+    "kind": "text",
+    "shown": true,
+    "help": "title::line for the left side",
+    "default": "Wait for perfect::Nothing gets made"
+   },
+   "right": {
+    "kind": "text",
+    "shown": true,
+    "help": "title::line for the right side",
+    "default": "Start small::Better every day"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#1fbf75"
+   },
+   "bg": {
+    "kind": "color",
+    "help": "background colour",
+    "default": "#f4f0e6"
+   }
+  }
+ },
+ {
+  "id": "swipe-looks",
+  "group": "comparison",
+  "say": "before, after",
+  "does": "A diagonal wipe sweeps before to after with labels on each side",
+  "kind": "graphic",
+  "needs_footage": true,
+  "uses_cutout": false,
+  "file": "fx/web/fx/g_looks.js",
+  "options": {
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "words on screen; | starts a new line where the effect has lines",
+    "default": "BEFORE|AFTER"
+   },
+   "before": {
+    "kind": "data",
+    "help": "CSS filter for the first look",
+    "default": "grayscale(1) brightness(.82) contrast(.85)"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffffff"
+   }
+  }
+ },
+ {
+  "id": "two-phones",
+  "group": "comparison",
+  "say": "before and after, vs",
+  "does": "Two phones side by side, both playing, with labels",
+  "kind": "graphic",
+  "needs_footage": true,
+  "uses_cutout": false,
+  "file": "fx/web/fx/f_media.js",
+  "options": {
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "words on screen; | starts a new line where the effect has lines",
+    "default": "Before|After"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#28c76f"
+   }
+  }
+ },
+ {
+  "id": "app-stamp",
+  "group": "cta",
+  "say": "app name",
+  "does": "An app-style icon stamps down and leaves its label",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/c_statements.js",
+  "options": {
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "words on screen; | starts a new line where the effect has lines",
+    "default": "Your app"
+   },
+   "icon": {
+    "kind": "choice",
+    "choices": [
+     "check",
+     "x",
+     "heart",
+     "bell",
+     "play",
+     "folder",
+     "doc",
+     "mic",
+     "star",
+     "spark",
+     "up",
+     "lock",
+     "send",
+     "plus",
+     "eye",
+     "comment",
+     "cal",
+     "gear"
+    ],
+    "help": "picture",
+    "default": "star"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#5b5bff"
+   }
+  }
+ },
+ {
+  "id": "comment-keyword",
+  "group": "cta",
+  "say": "comment X",
+  "does": "Comment bar types your keyword; copies of it bubble up behind you",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": true,
+  "file": "fx/web/fx/d_doodle.js",
+  "options": {
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "words on screen; | starts a new line where the effect has lines",
+    "default": "GUIDE"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#3897f0"
+   }
+  }
+ },
+ {
+  "id": "follow-bell",
+  "group": "cta",
+  "say": "follow",
+  "does": "A cursor taps Follow, it turns to Following and the bell rings",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/d_doodle.js",
+  "options": {
+   "name": {
+    "kind": "text",
+    "shown": true,
+    "help": "name or handle shown",
+    "default": "yourpage"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#0a84ff"
+   },
+   "sub": {
+    "kind": "text",
+    "shown": true,
+    "help": "small line under the main words",
+    "default": "New reel every day"
+   }
+  }
+ },
+ {
+  "id": "library-shelves",
+  "group": "demo",
+  "say": "my library, tools",
+  "does": "Camera glides past three shelves of labelled boxes behind you",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": true,
+  "file": "fx/web/fx/f_media.js",
+  "options": {
+   "items": {
+    "kind": "list",
+    "shown": true,
+    "help": "entries split by |",
+    "default": "Hooks|Sounds|Fonts|Clips|Colours|Cuts"
+   },
+   "title": {
+    "kind": "text",
+    "shown": true,
+    "help": "heading",
+    "default": "the library"
+   }
+  }
+ },
+ {
+  "id": "look-picker",
+  "group": "demo",
+  "say": "choose a style",
+  "does": "Looks slide behind you; a picker in front taps through and your shot changes with it",
+  "kind": "graphic",
+  "needs_footage": true,
+  "uses_cutout": false,
+  "file": "fx/web/fx/f_media.js",
+  "options": {
+   "items": {
+    "kind": "list",
+    "shown": true,
+    "help": "look names split by |",
+    "default": "Natural|Mono|Warm|Night|Pop"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffffff"
+   }
+  }
+ },
+ {
+  "id": "make-of",
+  "group": "demo",
+  "say": "watch it being made",
+  "does": "Your shot builds in layers: wireframe, grey, colour, then finished",
+  "kind": "graphic",
+  "needs_footage": true,
+  "uses_cutout": false,
+  "file": "fx/web/fx/f_media.js",
+  "options": {
+   "items": {
+    "kind": "list",
+    "shown": true,
+    "help": "entries split by |",
+    "default": "sketch|shape|colour|done"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#7cf0ff"
+   }
+  }
+ },
+ {
+  "id": "point-post",
+  "group": "demo",
+  "say": "look at this post",
+  "does": "A post card swings in on the side you point to, beside your face",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/f_media.js",
+  "options": {
+   "side": {
+    "kind": "choice",
+    "choices": [
+     "left",
+     "right"
+    ],
+    "help": "side of the screen",
+    "default": "right"
+   },
+   "name": {
+    "kind": "text",
+    "shown": true,
+    "help": "name or handle shown",
+    "default": "yourpage"
+   },
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "words on screen; | starts a new line where the effect has lines",
+    "default": "saved this for you"
+   }
+  }
+ },
+ {
+  "id": "rec-bezel",
+  "group": "demo",
+  "say": "watch this",
+  "does": "A screen recording plays inside the glass frame with a REC dot and timer",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/f_media.js",
+  "options": {
+   "speed": {
+    "kind": "number",
+    "min": 0.1,
+    "max": 5,
+    "help": "speed, 1 is normal",
+    "default": "1"
+   }
+  }
+ },
+ {
+  "id": "rec-highlight",
+  "group": "demo",
+  "say": "here, then here",
+  "does": "The screen dims and a bright box glides from spot to spot",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/f_media.js",
+  "options": {
+   "spots": {
+    "kind": "data",
+    "help": "boxes to mark, split by |: left,top,width,height, each 0 to 1",
+    "default": ".08,.1,.5,.16|.45,.4,.48,.2|.1,.72,.8,.18"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffde3b"
+   }
+  }
+ },
+ {
+  "id": "rec-zoom",
+  "group": "demo",
+  "say": "zoom in here",
+  "does": "The recording zooms into one spot and a box draws around it with a label",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/f_media.js",
+  "options": {
+   "spot": {
+    "kind": "data",
+    "help": "box to zoom on: left,top,width,height, each 0 to 1",
+    "default": ".3,.42,.44,.16"
+   },
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "words on screen; | starts a new line where the effect has lines",
+    "default": "this part"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ff4d2e"
+   }
+  }
+ },
+ {
+  "id": "shot-bezel",
+  "group": "demo",
+  "say": "this screen",
+  "does": "Your screenshot floats up in a thick glass frame with a light sweep",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/f_media.js",
+  "options": {
+   "fit": {
+    "kind": "choice",
+    "choices": [
+     "cover",
+     "contain"
+    ],
+    "help": "fill the frame, or show the whole picture",
+    "default": "cover"
+   }
+  }
+ },
+ {
+  "id": "sound-desk",
+  "group": "demo",
+  "say": "live, on air",
+  "does": "A broadcast desk: ON AIR light, level meters and your shot on the monitor",
+  "kind": "graphic",
+  "needs_footage": true,
+  "uses_cutout": false,
+  "file": "fx/web/fx/f_media.js",
+  "options": {
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "words on screen; | starts a new line where the effect has lines",
+    "default": "ON AIR"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ff3b30"
+   }
+  }
+ },
+ {
+  "id": "trial-versions",
+  "group": "demo",
+  "say": "test, versions",
+  "does": "One shot splits into four versions; the winner grows and gets a tick",
+  "kind": "graphic",
+  "needs_footage": true,
+  "uses_cutout": false,
+  "file": "fx/web/fx/f_media.js",
+  "options": {
+   "items": {
+    "kind": "list",
+    "shown": true,
+    "help": "entries split by |",
+    "default": "Hook A|Hook B|Hook C|Hook D"
+   },
+   "pick": {
+    "kind": "number",
+    "min": 1,
+    "max": 12,
+    "help": "which entry is chosen, counted from 1",
+    "default": "3"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#2ee58a"
+   }
+  }
+ },
+ {
+  "id": "eye-dropper",
+  "group": "editing",
+  "say": "colour, rang",
+  "does": "A dropper samples a colour from your shot and the whole room takes it",
+  "kind": "graphic",
+  "needs_footage": true,
+  "uses_cutout": true,
+  "file": "fx/web/fx/e_screens.js",
+  "options": {
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ff4f8b"
+   },
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "words on screen; | starts a new line where the effect has lines",
+    "default": ""
+   }
+  }
+ },
+ {
+  "id": "pauses-removed",
+  "group": "editing",
+  "say": "no pauses, bina ruke",
+  "does": "Your sound wave: silent parts turn red, get cut, and the rest slides together",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/h_edit.js",
+  "options": {
+   "label": {
+    "kind": "text",
+    "shown": true,
+    "help": "small label",
+    "default": "pauses"
+   },
+   "done": {
+    "kind": "text",
+    "shown": true,
+    "help": "word shown when finished",
+    "default": "tight"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#2ee5a5"
+   }
+  }
+ },
+ {
+  "id": "select-drag",
+  "group": "editing",
+  "say": "bigger, bada",
+  "does": "You get selected like a design layer; a cursor drags the corner and you grow",
+  "kind": "graphic",
+  "needs_footage": true,
+  "uses_cutout": true,
+  "file": "fx/web/fx/h_edit.js",
+  "options": {
+   "to": {
+    "kind": "number",
+    "min": 0.5,
+    "max": 2,
+    "help": "size after dragging",
+    "default": "1.22"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#0d99ff"
+   },
+   "label": {
+    "kind": "text",
+    "shown": true,
+    "help": "small label",
+    "default": "You"
+   }
+  }
+ },
+ {
+  "id": "timeline-hook",
+  "group": "editing",
+  "say": "edit, first line",
+  "does": "An editor window opens around your shot, clips land on the timeline and play starts",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/h_edit.js",
+  "options": {
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "words on screen; | starts a new line where the effect has lines",
+    "default": "How this was edited"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ff4d4d"
+   }
+  }
+ },
+ {
+  "id": "timeline-split",
+  "group": "editing",
+  "say": "cut here",
+  "does": "A blade cuts your shot in two; the halves slide apart and snap back",
+  "kind": "graphic",
+  "needs_footage": true,
+  "uses_cutout": false,
+  "file": "fx/web/fx/h_edit.js",
+  "options": {
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "words on screen; | starts a new line where the effect has lines",
+    "default": "CUT"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ff4d4d"
+   }
+  }
+ },
+ {
+  "id": "timeline-strip",
+  "group": "editing",
+  "say": "every second counts",
+  "does": "A slim glass timeline under your chin whose playhead follows the real time",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/h_edit.js",
+  "options": {
+   "items": {
+    "kind": "list",
+    "shown": true,
+    "help": "entries split by |",
+    "default": "Hook|Problem|Fix|Ask"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffd23f"
+   }
+  }
+ },
+ {
+  "id": "timeline-tall",
+  "group": "editing",
+  "say": "timeline, editing",
+  "does": "Glowing tracks fill the wall behind you with a big timecode in front",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": true,
+  "file": "fx/web/fx/h_edit.js",
+  "options": {
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "words on screen; | starts a new line where the effect has lines",
+    "default": "THE EDIT"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#7cf0ff"
+   }
+  }
+ },
+ {
+  "id": "wand-edits",
+  "group": "editing",
+  "say": "magic, automatically",
+  "does": "A magic wand waves and edit chips pop out with sparkles",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/d_doodle.js",
+  "options": {
+   "items": {
+    "kind": "list",
+    "shown": true,
+    "help": "entries split by |",
+    "default": "Captions|Zooms|Colour|Music|Cuts"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#a98bff"
+   }
+  }
+ },
+ {
+  "id": "xray-layers",
+  "group": "editing",
+  "say": "how this reel is made",
+  "does": "Your shot tilts in 3D and splits into layers: background, you, text, sound",
+  "kind": "graphic",
+  "needs_footage": true,
+  "uses_cutout": true,
+  "file": "fx/web/fx/g_looks.js",
+  "options": {
+   "items": {
+    "kind": "list",
+    "shown": true,
+    "help": "entries split by |",
+    "default": "background|you|captions|sound"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#8fe9ff"
+   },
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "words on screen; | starts a new line where the effect has lines",
+    "default": "YOUR HOOK"
+   }
+  }
+ },
+ {
+  "id": "comet-words",
+  "group": "emphasis",
+  "say": "key words overhead",
+  "does": "A comet of light sweeps overhead and the words form out of its trail",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": true,
+  "file": "fx/web/fx/i_styles.js",
+  "options": {
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "words on screen; | starts a new line where the effect has lines",
+    "default": "keep it simple"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#9ec5ff"
+   },
+   "color2": {
+    "kind": "color",
+    "help": "second colour",
+    "default": "#ffffff"
+   }
+  }
+ },
+ {
+  "id": "crayon-circle",
+  "group": "emphasis",
+  "say": "this one, yahi",
+  "does": "A crayon writes your word, circles it and adds rays",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/c_statements.js",
+  "options": {
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "words on screen; | starts a new line where the effect has lines",
+    "default": "YAHI!"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ff3d2e"
+   }
+  }
+ },
+ {
+  "id": "doodle-halo",
+  "group": "emphasis",
+  "say": "me, main",
+  "does": "A hand-drawn outline boils around you like a sticker being traced",
+  "kind": "graphic",
+  "needs_footage": true,
+  "uses_cutout": true,
+  "file": "fx/web/fx/d_doodle.js",
+  "options": {
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#fff04d"
+   },
+   "width": {
+    "kind": "number",
+    "min": 2,
+    "max": 60,
+    "help": "line width in pixels",
+    "default": "16"
+   }
+  }
+ },
+ {
+  "id": "doodle-notes",
+  "group": "emphasis",
+  "say": "explaining",
+  "does": "Crown, stars, arrows and underlines draw themselves around you",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/d_doodle.js",
+  "options": {
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "words on screen; | starts a new line where the effect has lines",
+    "default": "boss move"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffffff"
+   },
+   "accent": {
+    "kind": "color",
+    "help": "accent colour",
+    "default": "#ffd52e"
+   }
+  }
+ },
+ {
+  "id": "golden-slam",
+  "group": "emphasis",
+  "say": "the key word",
+  "does": "One big gold word slams in with light rays and sparks",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": true,
+  "file": "fx/web/fx/c_statements.js",
+  "options": {
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "words on screen; | starts a new line where the effect has lines",
+    "default": "FREE"
+   }
+  }
+ },
+ {
+  "id": "handwritten-aside",
+  "group": "emphasis",
+  "say": "by the way, waise",
+  "does": "A handwritten side note with a curly arrow pointing at you",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/c_statements.js",
+  "options": {
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "words on screen; | starts a new line where the effect has lines",
+    "default": "yes, really!"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffffff"
+   },
+   "side": {
+    "kind": "choice",
+    "choices": [
+     "left",
+     "right"
+    ],
+    "help": "side of the screen",
+    "default": "left"
+   }
+  }
+ },
+ {
+  "id": "pause-circle",
+  "group": "emphasis",
+  "say": "look here, yeh dekho",
+  "does": "Freeze frame in black and white; only the circled spot keeps its colour, with a note",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/d_doodle.js",
+  "options": {
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "words on screen; | starts a new line where the effect has lines",
+    "default": "look here"
+   },
+   "x": {
+    "kind": "number",
+    "min": 0,
+    "max": 1,
+    "help": "across the screen, 0 left to 1 right",
+    "default": ".5"
+   },
+   "y": {
+    "kind": "number",
+    "min": 0,
+    "max": 1,
+    "help": "height on screen, 0 top to 1 bottom; empty places it below the face",
+    "default": ".34"
+   },
+   "r": {
+    "kind": "number",
+    "min": 60,
+    "max": 500,
+    "help": "radius in pixels",
+    "default": "230"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffe23b"
+   }
+  }
+ },
+ {
+  "id": "payoff-tag",
+  "group": "emphasis",
+  "say": "the result",
+  "does": "A swing tag on a string drops down with the payoff",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": true,
+  "file": "fx/web/fx/c_statements.js",
+  "options": {
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "words on screen; | starts a new line where the effect has lines",
+    "default": "20 minutes"
+   },
+   "label": {
+    "kind": "text",
+    "shown": true,
+    "help": "small label",
+    "default": "done in"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffde3b"
+   }
+  }
+ },
+ {
+  "id": "punch-zoom",
+  "group": "emphasis",
+  "say": "make a point",
+  "does": "Two fast stepped punches onto your face, then release",
+  "kind": "camera",
+  "needs_footage": true,
+  "uses_cutout": false,
+  "file": "fx/web/fx/g_looks.js",
+  "options": {
+   "zoom": {
+    "kind": "number",
+    "min": 0.5,
+    "max": 3,
+    "help": "how close, 1 is the full frame",
+    "default": "1.42"
+   },
+   "steps": {
+    "kind": "number",
+    "min": 1,
+    "max": 5,
+    "help": "how many punches",
+    "default": "2"
+   }
+  }
+ },
+ {
+  "id": "slot-word",
+  "group": "emphasis",
+  "say": "which one, kaunsa",
+  "does": "Words spin like a slot reel and lock on yours",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/c_statements.js",
+  "options": {
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "words on screen; | starts a new line where the effect has lines",
+    "default": "*CASH*|GOLD|LUCK|TIME|WORK"
+   },
+   "lead": {
+    "kind": "text",
+    "shown": true,
+    "help": "words before the main word",
+    "default": "You need"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffd23f"
+   }
+  }
+ },
+ {
+  "id": "stamp-slam",
+  "group": "emphasis",
+  "say": "approved, rejected, done",
+  "does": "An ink stamp hits with a shake and leaves worn ink",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/c_statements.js",
+  "options": {
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "words on screen; | starts a new line where the effect has lines",
+    "default": "APPROVED"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#13924a"
+   },
+   "angle": {
+    "kind": "number",
+    "min": -45,
+    "max": 45,
+    "help": "tilt in degrees",
+    "default": "-11"
+   }
+  }
+ },
+ {
+  "id": "badge-unlock",
+  "group": "growth",
+  "say": "unlocked, mil gaya",
+  "does": "A locked badge shakes, cracks open with light and turns gold",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/h_edit.js",
+  "options": {
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "words on screen; | starts a new line where the effect has lines",
+    "default": "Unlocked"
+   },
+   "sub": {
+    "kind": "text",
+    "shown": true,
+    "help": "small line under the main words",
+    "default": "New level"
+   },
+   "icon": {
+    "kind": "choice",
+    "choices": [
+     "check",
+     "x",
+     "heart",
+     "bell",
+     "play",
+     "folder",
+     "doc",
+     "mic",
+     "star",
+     "spark",
+     "up",
+     "lock",
+     "send",
+     "plus",
+     "eye",
+     "comment",
+     "cal",
+     "gear"
+    ],
+    "help": "picture",
+    "default": "star"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffc53d"
+   }
+  }
+ },
+ {
+  "id": "graph-peak",
+  "group": "growth",
+  "say": "highest, sabse zyada",
+  "does": "The camera rides the line up and lands on the peak label",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/b_numbers.js",
+  "options": {
+   "to": {
+    "kind": "text",
+    "shown": true,
+    "help": "end value or place",
+    "default": "₹10 lakh"
+   },
+   "label": {
+    "kind": "text",
+    "shown": true,
+    "help": "small label",
+    "default": "highest point"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffcf33"
+   },
+   "bg": {
+    "kind": "color",
+    "help": "background colour",
+    "default": "#0b1020"
+   }
+  }
+ },
+ {
+  "id": "growth-graph",
+  "group": "growth",
+  "say": "from X to Y, badh gaya",
+  "does": "Dark card: line climbs from the first number to the last while the counter runs",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/b_numbers.js",
+  "options": {
+   "from": {
+    "kind": "number",
+    "min": 0,
+    "max": 1000000000,
+    "help": "first value of the graph",
+    "shown": true,
+    "default": "2"
+   },
+   "to": {
+    "kind": "number",
+    "min": 0,
+    "max": 1000000000,
+    "help": "last value of the graph",
+    "shown": true,
+    "default": "14"
+   },
+   "label": {
+    "kind": "text",
+    "shown": true,
+    "help": "small label",
+    "default": "Your label"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#2ee58a"
+   },
+   "ticks": {
+    "kind": "list",
+    "shown": true,
+    "help": "labels under the graph, split by |",
+    "default": "Start|Now"
+   }
+  }
+ },
+ {
+  "id": "frame-break",
+  "group": "hook",
+  "say": "out of the box",
+  "does": "Your shot shrinks into a frame but you stay bigger than it, breaking out of the edge",
+  "kind": "graphic",
+  "needs_footage": true,
+  "uses_cutout": true,
+  "file": "fx/web/fx/g_looks.js",
+  "options": {
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#5b5bff"
+   },
+   "border": {
+    "kind": "color",
+    "help": "border colour",
+    "default": "#ffffff"
+   }
+  }
+ },
+ {
+  "id": "glass-tunnel",
+  "group": "hook",
+  "say": "first two seconds",
+  "does": "You fly out through a tunnel of glass frames into the shot",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/g_looks.js",
+  "options": {
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "words on screen; | starts a new line where the effect has lines",
+    "default": "WAIT"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#9fd0ff"
+   }
+  }
+ },
+ {
+  "id": "paper-headline",
+  "group": "hook",
+  "say": "first line",
+  "does": "Torn paper strips slap down, one line of the hook on each",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/c_statements.js",
+  "options": {
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "words on screen; | starts a new line where the effect has lines",
+    "default": "STOP|doing this|with your money"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#e8352a"
+   }
+  }
+ },
+ {
+  "id": "torn-cover",
+  "group": "hook",
+  "say": "cover, title",
+  "does": "A torn paper block covers the lower half; the title sits on it like a zine cover",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/c_statements.js",
+  "options": {
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "words on screen; | starts a new line where the effect has lines",
+    "default": "The first mistake"
+   },
+   "sub": {
+    "kind": "text",
+    "shown": true,
+    "help": "small line under the main words",
+    "default": "and how to skip it"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#f4ecd8"
+   },
+   "ink": {
+    "kind": "color",
+    "help": "ink colour",
+    "default": "#18130d"
+   }
+  }
+ },
+ {
+  "id": "vertigo",
+  "group": "hook",
+  "say": "wait, kya",
+  "does": "Dolly zoom: you stay the same size while the room rushes away behind you",
+  "kind": "graphic",
+  "needs_footage": true,
+  "uses_cutout": true,
+  "file": "fx/web/fx/g_looks.js",
+  "options": {
+   "amount": {
+    "kind": "number",
+    "min": 0,
+    "max": 2,
+    "help": "strength",
+    "default": "0.55"
+   }
+  }
+ },
+ {
+  "id": "word-hide-reveal",
+  "group": "hook",
+  "say": "secret, raaz",
+  "does": "A torch beam sweeps the dark room and finds the big word hidden behind you",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": true,
+  "file": "fx/web/fx/i_styles.js",
+  "options": {
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "words on screen; | starts a new line where the effect has lines",
+    "default": "TRUTH"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffe9b0"
+   }
+  }
+ },
+ {
+  "id": "cutout-collage",
+  "group": "intro",
+  "say": "intro, who I am",
+  "does": "You become a white-edged paper cut-out on bold shapes, with labels around you",
+  "kind": "graphic",
+  "needs_footage": true,
+  "uses_cutout": true,
+  "file": "fx/web/fx/f_media.js",
+  "options": {
+   "items": {
+    "kind": "list",
+    "shown": true,
+    "help": "entries split by |",
+    "default": "planner|music|coffee|home"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ff5b2e"
+   },
+   "color2": {
+    "kind": "color",
+    "help": "second colour",
+    "default": "#ffd23f"
+   }
+  }
+ },
+ {
+  "id": "drop-in",
+  "group": "intro",
+  "say": "intro, entry",
+  "does": "You drop into frame from above with a squash and a dust ring",
+  "kind": "graphic",
+  "needs_footage": true,
+  "uses_cutout": true,
+  "file": "fx/web/fx/c_statements.js",
+  "options": {
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffcf33"
+   }
+  }
+ },
+ {
+  "id": "flower-bloom",
+  "group": "intro",
+  "say": "intro, naya",
+  "does": "Paper flowers bloom in stop motion around you and frame the shot",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/i_styles.js",
+  "options": {
+   "colors": {
+    "kind": "colors",
+    "help": "colours split by |",
+    "default": "#ff5d73|#ffb52e|#ff8fc0|#7a5cff|#ffffff"
+   },
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "words on screen; | starts a new line where the effect has lines",
+    "default": ""
+   }
+  }
+ },
+ {
+  "id": "sky-reveal",
+  "group": "intro",
+  "say": "opening word",
+  "does": "The room opens into sky and an embossed word rises from the horizon",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": true,
+  "file": "fx/web/fx/c_statements.js",
+  "options": {
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "words on screen; | starts a new line where the effect has lines",
+    "default": "NAYA SAAL"
+   },
+   "top": {
+    "kind": "color",
+    "help": "colour at the top",
+    "default": "#0a4bb5"
+   },
+   "bottom": {
+    "kind": "color",
+    "help": "colour at the bottom",
+    "default": "#ffc58a"
+   }
+  }
+ },
+ {
+  "id": "fan-deck",
+  "group": "list",
+  "say": "options, all of them",
+  "does": "A deck of cards fans open under your chin; one lifts out",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/f_media.js",
+  "options": {
+   "items": {
+    "kind": "list",
+    "shown": true,
+    "help": "entries split by |",
+    "default": "Hook|Story|Proof|Offer|Ask"
+   },
+   "pick": {
+    "kind": "number",
+    "min": 1,
+    "max": 12,
+    "help": "which entry is chosen, counted from 1",
+    "default": "2"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffcf33"
+   }
+  }
+ },
+ {
+  "id": "into-folder",
+  "group": "list",
+  "say": "organised, sab ek jagah",
+  "does": "Loose papers and pictures fly into one folder, which closes with a bounce",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/e_screens.js",
+  "options": {
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "words on screen; | starts a new line where the effect has lines",
+    "default": "All my ideas"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#4da3ff"
+   },
+   "count": {
+    "kind": "number",
+    "min": 1,
+    "max": 60,
+    "help": "how many",
+    "default": "14"
+   }
+  }
+ },
+ {
+  "id": "meadow-slab",
+  "group": "list",
+  "say": "here is my list",
+  "does": "A thick glass slab stands in a sunny meadow with your list engraved on it",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/h_edit.js",
+  "options": {
+   "title": {
+    "kind": "text",
+    "shown": true,
+    "help": "heading",
+    "default": "Before you sign"
+   },
+   "items": {
+    "kind": "list",
+    "shown": true,
+    "help": "entries split by |",
+    "default": "Read the rate|Ask about fees|Keep a copy"
+   }
+  }
+ },
+ {
+  "id": "orbit-cards",
+  "group": "list",
+  "say": "everything around me",
+  "does": "Word tiles circle your head on a tilted ring, passing in front and behind",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": true,
+  "file": "fx/web/fx/f_media.js",
+  "options": {
+   "items": {
+    "kind": "list",
+    "shown": true,
+    "help": "entries split by |",
+    "default": "Hook|Light|Sound|Time|Cuts|Offer"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffffff"
+   }
+  }
+ },
+ {
+  "id": "rising-checklist",
+  "group": "list",
+  "say": "first, then, phir",
+  "does": "Glass rows rise one at a time, older ones move up and get ticked",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/h_edit.js",
+  "options": {
+   "items": {
+    "kind": "list",
+    "shown": true,
+    "help": "entries split by |",
+    "default": "Send your idea|Free first draft|Ready the same week"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#3ddc84"
+   }
+  }
+ },
+ {
+  "id": "money-bars-3d",
+  "group": "money",
+  "say": "costs, kharcha",
+  "does": "3D bars rise one by one, each with its cost on top",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/b_numbers.js",
+  "options": {
+   "items": {
+    "kind": "list",
+    "shown": true,
+    "help": "entries split by |",
+    "default": "Rent::₹18,000|Travel::₹6,500|Food::₹9,000|Shopping::₹22,000"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#1fb36a"
+   },
+   "top": {
+    "kind": "color",
+    "help": "colour at the top",
+    "default": "#ff5a3c"
+   }
+  }
+ },
+ {
+  "id": "price-blurred",
+  "group": "money",
+  "say": "price, kitna",
+  "does": "An offer card where the price stays blurred until the beat, then snaps clear",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/b_numbers.js",
+  "options": {
+   "title": {
+    "kind": "text",
+    "shown": true,
+    "help": "heading",
+    "default": "What you get"
+   },
+   "price": {
+    "kind": "text",
+    "shown": true,
+    "help": "the price shown",
+    "default": "₹0"
+   },
+   "items": {
+    "kind": "list",
+    "shown": true,
+    "help": "entries split by |",
+    "default": "First point|Second point|Third point"
+   },
+   "at": {
+    "kind": "number",
+    "min": 0,
+    "max": 60,
+    "help": "second when it happens",
+    "default": "1.4"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ff5a1f"
+   }
+  }
+ },
+ {
+  "id": "backdrop-swap",
+  "group": "mood",
+  "say": "new topic, new room",
+  "does": "A coloured studio backdrop rolls down behind you with a big soft word on it",
+  "kind": "graphic",
+  "needs_footage": true,
+  "uses_cutout": true,
+  "file": "fx/web/fx/i_styles.js",
+  "options": {
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "words on screen; | starts a new line where the effect has lines",
+    "default": "FOCUS"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#2f5bff"
+   }
+  }
+ },
+ {
+  "id": "documentary",
+  "group": "mood",
+  "say": "story, sach",
+  "does": "Letterbox, slow push, film grain and a lower third that types in",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/f_media.js",
+  "options": {
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "words on screen; | starts a new line where the effect has lines",
+    "default": "Ravi Kumar"
+   },
+   "sub": {
+    "kind": "text",
+    "shown": true,
+    "help": "small line under the main words",
+    "default": "Taxi owner, Pune"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#e2b04a"
+   }
+  }
+ },
+ {
+  "id": "dream-room",
+  "group": "mood",
+  "say": "imagine, socho",
+  "does": "The room melts into a slow dream sky with drifting orbs and soft bloom",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": true,
+  "file": "fx/web/fx/i_styles.js",
+  "options": {
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "words on screen; | starts a new line where the effect has lines",
+    "default": ""
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffb3d1"
+   },
+   "color2": {
+    "kind": "color",
+    "help": "second colour",
+    "default": "#8fb2ff"
+   },
+   "color3": {
+    "kind": "color",
+    "help": "third colour",
+    "default": "#ffe2b0"
+   }
+  }
+ },
+ {
+  "id": "echo-trail",
+  "group": "mood",
+  "say": "again and again, bar bar",
+  "does": "Delayed copies of you fan out to both sides in two colours, then fold back in",
+  "kind": "graphic",
+  "needs_footage": true,
+  "uses_cutout": true,
+  "file": "fx/web/fx/i_styles.js",
+  "options": {
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ff3d6e"
+   },
+   "color2": {
+    "kind": "color",
+    "help": "second colour",
+    "default": "#3d7bff"
+   },
+   "count": {
+    "kind": "number",
+    "min": 1,
+    "max": 60,
+    "help": "how many",
+    "default": "4"
+   }
+  }
+ },
+ {
+  "id": "engraving",
+  "group": "mood",
+  "say": "money, history",
+  "does": "You are engraved like a banknote portrait, line by line",
+  "kind": "graphic",
+  "needs_footage": true,
+  "uses_cutout": false,
+  "file": "fx/web/fx/g_looks.js",
+  "options": {
+   "ink": {
+    "kind": "color",
+    "help": "ink colour",
+    "default": "#1d4a36"
+   },
+   "paper": {
+    "kind": "color",
+    "help": "paper colour",
+    "default": "#e9efdc"
+   }
+  }
+ },
+ {
+  "id": "glass-object",
+  "group": "mood",
+  "say": "one sentence, one object",
+  "does": "The room becomes one flat colour world with a single glass object and your line",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": true,
+  "file": "fx/web/fx/i_styles.js",
+  "options": {
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "words on screen; | starts a new line where the effect has lines",
+    "default": "It is already yours"
+   },
+   "icon": {
+    "kind": "choice",
+    "choices": [
+     "check",
+     "x",
+     "heart",
+     "bell",
+     "play",
+     "folder",
+     "doc",
+     "mic",
+     "star",
+     "spark",
+     "up",
+     "lock",
+     "send",
+     "plus",
+     "eye",
+     "comment",
+     "cal",
+     "gear"
+    ],
+    "help": "picture",
+    "default": "lock"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ff7a59"
+   }
+  }
+ },
+ {
+  "id": "hand-puppet",
+  "group": "mood",
+  "say": "story, kahani",
+  "does": "A lamp clicks on and a hand-shadow bird flaps across the wall behind you",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": true,
+  "file": "fx/web/fx/d_doodle.js",
+  "options": {
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffdb9a"
+   }
+  }
+ },
+ {
+  "id": "oscilloscope",
+  "group": "mood",
+  "say": "sound, awaaz",
+  "does": "A green scope screen draws moving wave shapes behind you",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": true,
+  "file": "fx/web/fx/h_edit.js",
+  "options": {
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#4dff9e"
+   }
+  }
+ },
+ {
+  "id": "pastel-room",
+  "group": "mood",
+  "say": "soft, simple",
+  "does": "A pastel room with soft shapes, a giant word behind you and a caption chip",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": true,
+  "file": "fx/web/fx/f_media.js",
+  "options": {
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "words on screen; | starts a new line where the effect has lines",
+    "default": "simple"
+   },
+   "sub": {
+    "kind": "text",
+    "shown": true,
+    "help": "small line under the main words",
+    "default": "no big words"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#b79cf5"
+   },
+   "color2": {
+    "kind": "color",
+    "help": "second colour",
+    "default": "#ffd6e8"
+   }
+  }
+ },
+ {
+  "id": "projector-wall",
+  "group": "mood",
+  "say": "picture this, socho",
+  "does": "A projector beam lights the wall behind you with your pictures, dust in the light",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": true,
+  "file": "fx/web/fx/f_media.js",
+  "options": {
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffe9c2"
+   }
+  }
+ },
+ {
+  "id": "riso-print",
+  "group": "mood",
+  "say": "art, print",
+  "does": "A two-ink print look with dots and inks slightly out of line",
+  "kind": "graphic",
+  "needs_footage": true,
+  "uses_cutout": false,
+  "file": "fx/web/fx/g_looks.js",
+  "options": {
+   "ink1": {
+    "kind": "color",
+    "help": "first ink",
+    "default": "#ff4c3b"
+   },
+   "ink2": {
+    "kind": "color",
+    "help": "second ink",
+    "default": "#1c47d8"
+   },
+   "paper": {
+    "kind": "color",
+    "help": "paper colour",
+    "default": "#f6efdf"
+   }
+  }
+ },
+ {
+  "id": "scrap-collage",
+  "group": "mood",
+  "say": "my setup, life",
+  "does": "Cut-out pictures with tape stack up around you on paper",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": true,
+  "file": "fx/web/fx/f_media.js",
+  "options": {
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#efe5d0"
+   }
+  }
+ },
+ {
+  "id": "scrapbook",
+  "group": "mood",
+  "say": "memories, my story",
+  "does": "The shot sits in a taped photo on a scrapbook page with stickers and handwriting",
+  "kind": "graphic",
+  "needs_footage": true,
+  "uses_cutout": false,
+  "file": "fx/web/fx/f_media.js",
+  "options": {
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "words on screen; | starts a new line where the effect has lines",
+    "default": "the day it changed"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#e9d9b8"
+   }
+  }
+ },
+ {
+  "id": "big-number-behind",
+  "group": "number",
+  "say": "a number",
+  "does": "Huge number behind the head, its word under the chin",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": true,
+  "file": "fx/web/fx/a_words.js",
+  "options": {
+   "num": {
+    "kind": "text",
+    "shown": true,
+    "help": "the number shown",
+    "default": "100K"
+   },
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "words on screen; | starts a new line where the effect has lines",
+    "default": "in one month"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffffff"
+   },
+   "font": {
+    "kind": "choice",
+    "choices": [
+     "sans",
+     "fat",
+     "tall",
+     "bebas",
+     "serif",
+     "ital",
+     "hand",
+     "marker",
+     "mono",
+     "space",
+     "pix",
+     "script",
+     "mont",
+     "pop",
+     "neon",
+     "crt",
+     "type",
+     "dm",
+     "fatface",
+     "round",
+     "block"
+    ],
+    "help": "letter style",
+    "default": "tall"
+   }
+  }
+ },
+ {
+  "id": "milestone-counter",
+  "group": "number",
+  "say": "crossed, paar",
+  "does": "Odometer digits roll up; at the milestone the frame flashes and dots burst",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/b_numbers.js",
+  "options": {
+   "to": {
+    "kind": "text",
+    "shown": true,
+    "help": "end value or place",
+    "default": "1,00,000"
+   },
+   "label": {
+    "kind": "text",
+    "shown": true,
+    "help": "small label",
+    "default": "crossed"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffd23f"
+   }
+  }
+ },
+ {
+  "id": "mission-dots",
+  "group": "number",
+  "say": "mission, goal, X out of Y",
+  "does": "A stamp lands, then a field of dots fills to show how far along you are",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/b_numbers.js",
+  "options": {
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "words on screen; | starts a new line where the effect has lines",
+    "default": "MISSION"
+   },
+   "done": {
+    "kind": "number",
+    "min": 0,
+    "max": 1000,
+    "help": "dots filled",
+    "shown": true,
+    "default": "38"
+   },
+   "total": {
+    "kind": "number",
+    "min": 1,
+    "max": 1000,
+    "help": "dots in all",
+    "shown": true,
+    "default": "100"
+   },
+   "label": {
+    "kind": "text",
+    "shown": true,
+    "help": "small label",
+    "default": "days done"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ff4b2e"
+   }
+  }
+ },
+ {
+  "id": "tile-tunnel",
+  "group": "number",
+  "say": "so many, hazaaron",
+  "does": "Fly through a tunnel of your pictures while a counter races",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/b_numbers.js",
+  "options": {
+   "to": {
+    "kind": "text",
+    "shown": true,
+    "help": "end value or place",
+    "default": "1,000"
+   },
+   "label": {
+    "kind": "text",
+    "shown": true,
+    "help": "small label",
+    "default": "reels later"
+   }
+  }
+ },
+ {
+  "id": "paper-bubble",
+  "group": "paper",
+  "say": "they say",
+  "does": "A paper speech bubble pops up with a line of talk",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/k_paper.js",
+  "options": {
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "words on screen; | starts a new line where the effect has lines",
+    "default": "Really?"
+   },
+   "side": {
+    "kind": "choice",
+    "choices": [
+     "left",
+     "right"
+    ],
+    "help": "side of the screen",
+    "default": "left"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#FBF7EE"
+   },
+   "y": {
+    "kind": "number",
+    "min": 0,
+    "max": 1,
+    "help": "height on screen, 0 top to 1 bottom; empty places it below the face",
+    "default": ""
+   }
+  }
+ },
+ {
+  "id": "paper-chart",
+  "group": "paper",
+  "say": "growth, comparison",
+  "does": "Paper bars grow to their values, each with its label and number",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/k_paper.js",
+  "options": {
+   "title": {
+    "kind": "text",
+    "shown": true,
+    "help": "heading",
+    "default": ""
+   },
+   "items": {
+    "kind": "list",
+    "shown": true,
+    "help": "bars split by |, each label::number",
+    "default": "Jan::20|Feb::35|Mar::60"
+   },
+   "pick": {
+    "kind": "number",
+    "min": 1,
+    "max": 12,
+    "help": "which entry is chosen, counted from 1",
+    "default": "3"
+   },
+   "y": {
+    "kind": "number",
+    "min": 0,
+    "max": 1,
+    "help": "height on screen, 0 top to 1 bottom; empty places it below the face",
+    "default": ""
+   }
+  }
+ },
+ {
+  "id": "paper-drive",
+  "group": "paper",
+  "say": "on the way",
+  "does": "A paper car or scooter drives across with its wheels turning, and stops in the middle if you want",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/k_paper.js",
+  "options": {
+   "item": {
+    "kind": "choice",
+    "choices": [
+     "car",
+     "bike"
+    ],
+    "help": "what drives",
+    "default": "car"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#E2412E"
+   },
+   "stop": {
+    "kind": "choice",
+    "choices": [
+     "yes",
+     "no"
+    ],
+    "help": "stop in the middle, or drive through",
+    "default": "yes"
+   },
+   "y": {
+    "kind": "number",
+    "min": 0,
+    "max": 1,
+    "help": "height on screen, 0 top to 1 bottom; empty places it below the face",
+    "default": ""
+   },
+   "size": {
+    "kind": "number",
+    "min": 0.4,
+    "max": 2,
+    "help": "size, 1 is normal",
+    "default": "1"
+   }
+  }
+ },
+ {
+  "id": "paper-list",
+  "group": "paper",
+  "say": "steps, points",
+  "does": "Coloured cards get pinned one under the other, each with a tick",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/k_paper.js",
+  "options": {
+   "title": {
+    "kind": "text",
+    "shown": true,
+    "help": "heading",
+    "default": ""
+   },
+   "items": {
+    "kind": "list",
+    "shown": true,
+    "help": "entries split by |",
+    "default": "First thing|Second thing|Third thing"
+   },
+   "y": {
+    "kind": "number",
+    "min": 0,
+    "max": 1,
+    "help": "height on screen, 0 top to 1 bottom; empty places it below the face",
+    "default": ""
+   }
+  }
+ },
+ {
+  "id": "paper-number",
+  "group": "paper",
+  "say": "price, amount",
+  "does": "A big price tag swings in on a string while the number counts up",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/k_paper.js",
+  "options": {
+   "num": {
+    "kind": "text",
+    "shown": true,
+    "help": "the number shown",
+    "default": "₹500"
+   },
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "words on screen; | starts a new line where the effect has lines",
+    "default": "per month"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#F5B72E"
+   },
+   "y": {
+    "kind": "number",
+    "min": 0,
+    "max": 1,
+    "help": "height on screen, 0 top to 1 bottom; empty places it below the face",
+    "default": ""
+   }
+  }
+ },
+ {
+  "id": "paper-people",
+  "group": "paper",
+  "say": "who it is about",
+  "does": "One to four jointed paper people who move, blink and talk with the voice",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/k_paper.js",
+  "options": {
+   "cast": {
+    "kind": "data",
+    "help": "up to 4 people split by |, each who::pose::mood. who: man, uncle, boss, friend, woman, girlfriend, lady, grandma, boy, girl. pose: stand, talk, point, show, cheer, worry, think, stop, wave, shrug, walk, hold. mood: happy, smile, shock, worried, angry, calm. Add ::voice to the one whose mouth moves with the voice",
+    "default": "man::talk::happy"
+   },
+   "x": {
+    "kind": "number",
+    "min": 0,
+    "max": 1,
+    "help": "across the screen, 0 left to 1 right",
+    "default": ""
+   },
+   "y": {
+    "kind": "number",
+    "min": 0,
+    "max": 1,
+    "help": "height on screen, 0 top to 1 bottom; empty places it below the face",
+    "default": ""
+   },
+   "size": {
+    "kind": "number",
+    "min": 0.4,
+    "max": 2,
+    "help": "size, 1 is normal",
+    "default": "1"
+   }
+  }
+ },
+ {
+  "id": "paper-rain",
+  "group": "paper",
+  "say": "money, celebration",
+  "does": "Paper things rain through the picture: coins, notes, hearts, stars or confetti",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/k_paper.js",
+  "options": {
+   "item": {
+    "kind": "choice",
+    "choices": [
+     "confetti",
+     "car",
+     "bike",
+     "house",
+     "shop",
+     "tree",
+     "sun",
+     "moon",
+     "cloud",
+     "coin",
+     "note",
+     "cash",
+     "piggy",
+     "bag",
+     "phone",
+     "laptop",
+     "clock",
+     "calendar",
+     "lock",
+     "key",
+     "magnifier",
+     "bulb",
+     "heart",
+     "star",
+     "trophy",
+     "chart",
+     "target",
+     "rocket",
+     "plane",
+     "gift",
+     "letter",
+     "book",
+     "cup",
+     "bell",
+     "megaphone",
+     "camera",
+     "fire",
+     "scissors",
+     "check",
+     "cross",
+     "question",
+     "plant",
+     "umbrella",
+     "food"
+    ],
+    "help": "what falls",
+    "default": "coin"
+   },
+   "count": {
+    "kind": "number",
+    "min": 1,
+    "max": 60,
+    "help": "how many",
+    "default": "16"
+   }
+  }
+ },
+ {
+  "id": "paper-things",
+  "group": "paper",
+  "say": "show the object",
+  "does": "One to six things cut from paper drop in: car, house, phone, coin, lock, bulb and 34 more, each with a label if you like",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/k_paper.js",
+  "options": {
+   "items": {
+    "kind": "list",
+    "shown": true,
+    "help": "things split by |, each thing or thing::label. Things: car, bike, house, shop, tree, sun, moon, cloud, coin, note, cash, piggy, bag, phone, laptop, clock, calendar, lock, key, magnifier, bulb, heart, star, trophy, chart, target, rocket, plane, gift, letter, book, cup, bell, megaphone, camera, fire, scissors, check, cross, question, plant, umbrella, food",
+    "default": "house::Home|car::Car"
+   },
+   "colors": {
+    "kind": "colors",
+    "help": "a colour for each thing, split by |; empty keeps their own",
+    "default": ""
+   },
+   "y": {
+    "kind": "number",
+    "min": 0,
+    "max": 1,
+    "help": "height on screen, 0 top to 1 bottom; empty places it below the face",
+    "default": ""
+   },
+   "size": {
+    "kind": "number",
+    "min": 0.4,
+    "max": 2,
+    "help": "size, 1 is normal",
+    "default": "1"
+   }
+  }
+ },
+ {
+  "id": "paper-title",
+  "group": "paper",
+  "say": "big headline",
+  "does": "Cut-out letters with a sticker edge land word by word; a line with a *marked* word gets the second colour",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/k_paper.js",
+  "options": {
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "words on screen; | starts a new line where the effect has lines",
+    "default": "BIG|IDEA!"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#FBF7EE"
+   },
+   "hl": {
+    "kind": "color",
+    "help": "highlight colour",
+    "default": "#F5B72E"
+   },
+   "border": {
+    "kind": "color",
+    "help": "sticker edge of the first line",
+    "default": "#E2412E"
+   },
+   "y": {
+    "kind": "number",
+    "min": 0,
+    "max": 1,
+    "help": "height on screen, 0 top to 1 bottom; empty places it below the face",
+    "default": ""
+   }
+  }
+ },
+ {
+  "id": "paper-versus",
+  "group": "paper",
+  "say": "this or that",
+  "does": "Two paper cards fall side by side, one gets a cross and one a tick",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/k_paper.js",
+  "options": {
+   "left": {
+    "kind": "text",
+    "shown": true,
+    "help": "title::line for the left side",
+    "default": "Before::Slow and costly"
+   },
+   "right": {
+    "kind": "text",
+    "shown": true,
+    "help": "title::line for the right side",
+    "default": "After::Quick and simple"
+   },
+   "y": {
+    "kind": "number",
+    "min": 0,
+    "max": 1,
+    "help": "height on screen, 0 top to 1 bottom; empty places it below the face",
+    "default": ""
+   }
+  }
+ },
+ {
+  "id": "bento",
+  "group": "proof",
+  "say": "results, stats",
+  "does": "A grid of rounded tiles pops in: number, ring, bars and a picture",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/b_numbers.js",
+  "options": {
+   "items": {
+    "kind": "list",
+    "shown": true,
+    "help": "entries split by |",
+    "default": "12 reels::this month|59%::done|7 days::time"
+   },
+   "title": {
+    "kind": "text",
+    "shown": true,
+    "help": "heading",
+    "default": "At a glance"
+   },
+   "accent": {
+    "kind": "color",
+    "help": "accent colour",
+    "default": "#5b5bff"
+   }
+  }
+ },
+ {
+  "id": "comments-reply",
+  "group": "proof",
+  "say": "you asked, aapne poocha",
+  "does": "A comment card pops in, gets doodled on, then your reply types below",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/d_doodle.js",
+  "options": {
+   "name": {
+    "kind": "text",
+    "shown": true,
+    "help": "name or handle shown",
+    "default": "viewer"
+   },
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "words on screen; | starts a new line where the effect has lines",
+    "default": "Does this work for beginners?"
+   },
+   "reply": {
+    "kind": "text",
+    "shown": true,
+    "help": "the answer shown",
+    "default": "Yes! Watch this"
+   },
+   "me": {
+    "kind": "text",
+    "shown": true,
+    "help": "your handle",
+    "default": "you"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ff3d5a"
+   }
+  }
+ },
+ {
+  "id": "contact-sheet",
+  "group": "proof",
+  "say": "many tries, shots",
+  "does": "A photographer contact sheet; a red grease pencil circles the chosen frame",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/f_media.js",
+  "options": {
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "words on screen; | starts a new line where the effect has lines",
+    "default": "the keeper"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ff3b2b"
+   }
+  }
+ },
+ {
+  "id": "effects-wall",
+  "group": "proof",
+  "say": "all of these",
+  "does": "A tilted wall of moving tiles fills the frame and scrolls past",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/f_media.js",
+  "options": {
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "words on screen; | starts a new line where the effect has lines",
+    "default": "100+ looks"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffffff"
+   }
+  }
+ },
+ {
+  "id": "feed-scroll",
+  "group": "proof",
+  "say": "scrolling, feed",
+  "does": "A phone feed scrolls fast and stops on your post, which gets a double-tap heart",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/e_screens.js",
+  "options": {
+   "name": {
+    "kind": "text",
+    "shown": true,
+    "help": "name or handle shown",
+    "default": "yourpage"
+   },
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "words on screen; | starts a new line where the effect has lines",
+    "default": "the one that stops the scroll"
+   }
+  }
+ },
+ {
+  "id": "film-rolls",
+  "group": "proof",
+  "say": "behind the scenes",
+  "does": "Two film strips roll up and down with a picture held between them",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/f_media.js",
+  "options": {
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "words on screen; | starts a new line where the effect has lines",
+    "default": "the making of"
+   }
+  }
+ },
+ {
+  "id": "headline-wall-sky",
+  "group": "proof",
+  "say": "everyone is talking",
+  "does": "Your own headlines drift past on a blue sky, behind you",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": true,
+  "file": "fx/web/fx/c_statements.js",
+  "options": {
+   "items": {
+    "kind": "list",
+    "shown": true,
+    "help": "entries split by |",
+    "default": "Your first headline goes here|Second line of proof|Third point from your page|One more line|Last line"
+   },
+   "by": {
+    "kind": "text",
+    "shown": true,
+    "help": "source line; use your own page, never a newspaper that did not write it",
+    "default": "your page"
+   }
+  }
+ },
+ {
+  "id": "scene-mint",
+  "group": "scene",
+  "say": "clean, simple",
+  "does": "Mint modular blocks: your shot in one block, title, number and tag in the others",
+  "kind": "graphic",
+  "needs_footage": true,
+  "uses_cutout": false,
+  "file": "fx/web/fx/h_edit.js",
+  "options": {
+   "title": {
+    "kind": "text",
+    "shown": true,
+    "help": "heading",
+    "default": "Morning plan"
+   },
+   "num": {
+    "kind": "text",
+    "shown": true,
+    "help": "the number shown",
+    "default": "20 min"
+   },
+   "sub": {
+    "kind": "text",
+    "shown": true,
+    "help": "small line under the main words",
+    "default": "from start to finish"
+   },
+   "tag": {
+    "kind": "text",
+    "shown": true,
+    "help": "small tag",
+    "default": "step 1"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#bff0d8"
+   },
+   "ink": {
+    "kind": "color",
+    "help": "ink colour",
+    "default": "#0c3b2c"
+   }
+  }
+ },
+ {
+  "id": "scene-notes",
+  "group": "scene",
+  "say": "note this",
+  "does": "Magazine page: your photo column, big serif title and margin notes",
+  "kind": "graphic",
+  "needs_footage": true,
+  "uses_cutout": false,
+  "file": "fx/web/fx/h_edit.js",
+  "options": {
+   "title": {
+    "kind": "text",
+    "shown": true,
+    "help": "heading",
+    "default": "What nobody *will* say"
+   },
+   "items": {
+    "kind": "list",
+    "shown": true,
+    "help": "entries split by |",
+    "default": "Start before you feel ready|Small steps count"
+   },
+   "num": {
+    "kind": "text",
+    "shown": true,
+    "help": "the number shown",
+    "default": "No. 4"
+   },
+   "paper": {
+    "kind": "color",
+    "help": "paper colour",
+    "default": "#f3efe6"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#c8321f"
+   }
+  }
+ },
+ {
+  "id": "scene-stage",
+  "group": "scene",
+  "say": "big moment",
+  "does": "A dark stage with a spotlight on you, floor glow and one line",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": true,
+  "file": "fx/web/fx/h_edit.js",
+  "options": {
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "words on screen; | starts a new line where the effect has lines",
+    "default": "One decision. *A new life.*"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffd9a0"
+   }
+  }
+ },
+ {
+  "id": "scene-type-stack",
+  "group": "scene",
+  "say": "pick a style",
+  "does": "Cards of type styles flip through under your chin like a deck",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/h_edit.js",
+  "options": {
+   "items": {
+    "kind": "list",
+    "shown": true,
+    "help": "entries split by |",
+    "default": "Loud|Quiet|Classy|Handmade|Digital"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#6b5bff"
+   }
+  }
+ },
+ {
+  "id": "scene-type-wall",
+  "group": "scene",
+  "say": "so many styles",
+  "does": "The same word in a wall of different type styles behind you, one lights up at a time",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": true,
+  "file": "fx/web/fx/h_edit.js",
+  "options": {
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "words on screen; | starts a new line where the effect has lines",
+    "default": "style"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffe23f"
+   }
+  }
+ },
+ {
+  "id": "scene-warm",
+  "group": "scene",
+  "say": "let me show you",
+  "does": "Warm studio look: soft peach room, your shot in a rounded card with a demo card overlapping",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/h_edit.js",
+  "options": {
+   "title": {
+    "kind": "text",
+    "shown": true,
+    "help": "heading",
+    "default": "Let me show you"
+   },
+   "sub": {
+    "kind": "text",
+    "shown": true,
+    "help": "small line under the main words",
+    "default": "takes 20 seconds"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffd9bd"
+   },
+   "accent": {
+    "kind": "color",
+    "help": "accent colour",
+    "default": "#e8622c"
+   }
+  }
+ },
+ {
+  "id": "paper-chapter",
+  "group": "section",
+  "say": "part two, next",
+  "does": "A full sheet of paper with the chapter number wipes in and out",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/c_statements.js",
+  "options": {
+   "num": {
+    "kind": "text",
+    "shown": true,
+    "help": "the number shown",
+    "default": "02"
+   },
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "words on screen; | starts a new line where the effect has lines",
+    "default": "The real reason"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ef4a2b"
+   }
+  }
+ },
+ {
+  "id": "section-slam",
+  "group": "section",
+  "say": "first, second, step 2",
+  "does": "Solid colour bars shut like doors with the section title, then open",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/c_statements.js",
+  "options": {
+   "num": {
+    "kind": "text",
+    "shown": true,
+    "help": "the number shown",
+    "default": "1"
+   },
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "words on screen; | starts a new line where the effect has lines",
+    "default": "START HERE"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ff4a1c"
+   },
+   "color2": {
+    "kind": "color",
+    "help": "second colour",
+    "default": "#121212"
+   }
+  }
+ },
+ {
+  "id": "series-tag",
+  "group": "section",
+  "say": "episode, part",
+  "does": "A small series tag with part number slides in and stays out of the way",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/c_statements.js",
+  "options": {
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "words on screen; | starts a new line where the effect has lines",
+    "default": "Reel basics"
+   },
+   "num": {
+    "kind": "text",
+    "shown": true,
+    "help": "the number shown",
+    "default": "Part 3"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffe14d"
+   }
+  }
+ },
+ {
+  "id": "basic-headline",
+  "group": "statement",
+  "say": "here's the thing",
+  "does": "Clean two-line headline, the *marked* word in colour",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/c_statements.js",
+  "options": {
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "words on screen; | starts a new line where the effect has lines",
+    "default": "Here is the *one thing* nobody tells you"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffd02e"
+   }
+  }
+ },
+ {
+  "id": "cloud-slam",
+  "group": "statement",
+  "say": "big claim",
+  "does": "You float among clouds and a huge word lands behind you",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": true,
+  "file": "fx/web/fx/c_statements.js",
+  "options": {
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "words on screen; | starts a new line where the effect has lines",
+    "default": "FREEDOM"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffffff"
+   }
+  }
+ },
+ {
+  "id": "giant-two",
+  "group": "statement",
+  "say": "two words, contrast",
+  "does": "Two giant words: one behind your head, one across your chest, moving apart",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": true,
+  "file": "fx/web/fx/c_statements.js",
+  "options": {
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "words on screen; | starts a new line where the effect has lines",
+    "default": "MORE|MONEY"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffffff"
+   },
+   "color2": {
+    "kind": "color",
+    "help": "second colour",
+    "default": "#ffe23f"
+   }
+  }
+ },
+ {
+  "id": "giant-two-outline",
+  "group": "statement",
+  "say": "two words, contrast",
+  "does": "The same pair with an outline word that fills up like a gauge",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": true,
+  "file": "fx/web/fx/c_statements.js",
+  "options": {
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "words on screen; | starts a new line where the effect has lines",
+    "default": "WORK|LESS"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#c9ff3d"
+   }
+  }
+ },
+ {
+  "id": "glass-pill",
+  "group": "statement",
+  "say": "short label",
+  "does": "A liquid glass pill stretches open from a dot with your line",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/c_statements.js",
+  "options": {
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "words on screen; | starts a new line where the effect has lines",
+    "default": "Same day answer"
+   },
+   "icon": {
+    "kind": "choice",
+    "choices": [
+     "check",
+     "x",
+     "heart",
+     "bell",
+     "play",
+     "folder",
+     "doc",
+     "mic",
+     "star",
+     "spark",
+     "up",
+     "lock",
+     "send",
+     "plus",
+     "eye",
+     "comment",
+     "cal",
+     "gear"
+    ],
+    "help": "picture",
+    "default": "spark"
+   }
+  }
+ },
+ {
+  "id": "pixel-type",
+  "group": "statement",
+  "say": "type it, likho",
+  "does": "Chunky pixel letters type out behind you with a soft glow",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": true,
+  "file": "fx/web/fx/h_edit.js",
+  "options": {
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "words on screen; | starts a new line where the effect has lines",
+    "default": "NEXT LEVEL"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ff9ad5"
+   }
+  }
+ },
+ {
+  "id": "serif-close",
+  "group": "statement",
+  "say": "last line",
+  "does": "The room darkens and a quiet serif line closes the reel",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/c_statements.js",
+  "options": {
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "words on screen; | starts a new line where the effect has lines",
+    "default": "Keep it small. *Do it daily.*"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffd9a0"
+   }
+  }
+ },
+ {
+  "id": "tight-type",
+  "group": "statement",
+  "say": "strong line",
+  "does": "Tightly stacked lines of heavy type fill the lower half, each line the full width",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/i_styles.js",
+  "options": {
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "words on screen; | starts a new line where the effect has lines",
+    "default": "ROKO MAT|BAS SHURU|KARO"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffffff"
+   },
+   "hl": {
+    "kind": "color",
+    "help": "highlight colour",
+    "default": "#ff4a1c"
+   },
+   "pick": {
+    "kind": "number",
+    "min": 1,
+    "max": 12,
+    "help": "which entry is chosen, counted from 1",
+    "default": "3"
+   }
+  }
+ },
+ {
+  "id": "flow-glass",
+  "group": "steps",
+  "say": "how it works",
+  "does": "Steps on dark glass with a light travelling between them",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/e_screens.js",
+  "options": {
+   "items": {
+    "kind": "list",
+    "shown": true,
+    "help": "entries split by |",
+    "default": "Find idea|Film it|Post it"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#6ea8ff"
+   }
+  }
+ },
+ {
+  "id": "flow-neon",
+  "group": "steps",
+  "say": "how it works",
+  "does": "Zigzag steps joined by one glowing neon line",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/e_screens.js",
+  "options": {
+   "items": {
+    "kind": "list",
+    "shown": true,
+    "help": "entries split by |",
+    "default": "Find idea|Film it|Post it"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#35f0c0"
+   }
+  }
+ },
+ {
+  "id": "flow-paper",
+  "group": "steps",
+  "say": "how it works",
+  "does": "Steps on cream paper cards joined by ink lines",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/e_screens.js",
+  "options": {
+   "items": {
+    "kind": "list",
+    "shown": true,
+    "help": "entries split by |",
+    "default": "Find idea|Film it|Post it"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#d5452b"
+   }
+  }
+ },
+ {
+  "id": "flow-steps",
+  "group": "steps",
+  "say": "step one, step two",
+  "does": "Big clean steps; each one grows as it becomes current",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/e_screens.js",
+  "options": {
+   "items": {
+    "kind": "list",
+    "shown": true,
+    "help": "entries split by |",
+    "default": "Find idea|Film it|Post it"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffcf24"
+   }
+  }
+ },
+ {
+  "id": "flow-sticky",
+  "group": "steps",
+  "say": "ideas, plan",
+  "does": "Sticky notes slap onto a cork board with string between them",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/e_screens.js",
+  "options": {
+   "items": {
+    "kind": "list",
+    "shown": true,
+    "help": "entries split by |",
+    "default": "Find idea|Film it|Post it"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#d5262b"
+   }
+  }
+ },
+ {
+  "id": "whiteboard",
+  "group": "steps",
+  "say": "workflow, process",
+  "does": "A marker draws boxes and arrows on a real-looking whiteboard, writing each step",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/e_screens.js",
+  "options": {
+   "title": {
+    "kind": "text",
+    "shown": true,
+    "help": "heading",
+    "default": "The plan"
+   },
+   "items": {
+    "kind": "list",
+    "shown": true,
+    "help": "entries split by |",
+    "default": "Find idea|Film it|Post it"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#1f5eff"
+   }
+  }
+ },
+ {
+  "id": "jiggle-delete",
+  "group": "strike",
+  "say": "delete, hata do",
+  "does": "App icons jiggle, a finger taps the minus, they pop away one by one",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/e_screens.js",
+  "options": {
+   "items": {
+    "kind": "list",
+    "shown": true,
+    "help": "entries split by |",
+    "default": "Stress|Noise|Queues|Fees"
+   },
+   "keep": {
+    "kind": "text",
+    "shown": true,
+    "help": "the one that stays",
+    "default": "Peace"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#34c759"
+   }
+  }
+ },
+ {
+  "id": "strike-swap",
+  "group": "strike",
+  "say": "not this, that",
+  "does": "The wrong word gets a brush strike and drops; the right one takes its place",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": true,
+  "file": "fx/web/fx/c_statements.js",
+  "options": {
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "words on screen; | starts a new line where the effect has lines",
+    "default": "SELL|KEEP"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ff2e2e"
+   },
+   "good": {
+    "kind": "color",
+    "help": "colour of the right answer",
+    "default": "#ffffff"
+   }
+  }
+ },
+ {
+  "id": "struck-pill",
+  "group": "strike",
+  "say": "without, bina",
+  "does": "A glass pill holds the word, a line crosses it and it dims",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/c_statements.js",
+  "options": {
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "words on screen; | starts a new line where the effect has lines",
+    "default": "paperwork"
+   },
+   "lead": {
+    "kind": "text",
+    "shown": true,
+    "help": "words before the main word",
+    "default": "no more"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ff4d4d"
+   }
+  }
+ },
+ {
+  "id": "uninstall-trash",
+  "group": "strike",
+  "say": "removed, uninstall",
+  "does": "A dialog asks, the button is pressed, the icon crumbles into dust",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/e_screens.js",
+  "options": {
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "words on screen; | starts a new line where the effect has lines",
+    "default": "Delete “Excuses”?"
+   },
+   "sub": {
+    "kind": "text",
+    "shown": true,
+    "help": "small line under the main words",
+    "default": "You will not miss it."
+   },
+   "yes": {
+    "kind": "text",
+    "shown": true,
+    "help": "the button that is pressed",
+    "default": "Delete"
+   },
+   "no": {
+    "kind": "text",
+    "shown": true,
+    "help": "the other button",
+    "default": "Keep"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ff3b30"
+   }
+  }
+ },
+ {
+  "id": "ai-chat",
+  "group": "tech",
+  "say": "ask AI, poocho",
+  "does": "A chat window: your question types in, dots think, the answer streams out",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/e_screens.js",
+  "options": {
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "words on screen; | starts a new line where the effect has lines",
+    "default": "How do I start a channel?"
+   },
+   "reply": {
+    "kind": "text",
+    "shown": true,
+    "help": "the answer shown",
+    "default": "Start with what you already know. Film one small answer every day for a month."
+   },
+   "name": {
+    "kind": "text",
+    "shown": true,
+    "help": "name or handle shown",
+    "default": "Assistant"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#d97757"
+   }
+  }
+ },
+ {
+  "id": "artifact-build",
+  "group": "tech",
+  "say": "it made this, bana diya",
+  "does": "Code scrolls on one side, then the finished page slides over it",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/e_screens.js",
+  "options": {
+   "title": {
+    "kind": "text",
+    "shown": true,
+    "help": "heading",
+    "default": "my-page.html"
+   },
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "words on screen; | starts a new line where the effect has lines",
+    "default": "Learn it. Film it."
+   },
+   "cta": {
+    "kind": "text",
+    "shown": true,
+    "help": "button words",
+    "default": "Check now"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#5b5bff"
+   }
+  }
+ },
+ {
+  "id": "ascii-letters",
+  "group": "tech",
+  "say": "built from words",
+  "does": "Only you become letters, built from your own word, in full colour",
+  "kind": "graphic",
+  "needs_footage": true,
+  "uses_cutout": true,
+  "file": "fx/web/fx/g_looks.js",
+  "options": {
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "words on screen; | starts a new line where the effect has lines",
+    "default": "REEL"
+   },
+   "bg": {
+    "kind": "color",
+    "help": "background colour",
+    "default": "#0b0c12"
+   }
+  }
+ },
+ {
+  "id": "ascii-me",
+  "group": "tech",
+  "say": "code, AI",
+  "does": "You turn into glowing letters, column by column, then back",
+  "kind": "graphic",
+  "needs_footage": true,
+  "uses_cutout": false,
+  "file": "fx/web/fx/g_looks.js",
+  "options": {
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#39ff88"
+   },
+   "chars": {
+    "kind": "data",
+    "help": "letters from dark to light",
+    "default": " .:-=+*#%@"
+   },
+   "bg": {
+    "kind": "color",
+    "help": "background colour",
+    "default": "#04100a"
+   }
+  }
+ },
+ {
+  "id": "chat-file-drop",
+  "group": "tech",
+  "say": "upload, bhejo",
+  "does": "A file is dragged into a chat box, then the ask types itself",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/e_screens.js",
+  "options": {
+   "file": {
+    "kind": "text",
+    "shown": true,
+    "help": "file name shown",
+    "default": "my-notes.pdf"
+   },
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "words on screen; | starts a new line where the effect has lines",
+    "default": "Find the best lines"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#2f6bff"
+   }
+  }
+ },
+ {
+  "id": "download-bar",
+  "group": "tech",
+  "say": "downloading, ho raha hai",
+  "does": "A label types, the bar fills, then it turns into a tick",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/e_screens.js",
+  "options": {
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "words on screen; | starts a new line where the effect has lines",
+    "default": "Loading my savings"
+   },
+   "done": {
+    "kind": "text",
+    "shown": true,
+    "help": "words when finished",
+    "default": "Done"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#28c76f"
+   }
+  }
+ },
+ {
+  "id": "pixel-helper",
+  "group": "tech",
+  "say": "does it for me",
+  "does": "A small pixel worker walks along your card, carries each item to Done",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/h_edit.js",
+  "options": {
+   "items": {
+    "kind": "list",
+    "shown": true,
+    "help": "entries split by |",
+    "default": "Find photos|Write hook|Post it"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ff7a45"
+   }
+  }
+ },
+ {
+  "id": "pixel-laptop",
+  "group": "tech",
+  "say": "coding, code",
+  "does": "A pixel-art laptop pops open and code types onto its screen",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/h_edit.js",
+  "options": {
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "words on screen; | starts a new line where the effect has lines",
+    "default": "let idea = note()|let reel = make(idea)|post(reel) // daily|done()"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffb86b"
+   }
+  }
+ },
+ {
+  "id": "pixel-me",
+  "group": "tech",
+  "say": "game, retro",
+  "does": "You drop into big game pixels with fewer colours, then snap back sharp",
+  "kind": "graphic",
+  "needs_footage": true,
+  "uses_cutout": false,
+  "file": "fx/web/fx/g_looks.js",
+  "options": {
+   "size": {
+    "kind": "number",
+    "min": 6,
+    "max": 60,
+    "help": "size of one block in pixels",
+    "default": "22"
+   },
+   "bar": {
+    "kind": "text",
+    "shown": true,
+    "help": "words over the bar",
+    "default": "LEVEL UP"
+   }
+  }
+ },
+ {
+  "id": "prompt-bar",
+  "group": "tech",
+  "say": "just type, likho",
+  "does": "One glowing prompt bar, typed live, with a rainbow edge while it thinks",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/e_screens.js",
+  "options": {
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "words on screen; | starts a new line where the effect has lines",
+    "default": "make my reel in one shot"
+   }
+  }
+ },
+ {
+  "id": "prompt-card",
+  "group": "tech",
+  "say": "the full prompt",
+  "does": "A whole prompt fills a card fast, then the card tilts and a Copied tag pops",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/e_screens.js",
+  "options": {
+   "title": {
+    "kind": "text",
+    "shown": true,
+    "help": "heading",
+    "default": "PROMPT"
+   },
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "words on screen; | starts a new line where the effect has lines",
+    "default": "You are my script editor. Read my last three scripts. List every line that can go. Rank the hooks from strong to weak. Explain each choice in simple words. Then write a new first line for the next one."
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffb23e"
+   }
+  }
+ },
+ {
+  "id": "settings-switches",
+  "group": "tech",
+  "say": "turn on, off",
+  "does": "Settings rows slide in and flip, one goes red and off",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/e_screens.js",
+  "options": {
+   "items": {
+    "kind": "list",
+    "shown": true,
+    "help": "entries split by |",
+    "default": "Distractions::off|Daily habit::on|Clear plan::on"
+   },
+   "title": {
+    "kind": "text",
+    "shown": true,
+    "help": "heading",
+    "default": "Settings"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#34c759"
+   }
+  }
+ },
+ {
+  "id": "system-panels",
+  "group": "tech",
+  "say": "my system, poora system",
+  "does": "Panels sit behind you; the camera jumps to each one as you name it",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": true,
+  "file": "fx/web/fx/e_screens.js",
+  "options": {
+   "items": {
+    "kind": "list",
+    "shown": true,
+    "help": "entries split by |",
+    "default": "Idea|Film|Edit|Post"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#7c8cff"
+   },
+   "at": {
+    "kind": "data",
+    "help": "seconds when each panel opens, split by |; empty spreads them evenly",
+    "default": ""
+   }
+  }
+ },
+ {
+  "id": "xray-cutout",
+  "group": "tech",
+  "say": "inside, andar se",
+  "does": "A scan bar passes over you and shows an x-ray version of you",
+  "kind": "graphic",
+  "needs_footage": true,
+  "uses_cutout": true,
+  "file": "fx/web/fx/g_looks.js",
+  "options": {
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#8fe9ff"
+   }
+  }
+ },
+ {
+  "id": "xray-mic",
+  "group": "tech",
+  "say": "my mic, sound",
+  "does": "A glass microphone shows its parts and sound waves run through it",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/g_looks.js",
+  "options": {
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "words on screen; | starts a new line where the effect has lines",
+    "default": "capsule|grille|body"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#6fe3ff"
+   }
+  }
+ },
+ {
+  "id": "alarm-clock",
+  "group": "time",
+  "say": "late, on time, subah",
+  "does": "A 3D twin-bell alarm clock drops in, rings, then shoots off screen",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/b_numbers.js",
+  "options": {
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#e5342b"
+   },
+   "y": {
+    "kind": "number",
+    "min": -5,
+    "max": 5,
+    "help": "height in the 3D scene; empty is automatic",
+    "default": ""
+   }
+  }
+ },
+ {
+  "id": "calendar-day",
+  "group": "time",
+  "say": "my day, aaj",
+  "does": "A phone rises showing the day plan; a red now-line slides down the hours",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/b_numbers.js",
+  "options": {
+   "items": {
+    "kind": "list",
+    "shown": true,
+    "help": "entries split by |",
+    "default": "9:00::Wake up late|11:00::Write the hook|2:00::Film it|5:00::Done"
+   },
+   "title": {
+    "kind": "text",
+    "shown": true,
+    "help": "heading",
+    "default": "Today"
+   }
+  }
+ },
+ {
+  "id": "calendar-week",
+  "group": "time",
+  "say": "this week, is hafte",
+  "does": "A desktop week view fills with events; the one you name is picked out by a cursor",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/b_numbers.js",
+  "options": {
+   "items": {
+    "kind": "list",
+    "shown": true,
+    "help": "entries split by |",
+    "default": "Plan|Shoot|Edit|Review|Post"
+   },
+   "pick": {
+    "kind": "text",
+    "shown": true,
+    "help": "the entry that is circled; must be one of items",
+    "default": "Post"
+   },
+   "month": {
+    "kind": "text",
+    "shown": true,
+    "help": "heading of the calendar",
+    "default": "This week"
+   }
+  }
+ },
+ {
+  "id": "month-flip",
+  "group": "time",
+  "say": "hours, days, ghante",
+  "does": "Split-flap board flips down to the time you name",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/b_numbers.js",
+  "options": {
+   "num": {
+    "kind": "text",
+    "shown": true,
+    "help": "the number shown",
+    "default": "48"
+   },
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "words on screen; | starts a new line where the effect has lines",
+    "default": "HOURS"
+   },
+   "sub": {
+    "kind": "text",
+    "shown": true,
+    "help": "small line under the main words",
+    "default": ""
+   }
+  }
+ },
+ {
+  "id": "right-now",
+  "group": "time",
+  "say": "right now, abhi",
+  "does": "The word sits behind you with a live clock ticking under it",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": true,
+  "file": "fx/web/fx/b_numbers.js",
+  "options": {
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "words on screen; | starts a new line where the effect has lines",
+    "default": "RIGHT NOW"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ff3b30"
+   },
+   "clock": {
+    "kind": "text",
+    "shown": true,
+    "help": "time shown, hh:mm:ss",
+    "default": "12:00:00"
+   }
+  }
+ },
+ {
+  "id": "week-cancelled",
+  "group": "time",
+  "say": "never, cancel, nahi",
+  "does": "A full week of blocks fills in, then a red CANCELLED stamp wipes it out",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/b_numbers.js",
+  "options": {
+   "items": {
+    "kind": "list",
+    "shown": true,
+    "help": "entries split by |",
+    "default": "Status call|Paperwork|Follow-up call|Waiting|Meeting|Photocopies|Waiting"
+   },
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "words on screen; | starts a new line where the effect has lines",
+    "default": "CANCELLED"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#e3202b"
+   }
+  }
+ },
+ {
+  "id": "cut-bars",
+  "group": "transition",
+  "say": "next scene",
+  "does": "Slanted colour bars sweep across",
+  "kind": "transition",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/l_scenery.js",
+  "options": {
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ff4a1c"
+   },
+   "color2": {
+    "kind": "color",
+    "help": "second colour",
+    "default": "#ffd02e"
+   }
+  }
+ },
+ {
+  "id": "cut-flash",
+  "group": "transition",
+  "say": "next scene",
+  "does": "A quick flash of light that hides the cut",
+  "kind": "transition",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/l_scenery.js",
+  "options": {
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffffff"
+   }
+  }
+ },
+ {
+  "id": "cut-iris",
+  "group": "transition",
+  "say": "next scene",
+  "does": "The picture closes to a dot and opens on the next scene",
+  "kind": "transition",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/l_scenery.js",
+  "options": {
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#0b0d18"
+   }
+  }
+ },
+ {
+  "id": "cutout-move",
+  "group": "transition",
+  "say": "move over, side",
+  "does": "You slide aside as a cut-out, leaving room for a card on the empty side",
+  "kind": "graphic",
+  "needs_footage": true,
+  "uses_cutout": true,
+  "file": "fx/web/fx/g_looks.js",
+  "options": {
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "words on screen; | starts a new line where the effect has lines",
+    "default": "What you need"
+   },
+   "items": {
+    "kind": "list",
+    "shown": true,
+    "help": "entries split by |",
+    "default": "One idea|A quiet room|Your phone"
+   },
+   "side": {
+    "kind": "choice",
+    "choices": [
+     "left",
+     "right"
+    ],
+    "help": "side of the screen",
+    "default": "left"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffd84a"
+   }
+  }
+ },
+ {
+  "id": "film-burn",
+  "group": "transition",
+  "say": "between two scenes",
+  "does": "A warm film burn blooms over the cut; put its middle on the cut",
+  "kind": "camera",
+  "needs_footage": true,
+  "uses_cutout": false,
+  "file": "fx/web/fx/i_styles.js",
+  "options": {}
+ },
+ {
+  "id": "paper-rip",
+  "group": "transition",
+  "say": "next scene",
+  "does": "A sheet of paper slides over the picture and is ripped open down the middle, white core showing",
+  "kind": "transition",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/k_paper.js",
+  "options": {
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#F5B72E"
+   }
+  }
+ },
+ {
+  "id": "paper-sheets",
+  "group": "transition",
+  "say": "next scene",
+  "does": "Three coloured sheets sweep across one after the other",
+  "kind": "transition",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/k_paper.js",
+  "options": {
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#F5B72E"
+   }
+  }
+ },
+ {
+  "id": "paper-strips",
+  "group": "transition",
+  "say": "next scene",
+  "does": "Paper strips close like a blind and open again",
+  "kind": "transition",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/k_paper.js",
+  "options": {
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#F5B72E"
+   }
+  }
+ },
+ {
+  "id": "paper-window",
+  "group": "transition",
+  "say": "reveal",
+  "does": "Scissors cut a shape out of paper and your shot shows through the hole",
+  "kind": "graphic",
+  "needs_footage": true,
+  "uses_cutout": false,
+  "file": "fx/web/fx/g_looks.js",
+  "options": {
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#e6452e"
+   },
+   "shape": {
+    "kind": "choice",
+    "choices": [
+     "circle",
+     "heart"
+    ],
+    "help": "shape of the hole",
+    "default": "circle"
+   }
+  }
+ },
+ {
+  "id": "pull-back",
+  "group": "transition",
+  "say": "bigger picture",
+  "does": "The camera pulls back: your video is one screen on a wall of many",
+  "kind": "graphic",
+  "needs_footage": true,
+  "uses_cutout": false,
+  "file": "fx/web/fx/g_looks.js",
+  "options": {
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "words on screen; | starts a new line where the effect has lines",
+    "default": "the bigger picture"
+   }
+  }
+ },
+ {
+  "id": "globe-flight",
+  "group": "travel",
+  "say": "flew, travelled, abroad",
+  "does": "A dotted globe turns while a glowing route arcs from one place to the other",
+  "kind": "graphic",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/b_numbers.js",
+  "options": {
+   "from": {
+    "kind": "text",
+    "shown": true,
+    "help": "place::latitude,longitude",
+    "default": "Delhi::28.6,77.2"
+   },
+   "to": {
+    "kind": "text",
+    "shown": true,
+    "help": "place::latitude,longitude",
+    "default": "Mumbai::19.0,72.8"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffb020"
+   },
+   "bg": {
+    "kind": "color",
+    "help": "background colour",
+    "default": "#070b16"
+   }
+  }
+ }
+]

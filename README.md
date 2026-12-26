@@ -1,119 +1,134 @@
 # Reel Studio
 
-A studio for making vertical videos on your own computer, with Claude as the editor. You give it a talking clip, a long podcast or just an idea. It gives back a finished 1080 x 1920 reel with captions, effects and sound.
+Reel Studio makes vertical videos on your own computer. Give it a video of someone talking, a long podcast, or only a script. It gives back a finished 1080 x 1920 reel with captions, effects, music and sound.
 
-There is no subscription and your videos are never uploaded: listening, cutting out the person, drawing the effects and rendering all run on your machine, without a graphics card.
+You can run it yourself, or open the folder in an AI app such as Claude Code, Codex, Cursor, Copilot or Gemini CLI and say what you want. There is no subscription. Listening, cutting out the person, drawing and mixing all happen on your computer, and your videos are not uploaded.
 
-## What you can use it for
+![Twelve scenes of a paper-cut reel made from a script](docs/examples/paper-cut.jpg)
 
-![Some of the effects, drawn without any footage](docs/effects.jpg)
+## Set it up
 
-| You have | You want | Tool |
+You need about 2 GB of free space for the first setup.
+
+**Windows.** Download this project (green Code button, then Download ZIP), unpack it, and double-click `Setup Windows.bat`.
+
+**Mac.** Download and unpack it the same way, then double-click `Setup Mac.command`.
+
+The setup file looks for Python, Node.js, ffmpeg and Chrome, and asks before it installs a missing one. Then it installs the studio's own parts and tests every part. Your computer may warn you about a file from the internet, so read the file first if you like: it is plain text.
+
+**Linux, or by hand.** Install [Python](https://www.python.org) 3.10 or newer, [Node.js](https://nodejs.org) 20 or newer, [ffmpeg](https://ffmpeg.org) and Google Chrome. Then run `python studio.py setup` in the folder.
+
+> Windows and Mac setup are new. The Windows version has been tried only through Wine, a program that imitates Windows, and not yet on a real Windows PC. The Mac version has not been tried on a real Mac. If something fails, `selftest-report.txt` says what. Your name and folder names are taken out of that report.
+
+## Quick start
+
+Open a terminal in the folder. On Mac and Linux the command may be `python3`. On Windows you can type `.\studio` instead of `python studio.py`.
+
+```bash
+python studio.py check                                        # is everything there?
+python studio.py make examples/bold/scenes.json --stills      # plan a sample reel, see it as pictures
+python studio.py preview projects/bold-make                   # play it in the browser, change words and timing
+python studio.py make projects/bold-make                      # draw the film
+python studio.py finish projects/bold-make                    # cover, WhatsApp copy, caption draft
+```
+
+With your own video:
+
+```bash
+python studio.py reel talk.mp4 --style glass --script script.txt --stills
+python studio.py render projects/talk-reel
+```
+
+## Or ask an AI
+
+Open the folder in your AI app and say, for example:
+
+> Make a reel from talk.mp4. It is in Hindi. The script is in script.txt. Calm look.
+
+> Make a paper-cut reel about why plants die on balconies. No presenter.
+
+> Find the 3 best clips in podcast.mp4.
+
+The AI reads [AGENTS.md](AGENTS.md) by itself, and finds eight short job guides. If your AI is only a chat page and can't run programs, paste [docs/paste-into-chat.md](docs/paste-into-chat.md) into it with your idea. It writes one file, and you run `make` on it.
+
+## What each tool does
+
+| Command | You have | You get |
 |---|---|---|
-| A clip of someone talking | A finished reel in one of 14 looks | `reel` |
-| A podcast, webinar or interview | The best moments as vertical clips, scored | `clips` |
-| A wide video with one or more people | 9:16 that follows whoever is speaking | `reframe` |
-| One sentence that needs a punch | 135 effects and 46 caption styles | `effects`, `render` |
-| No footage at all | Titles, charts, counters, maps and cards as video | `render` |
-| A reel you like | Its pace and colours as your own style | `style` |
-| A YouTube tutorial | A Claude skill, a written procedure and a prompt | `skill` |
-| A business | A score for how often AI recommends it, and who it names instead | `audit` |
-| A local shop or clinic | A fast website that people and AI can read | `site`, `sitecheck` |
-| Any other job | 39 open tools, with advice on which to pick | `toolbox` |
+| `reel` | a video of someone talking | a finished reel in one of 14 looks |
+| `make` | a script or an idea | a reel with nobody on screen, in one of 5 looks: paper-cut, comic, neon, chalkboard, gold |
+| `clips` | a long video | its best parts as vertical clips, with a score and reasons |
+| `reframe` | a wide video | 9:16 that follows the person who speaks |
+| `style` | a reel you like | its rhythm, colours and caption place as a look of your own |
+| `preview` | a project | a page in your browser to play it and change words, colours and timing |
+| `validate`, `stills`, `render` | a plan | mistakes with fixes, pictures, the film |
+| `finish` | a finished film | cover picture, small copy for WhatsApp, caption draft |
+| `effects`, `describe` | a word such as "money" | effects that fit, with all their options |
+| `sounds`, `beats` | | sound effects and music beds as files, the beat of a song |
+| `skill` | a tutorial video or its transcript | step-by-step instructions an AI can follow |
+| `audit` | a business | how often AI assistants recommend it, and who they name instead |
+| `site`, `sitecheck` | facts about a local business | a fast website, and a check whether AI assistants can read it |
+| `toolbox` | any other job | 39 open tools by other people, with advice |
 
-So it is a reel studio first. The last four are for the work around the reels: learning a method from a video, getting a client found, and giving the reel a page to send people to. Together they cover what a small content agency does for a client.
+`python studio.py COMMAND --help` shows every option. There are 145 effects, 47 caption styles, 15 backgrounds and 6 transitions: [see the list](docs/EFFECTS.md).
 
-## Start
-
-You need [Python](https://www.python.org) 3.10 or newer, [Node.js](https://nodejs.org) 20 or newer, [ffmpeg](https://ffmpeg.org) and Google Chrome.
-
-```bash
-git clone https://github.com/sayantann11/reel-studio.git
-cd reel-studio
-python studio.py setup      # installs the rest, about 2 GB with the speech model
-python studio.py check      # says what is missing and how to get it
-```
-
-On Mac and Linux the command may be `python3`.
-
-### The easy way: ask Claude
-
-Open the folder in Claude Code and say what you want. Seven skills in `.claude/skills` tell Claude how to run each tool.
-
-> Make a reel from talk.mp4. It is in Hindi, about loans, calm and trustworthy.
-
-> Find the 3 best clips in podcast.mp4 and export them.
-
-> Turn this tutorial transcript into a skill.
-
-> Does ChatGPT recommend my clinic in Pune?
-
-### By hand
-
-```bash
-python studio.py styles                                      # the 14 looks
-python studio.py reel talk.mp4 --style glass --stills        # plan it and look at pictures
-python studio.py reel --render projects/talk-reel            # render it
-```
-
-## The studio, room by room
-
-```
-studio.py          the front door: every command starts here
-fx/                effects engine: 135 effects, 46 caption styles
-editor/            reel maker, clip finder, speaker framing, style copier
-sound/             18 sound effects, made from code
-yt-to-skill/       video to skill
-ai-visibility/     AI search audit
-site-kit/          business website and AI readiness check
-toolbox/           guide to 39 open tools and a downloader
-docs/EFFECTS.md    every effect with its options
-projects/          your work, never sent to GitHub
-.claude/skills/    how Claude uses each tool
-```
+![Some of the effects, with their sample words](docs/effects.jpg)
 
 ## How a reel is made
 
-1. **Listen.** Every word gets a time. Hindi works, and is written as Hinglish on screen unless you add `--hindi-letters`.
-2. **Tighten.** Silence, "um" and repeated first tries are cut.
+1. **Listen.** Every word gets a time. Hindi works, and is written in English letters unless you add `--hindi-letters`.
+2. **Tighten.** Long pauses, "um" and repeated first tries are cut.
 3. **Frame.** Wide video becomes 9:16 on the speaker.
-4. **Cut out.** The person is separated from the room, so words can go behind the head.
-5. **Plan.** For each sentence, the number, the "no" or the key word gets an effect from the chosen look. It is all in `plan.json`, which you can edit.
-6. **Look.** Still pictures come first.
-7. **Render and check.** Size, length, loudness, peaks and black frames are tested.
+4. **Plan.** Rules choose effects for each sentence. You or an AI improve the plan.
+5. **Look.** Still pictures come first.
+6. **Draw and check.** Size, length, loudness, peaks and black frames are tested.
 
-A 10 second clip takes about 3 to 4 minutes on a 4 core machine with no graphics card. A one minute reel takes about 15 to 20.
+Automatic listening makes mistakes: in one test a spoken "10 lakh" was written as "10,00,00,000". So numbers are locked. A number on screen that is not in your script stops the render. Without a script, a person has to listen and confirm it.
 
-## The 14 looks
+## The preview page
 
-| Look | For |
+`python studio.py preview projects/NAME` opens the project in your browser. It is drawn by the same engine as the film. You can play it with sound, move through it, change effects and words, check for mistakes, save, and draw the film. Only your computer can open the page. Stop it with Ctrl+C.
+
+## How long it takes
+
+Measured on a computer with 4 cores and no graphics card:
+
+| Job | Time |
 |---|---|
-| `clean` | Any talking clip |
-| `dreamscape` | Hopes, stories, imagine if |
-| `spotlight` | Secrets, one big claim |
-| `tight-type` | Strong opinions, warnings |
-| `echo` | Rhythm, repeated points |
-| `backdrop` | List of topics, one colour per point |
-| `glass` | Finance, apps, calm trust |
-| `glow-trail` | Night look, tech, premium |
-| `flower` | Festival, thanks, happy news |
-| `collage` | Stories, about me, culture |
-| `paper` | Explainers, news, money lessons |
-| `podcast` | Clips from long talks, two people |
-| `editorial` | Premium brands, calm voice |
-| `data` | Numbers, loans, savings |
+| 8 second talking clip, look `clean`, from video to finished reel | 55 seconds |
+| The same clip again in the look `echo`, which needs the person cut out | 1 minute 33 seconds |
+| 30 second reel without a presenter, look `bold` | 1 minute 44 seconds |
+| Pictures only of that 30 second reel | 8 seconds |
 
-Copy one in `editor/styles.json` to make your own.
+`python studio.py speed` finds the fastest way to draw on your computer. A second run is quicker, because finished steps and unchanged parts of the film are kept.
 
-## Know before you publish
+## Honest limits
 
-- **Check numbers and names.** Automatic listening makes mistakes. In a test, a spoken "10 lakh" was written as "10,00,00,000". The tool lists every number it heard so you can check.
-- **Replace sample text.** The effects come with example words. The renderer names any that are still there.
-- **Scores are rules.** Clip scores sort the list. They do not predict views.
-- **AI answers change.** Treat an audit as a snapshot, and repeat it monthly.
-- **Effects use what you give them.** Never show reviews, results or follower counts that are not real.
-- Tested on Linux. It is written to run on Windows and Mac too, but has not been tried there yet.
+- The first plan is a draft by fixed rules. Someone with judgement, a person or an AI, has to improve it.
+- Names are often heard wrongly. A script fixes that.
+- Following the right speaker is a guess from faces and moving mouths. Check it when two people talk.
+- Clip scores sort a list. They do not predict views.
+- AI answers about a business change from day to day. Repeat an audit every month.
+- ElevenLabs voices need your own account. Speech made on its free plan may not be used commercially.
+- The studio never posts anything. That step is yours.
+- Tested on Linux. See the note about Windows and Mac above.
 
-## Where it comes from
+## Find your way
 
-The tools here were written from scratch to do the jobs of products that are closed, paid or for Mac only. They share no code or artwork with them. Fonts, models and libraries by others are listed in [CREDITS.md](CREDITS.md).
+```
+AGENTS.md          guide for any AI
+studio.py          every command starts here
+docs/              worked examples, file formats, list of effects
+examples/          small projects you can run
+projects/          your work, never sent to GitHub
+core/              plan checker, number lock, reports
+editor/            reel maker, script to reel, clip finder, framing
+fx/                effects engine
+sound/             sound effects and music
+yt-to-skill/  ai-visibility/  site-kit/  toolbox/     the other tools
+.claude/skills/    one short guide for each job
+```
+
+Worked examples: [talking video](docs/examples/1-talking-video.md), [no presenter](docs/examples/2-no-presenter.md), [paper-cut](docs/examples/3-paper-cut.md), [long video to clips](docs/examples/4-long-video-to-clips.md), [website](docs/examples/5-website-from-a-form.md). File formats: [plan.json](docs/plan-format.md), [scenes.json](docs/scenes-format.md).
+
+The code here was written from scratch. Fonts, models, sounds and libraries by other people are listed in [CREDITS.md](CREDITS.md).

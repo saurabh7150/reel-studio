@@ -11,3 +11,8 @@ fx/.tmp/
 .DS_Store
 /*.jpg
 /*.mp4
+.venv
+.studio.json
+.pytest_cache/
+selftest-report.txt
+selftest/

@@ -1,6 +1,60 @@
-<!doctype html><meta charset=utf8><link rel=stylesheet href="/fonts.css"><script type=importmap>{"imports":{"three":"/three/three.module.js","three/addons/":"/three-addons/"}}</script><style>
-*{box-sizing:border-box;margin:0;padding:0}html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
-#root,#under,#cam,#cam>*,#front,#over{position:absolute;left:0;top:0;width:1080px;height:1920px}#root{overflow:hidden;background:#0c0d11}#cam{transform-origin:0 0}
-canvas{display:block}#per{transform-origin:0 0}.L{position:absolute;inset:0;font-family:Inter,Mukta;-webkit-font-smoothing:antialiased}</style>
-<div id=root><div id=under></div><div id=cam><canvas id=bgc width=1080 height=1920></canvas><div id=behind></div><canvas id=per width=1080 height=1920></canvas></div><div id=front></div><div id=over></div></div>
-<script type=module src="/engine.js"></script>
+<!doctype html><meta charset="utf8" /><link rel="stylesheet" href="/fonts.css" />
+<script type="importmap">
+  { "imports": { "three": "/three/three.module.js", "three/addons/": "/three-addons/" } }
+</script>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  html,
+  body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: #000;
+  }
+  #root,
+  #under,
+  #cam,
+  #cam > *,
+  #front,
+  #over {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1080px;
+    height: 1920px;
+  }
+  #root {
+    overflow: hidden;
+    background: #0c0d11;
+  }
+  #cam {
+    transform-origin: 0 0;
+  }
+  canvas {
+    display: block;
+  }
+  #per {
+    transform-origin: 0 0;
+  }
+  .L {
+    position: absolute;
+    inset: 0;
+    font-family: Inter, Mukta;
+    -webkit-font-smoothing: antialiased;
+  }
+</style>
+<div id="root">
+  <div id="under"></div>
+  <div id="cam">
+    <canvas id="bgc" width="1080" height="1920"></canvas>
+    <div id="behind"></div>
+    <canvas id="per" width="1080" height="1920"></canvas>
+  </div>
+  <div id="front"></div>
+  <div id="over"></div>
+</div>
+<script type="module" src="/engine.js"></script>
