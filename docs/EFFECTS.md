@@ -1,6 +1,6 @@
 # Effects and caption styles
 
-213 in all. Made by `node fx/catalog.mjs --write`; don't edit by hand.
+217 in all. Made by `node fx/catalog.mjs --write`; don't edit by hand.
 
 Search instead of reading it all: `python studio.py effects money`. Exact options with limits: `python studio.py describe tight-type`.
 
@@ -337,7 +337,11 @@ Search instead of reading it all: `python studio.py effects money`. Exact option
 | `cut-iris` | next scene | The picture closes to a dot and opens on the next scene | `color` |  |
 | `cutout-move` | move over, side | You slide aside as a cut-out, leaving room for a card on the empty side | `text` `items` `side` `color` | footage, cut-out |
 | `film-burn` | between two scenes | A warm film burn blooms over the cut; put its middle on the cut |  | footage |
+| `paper-crumple` | next scene | A sheet covers the picture, is crushed into a ball and thrown out | `color` |  |
+| `paper-iris` | next scene | Rings of torn paper close over the picture and open again | `color` |  |
+| `paper-peel` | next scene | A sheet slides in and is peeled off towards the corner like a page | `color` |  |
 | `paper-rip` | next scene | A sheet of paper slides over the picture and is ripped open down the middle, white core showing | `color` |  |
+| `paper-scissors` | next scene | A sheet covers the picture, scissors cut it from corner to corner and the halves fall away | `color` |  |
 | `paper-sheets` | next scene | Three coloured sheets sweep across one after the other | `color` |  |
 | `paper-strips` | next scene | Paper strips close like a blind and open again | `color` |  |
 | `paper-window` | reveal | Scissors cut a shape out of paper and your shot shows through the hole | `color` `shape` | footage |

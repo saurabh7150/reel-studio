@@ -143,6 +143,7 @@
   "kind": "backdrop",
   "needs_footage": false,
   "uses_cutout": false,
+  "film": true,
   "file": "fx/web/fx/k_paper.js",
   "options": {
    "color": {
@@ -172,6 +173,7 @@
   "kind": "backdrop",
   "needs_footage": false,
   "uses_cutout": false,
+  "film": true,
   "file": "fx/web/fx/k_paper.js",
   "options": {
    "color": {
@@ -201,6 +203,7 @@
   "kind": "backdrop",
   "needs_footage": false,
   "uses_cutout": false,
+  "film": true,
   "file": "fx/web/fx/k_paper.js",
   "options": {
    "color": {
@@ -230,6 +233,7 @@
   "kind": "backdrop",
   "needs_footage": false,
   "uses_cutout": false,
+  "film": true,
   "file": "fx/web/fx/k_paper.js",
   "options": {
    "color": {
@@ -259,6 +263,7 @@
   "kind": "backdrop",
   "needs_footage": false,
   "uses_cutout": false,
+  "film": true,
   "file": "fx/web/fx/k_paper.js",
   "options": {
    "color": {
@@ -283,6 +288,7 @@
   "kind": "backdrop",
   "needs_footage": false,
   "uses_cutout": false,
+  "film": true,
   "file": "fx/web/fx/k_paper.js",
   "options": {
    "color": {
@@ -312,6 +318,7 @@
   "kind": "backdrop",
   "needs_footage": false,
   "uses_cutout": false,
+  "film": true,
   "file": "fx/web/fx/k_paper.js",
   "options": {
    "color": {
@@ -4510,6 +4517,7 @@
   "kind": "graphic",
   "needs_footage": false,
   "uses_cutout": false,
+  "film": true,
   "file": "fx/web/fx/k_paper.js",
   "options": {
    "text": {
@@ -4549,6 +4557,7 @@
   "kind": "graphic",
   "needs_footage": false,
   "uses_cutout": false,
+  "film": true,
   "file": "fx/web/fx/k_paper.js",
   "options": {
    "title": {
@@ -4587,6 +4596,7 @@
   "kind": "graphic",
   "needs_footage": false,
   "uses_cutout": false,
+  "film": true,
   "file": "fx/web/fx/k_paper.js",
   "options": {
    "item": {
@@ -4636,6 +4646,7 @@
   "kind": "graphic",
   "needs_footage": false,
   "uses_cutout": false,
+  "film": true,
   "file": "fx/web/fx/k_paper.js",
   "options": {
    "title": {
@@ -4667,6 +4678,7 @@
   "kind": "graphic",
   "needs_footage": false,
   "uses_cutout": false,
+  "film": true,
   "file": "fx/web/fx/k_paper.js",
   "options": {
    "num": {
@@ -4703,6 +4715,7 @@
   "kind": "graphic",
   "needs_footage": false,
   "uses_cutout": false,
+  "film": true,
   "file": "fx/web/fx/k_paper.js",
   "options": {
    "cast": {
@@ -4741,6 +4754,7 @@
   "kind": "graphic",
   "needs_footage": false,
   "uses_cutout": false,
+  "film": true,
   "file": "fx/web/fx/k_paper.js",
   "options": {
    "item": {
@@ -4811,6 +4825,7 @@
   "kind": "graphic",
   "needs_footage": false,
   "uses_cutout": false,
+  "film": true,
   "file": "fx/web/fx/k_paper.js",
   "options": {
    "items": {
@@ -4848,6 +4863,7 @@
   "kind": "graphic",
   "needs_footage": false,
   "uses_cutout": false,
+  "film": true,
   "file": "fx/web/fx/k_paper.js",
   "options": {
    "text": {
@@ -4888,6 +4904,7 @@
   "kind": "graphic",
   "needs_footage": false,
   "uses_cutout": false,
+  "film": true,
   "file": "fx/web/fx/k_paper.js",
   "options": {
    "left": {
@@ -6531,6 +6548,60 @@
   "options": {}
  },
  {
+  "id": "paper-crumple",
+  "group": "transition",
+  "say": "next scene",
+  "does": "A sheet covers the picture, is crushed into a ball and thrown out",
+  "kind": "transition",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "film": true,
+  "file": "fx/web/fx/k_paper.js",
+  "options": {
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#F5B72E"
+   }
+  }
+ },
+ {
+  "id": "paper-iris",
+  "group": "transition",
+  "say": "next scene",
+  "does": "Rings of torn paper close over the picture and open again",
+  "kind": "transition",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "film": true,
+  "file": "fx/web/fx/k_paper.js",
+  "options": {
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#F5B72E"
+   }
+  }
+ },
+ {
+  "id": "paper-peel",
+  "group": "transition",
+  "say": "next scene",
+  "does": "A sheet slides in and is peeled off towards the corner like a page",
+  "kind": "transition",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "film": true,
+  "file": "fx/web/fx/k_paper.js",
+  "options": {
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#F5B72E"
+   }
+  }
+ },
+ {
   "id": "paper-rip",
   "group": "transition",
   "say": "next scene",
@@ -6538,6 +6609,25 @@
   "kind": "transition",
   "needs_footage": false,
   "uses_cutout": false,
+  "film": true,
+  "file": "fx/web/fx/k_paper.js",
+  "options": {
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#F5B72E"
+   }
+  }
+ },
+ {
+  "id": "paper-scissors",
+  "group": "transition",
+  "say": "next scene",
+  "does": "A sheet covers the picture, scissors cut it from corner to corner and the halves fall away",
+  "kind": "transition",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "film": true,
   "file": "fx/web/fx/k_paper.js",
   "options": {
    "color": {
@@ -6555,6 +6645,7 @@
   "kind": "transition",
   "needs_footage": false,
   "uses_cutout": false,
+  "film": true,
   "file": "fx/web/fx/k_paper.js",
   "options": {
    "color": {
@@ -6572,6 +6663,7 @@
   "kind": "transition",
   "needs_footage": false,
   "uses_cutout": false,
+  "film": true,
   "file": "fx/web/fx/k_paper.js",
   "options": {
    "color": {

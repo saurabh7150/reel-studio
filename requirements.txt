@@ -4,5 +4,6 @@ onnxruntime
 opencv-python-headless>=4.10
 pillow
 scipy
+shapely>=2
 youtube-transcript-api>=1.2
 anthropic>=2

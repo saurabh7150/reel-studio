@@ -56,6 +56,7 @@ Choose one for the whole reel.
 | `look` | Good for |
 |---|---|
 | `paper` | stories and everyday tips, with cut-paper people and things |
+| `film-paper` | the same as `paper`, built from real cards with real shadows; slow, only if the person asks for it |
 | `bold` | loud claims and offers, comic colours |
 | `neon` | apps, data, technology, dark |
 | `class` | lessons and how-to, chalkboard |
@@ -85,7 +86,7 @@ Dark backgrounds, good for every effect: `bg-gradient`, `bg-sunset`, `bg-spotlig
 
 Light backgrounds: `bg-halftone` and `bg-notebook`. Use them only in the look `bold`, and only with `tight-type` (with `"color": "#1a1024"`), `stamp-slam` or `payoff-tag`. White words can't be read on them.
 
-## Effects for paper
+## Effects for paper and film-paper
 
 | `fx` | Options |
 |---|---|

@@ -43,6 +43,7 @@ TOP = {
     'music_level': 'loudness of the music, 0 to 1',
     'beats': 'times of the music beats',
     'scenes': 'scene list of a reel with no presenter',
+    'film': 'true: paper scenes are built and lit in Blender (the look film-paper)',
     'note': 'anything you want to remember',
 }
 PART = {

@@ -240,6 +240,30 @@ window.FX = {
     await Promise.all([...fonts].map((f) => document.fonts.load(f, 'Aक').catch(() => {})));
     return { defaults: bad };
   },
+  /**
+   * For the film look: every paper card on screen at second t, back to front, as [name, a, b, c, d, e, f, z, alpha].
+   * Cards that were not in an earlier answer are described in full in `made`. Needs FILMING, see ../film.mjs.
+   */
+  async cards(t) {
+    const { plainCard } = await import('./paper.js');
+    const told = (this.told ??= new Set()),
+      made = {},
+      list = [];
+    await this.draw(t);
+    const act = live.filter((l) => l.fn && t >= l.start - 1e-6 && t < l.end - 1e-6);
+    for (const layer of [...act.map((l) => [l, l.c.behind]), ...act.map((l) => [l, l.c.front])]) {
+      const [l, at] = layer;
+      if (!at.filmed || +(at.style.opacity || 1) < 0.5) continue; // paper does not fade, it is there or not
+      for (const q of at.filmed) {
+        if (Math.abs(q.m[0] * q.m[3] - q.m[1] * q.m[2]) < 1e-5) continue;
+        const name = `${l.index}.${q.card.id}`;
+        if (!told.has(name)) made[name] = plainCard(q.card);
+        told.add(name);
+        list.push([name, ...[...q.m, q.z, q.alpha].map((v) => +v.toFixed(5))]);
+      }
+    }
+    return { made, list };
+  },
   async draw(t) {
     const i = clip
       ? o.loop

@@ -490,9 +490,9 @@ const times = (a, b) => [
 ];
 
 class Node {
-  constructor(parent, o) {
+  constructor(parent, o, id = ++count) {
     this.kids = [];
-    this.id = ++count;
+    this.id = id;
     this.hidden = false;
     this.alpha = 1;
     this.x = this.y = this.z = this.r = 0;
@@ -522,6 +522,9 @@ export function paper(layer, { jitter = 1 } = {}) {
     blurred = canvas(270, 480),
     e = blurred.getContext('2d', CPU);
   const camera = { x: 0, y: 0, k: 1, r: 0 };
+  const filming = !!globalThis.FILMING; // the cards go to a real camera instead of this canvas, see ../film.mjs
+  let own = 0; // when filming, numbers start again for each effect: the same effect then gives the same pictures
+  const number = () => (filming ? ++own : ++count);
 
   /** Every visible card with its place on screen, far to near. */
   function flat(pose) {
@@ -553,7 +556,7 @@ export function paper(layer, { jitter = 1 } = {}) {
     const eye = [Math.cos(a) * k, Math.sin(a) * k, -Math.sin(a) * k, Math.cos(a) * k, 0, 0];
     for (const n of root.kids) walk(n, [1, 0, 0, 1, 0, 0], 0, 1, null);
     for (const q of out) {
-      const near = FAR / (FAR - q.z); // nearer cards move more with the camera
+      const near = filming ? 1 : FAR / (FAR - q.z); // nearer cards move more with the camera; a real one does that itself
       q.m = times(eye, times([near, 0, 0, near, -camera.x * near, -camera.y * near], q.m));
     }
     return out.sort((a, b) => a.z - b.z || a.order - b.order);
@@ -574,10 +577,10 @@ export function paper(layer, { jitter = 1 } = {}) {
     canvas: cv,
     camera,
     /** a part whose pieces move together */
-    group: (parent, o) => new Node(parent || root, o),
+    group: (parent, o) => new Node(parent || root, o, number()),
     /** a card. lift: gap to the card below (its shadow); thick: 0 for print; wobble: how unsteady the scissors were */
     cut(parent, s, c, o = {}) {
-      const n = new Node(parent || root, o);
+      const n = new Node(parent || root, o, number());
       const wobble = o.wobble ?? 0.012;
       n.card = {
         id: n.id,
@@ -594,6 +597,7 @@ export function paper(layer, { jitter = 1 } = {}) {
     draw(t, pose) {
       pose?.(t);
       const list = flat(Math.round(t * 12));
+      if (filming) return void (layer.filmed = list);
       g.setTransform(1, 0, 0, 1, 0, 0);
       g.globalAlpha = 1;
       g.clearRect(0, 0, 1080, 1920);
@@ -646,6 +650,30 @@ export function paper(layer, { jitter = 1 } = {}) {
   };
   return P;
 }
+
+// ---------- for the film look: cards as plain data ----------
+/** Steps of a shape without the parts only the canvas needs. Letters become a mask with its place. */
+const plainShape = (s) =>
+  s.steps.map((q) => {
+    const more = q.grow ? { grow: q.grow } : {};
+    if (q.shape) return { how: q.how, shape: plainShape(q.shape), ...more };
+    if (q.t == null) return { how: q.how, p: q.p, ...(q.line ? { line: q.line } : {}), ...more };
+    const [x0, y0, x1, y1] = q.box,
+      u = Math.min(420, 3000 / (x1 - x0)),
+      m = canvas((x1 - x0) * u, (y1 - y0) * u),
+      g = m.getContext('2d', CPU);
+    g.setTransform(u, 0, 0, u, -x0 * u, y1 * u);
+    g.fillStyle = g.strokeStyle = '#fff';
+    g.lineJoin = g.lineCap = 'round';
+    paint(g, { steps: [{ ...q, how: 'add', grow: 0 }] });
+    return { how: q.how, mask: m.toDataURL().split(',')[1], u, x: x0, y: y1, ...more };
+  });
+export const plainCard = (card) => ({
+  shape: plainShape(card.shape),
+  colour: rgb(card.colour),
+  thick: card.thick,
+  lift: card.lift,
+});
 
 /** Real page text on top of drawn letters, see-through: fonts get loaded and the layout check can read it. */
 export function ghost(layer, t, x, y, w, size, font = 'Anton,HFat') {

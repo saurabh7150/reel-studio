@@ -11,7 +11,7 @@ import numpy as np
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
-for p in ('fx', 'editor', 'sound', ''):
+for p in ('fx', 'editor', 'sound', 'paperfilm', ''):
     sys.path.insert(0, str(ROOT / p))
 SR = 16000
 

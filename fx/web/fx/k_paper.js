@@ -1,6 +1,6 @@
 // The quick paper look: cut-card backgrounds, people, things, titles and transitions, 12 poses a second.
 // Units: the frame is 9 wide and 16 tall, middle (0, 0), y up. See ../paper.js.
-import { def } from '../engine.js';
+import { def as add } from '../engine.js';
 import * as K from '../kit.js';
 import * as S from '../paper.js';
 import { act, person, WHO } from '../people.js';
@@ -14,6 +14,8 @@ const RED = '#E2412E',
   PURPLE = '#533D76';
 const high = (y, auto) => (y === '' || y == null ? auto : 8 - 16 * +y); // option y (0 top, 1 bottom) to units
 const cat = 'paper';
+/** Everything in this file is made of cards, so the film look can build it for real (paperfilm/). */
+const def = (id, meta, make) => add(id, { film: true, ...meta }, make);
 
 /** How a card lands: bigger and turned, then down on the table. */
 function land(n, t, at, { r = 0, k = 1, from = 1.5, turn = 14 } = {}) {
@@ -725,4 +727,66 @@ across('strips', 'Paper strips close like a blind and open again', (P, c) => {
         b = E.in(clamp((p - 0.56 - i * 0.018) / 0.33));
       s.set({ x: q * 12.4 * (1 - a) - q * 12.4 * b });
     });
+}); // prettier-ignore
+across('scissors', 'A sheet covers the picture, scissors cut it from corner to corner and the halves fall away', (P, c) => {
+  const slope = (x) => x * 0.67; // the line of the cut
+  const half = [1, -1].map((q) => {
+    const g = P.group(null, { cast: 1.3, still: true });
+    P.cut(g, poly([[-8, slope(-8)], [8, slope(8)], [8, q * 17], [-8, q * 17]]), 'white', { z: 0.3, wobble: 0 });
+    P.cut(g, poly([[-8, slope(-8) + q * 0.09], [8, slope(8) + q * 0.09], [8, q * 17], [-8, q * 17]]), q > 0 ? c.o.color : shade(c.o.color, 0.88), { z: 0.33, wobble: 0, thick: 0.01 });
+    return g;
+  });
+  const whole = P.cut(null, box(-8, -17, 8, 17), c.o.color, { z: 0.45, wobble: 0, still: true });
+  const tool = prop(P, null, 'scissors', { k: 1.5, z: 0.7, r: 34 });
+  return (p) => {
+    const cover = E.out(clamp(p / 0.36)),
+      snip = clamp((p - 0.38) / 0.24),
+      open = E.in(clamp((p - 0.56) / 0.44));
+    half.forEach((g, i) => {
+      const q = i ? -1 : 1;
+      g.set({ x: lerp(-11, 0, cover) - q * open * 4, y: q * open * 17, r: q * open * 14 });
+    });
+    whole.set({ x: lerp(-13, 0, cover), hidden: snip > 0.4 });
+    const x = lerp(-6.5, 8.5, snip);
+    tool.live(snip * 0.9);
+    tool.set({ x, y: slope(x), hidden: snip <= 0 || snip >= 1 });
+  };
+}); // prettier-ignore
+across('peel', 'A sheet slides in and is peeled off towards the corner like a page', (P, c) => {
+  const g = P.group(null, { cast: 1.4, still: true });
+  P.cut(g, rr(13, 20, 0.2), 'white', { z: 0.3, x: 0.14, y: -0.14 });
+  P.cut(g, rr(13, 20, 0.2), c.o.color, { z: 0.34, thick: 0.01 });
+  return (p) => {
+    const a = E.out(clamp(p / 0.42)),
+      b = E.in(clamp((p - 0.54) / 0.46));
+    g.set({ x: lerp(14, 0, a) - 13 * b, y: lerp(-6, 0, a) + 15 * b, r: lerp(-9, 0, a) + 24 * b });
+  };
+}); // prettier-ignore
+across('crumple', 'A sheet covers the picture, is crushed into a ball and thrown out', (P, c) => {
+  const flat = P.cut(null, rr(12, 19, 0.2), c.o.color, { z: 0.3, still: true, cast: 1.2 }),
+    r = K.rng(5),
+    lump = (n, a) => poly(Array.from({ length: n }, (_, i) => { const w = (i / n) * Math.PI * 2, q = a * (0.8 + 0.3 * r()); return [q * Math.cos(w), q * 1.15 * Math.sin(w)]; }));
+  const ball = P.group(null, { z: 0.4, cast: 1.4 });
+  P.cut(ball, lump(17, 4.4), c.o.color);
+  for (let i = 0; i < 16; i++) P.cut(ball, poly([0, 1, 2].map(() => [(r() - 0.5) * 6, (r() - 0.5) * 6.6])), shade(c.o.color, 0.72 + r() * 0.55), { z: 0.02 + i * 0.002, thick: 0, wobble: 0 });
+  return (p) => {
+    const a = E.out(clamp(p / 0.4)),
+      b = clamp((p - 0.54) / 0.46);
+    flat.set({ y: lerp(19, 0, a), hidden: b > 0 });
+    ball.set({ hidden: b <= 0, k: lerp(2.6, 0.45, E.out(b)), x: 9 * b ** 3, y: 11 * b ** 3, r: -140 * b });
+  };
+}); // prettier-ignore
+across('iris', 'Rings of torn paper close over the picture and open again', (P, c) => {
+  const ring = (inner, seed) => {
+    const e = S.tornEdge(0, 6.4, 0, seed, 0.35),
+      hole = poly(e.slice(0, -2).map(([a, d]) => [(inner + d) * Math.cos(a), (inner + d) * Math.sin(a)]));
+    return S.minus(el(26, 26, 0, 0, 60), hole);
+  };
+  const g = [[shade(c.o.color, 0.72), 3], [c.o.color, 7], ['white', 11]].map(([col, seed], i) => P.cut(null, ring(3, seed), col, { z: 0.5 - i * 0.12, wobble: 0, still: true }));
+  const lid = P.cut(null, box(-7, -11, 7, 11), c.o.color, { z: 0.6, still: true });
+  return (p) => {
+    const q = p < 0.5 ? 1 - E.io(clamp(p / 0.42)) : E.io(clamp((p - 0.58) / 0.42));
+    g.forEach((n, i) => n.set({ k: 0.42 + q * (3 - i * 0.45), hidden: q > 0.995 }));
+    lid.set({ hidden: q > 0.03 }); // smaller rings would no longer reach the edge of the frame
+  };
 }); // prettier-ignore

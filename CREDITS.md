@@ -19,6 +19,8 @@ The studio's own code was written from scratch. The parts below were made by oth
 - [faster-whisper](https://github.com/SYSTRAN/faster-whisper) (MIT) with the speech model Whisper large-v3-turbo by OpenAI (MIT)
 - [OpenCV](https://opencv.org), [ONNX Runtime](https://onnxruntime.ai), NumPy, SciPy and Pillow
 - [youtube-transcript-api](https://github.com/jdepoix/youtube-transcript-api) (MIT) and the [Anthropic SDK](https://github.com/anthropics/anthropic-sdk-python) (MIT)
+- [Shapely](https://shapely.readthedocs.io) (BSD-3-Clause)
+- [Blender](https://www.blender.org) (GPL), only when you ask for it with `setup --film`; films made with it are yours
 - [ffmpeg](https://ffmpeg.org), [Node.js](https://nodejs.org) and Google Chrome, which you install yourself
 
 ## Sounds

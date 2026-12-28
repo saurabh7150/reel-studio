@@ -56,7 +56,7 @@ The AI reads [AGENTS.md](AGENTS.md) by itself, and finds eight short job guides.
 | Command | You have | You get |
 |---|---|---|
 | `reel` | a video of someone talking | a finished reel in one of 14 looks |
-| `make` | a script or an idea | a reel with nobody on screen, in one of 5 looks: paper-cut, comic, neon, chalkboard, gold |
+| `make` | a script or an idea | a reel with nobody on screen, in one of 6 looks: paper-cut, film paper, comic, neon, chalkboard, gold |
 | `clips` | a long video | its best parts as vertical clips, with a score and reasons |
 | `reframe` | a wide video | 9:16 that follows the person who speaks |
 | `style` | a reel you like | its rhythm, colours and caption place as a look of your own |
@@ -70,9 +70,21 @@ The AI reads [AGENTS.md](AGENTS.md) by itself, and finds eight short job guides.
 | `site`, `sitecheck` | facts about a local business | a fast website, and a check whether AI assistants can read it |
 | `toolbox` | any other job | 39 open tools by other people, with advice |
 
-`python studio.py COMMAND --help` shows every option. There are 145 effects, 47 caption styles, 15 backgrounds and 6 transitions: [see the list](docs/EFFECTS.md).
+`python studio.py COMMAND --help` shows every option. There are 145 effects, 47 caption styles, 15 backgrounds and 10 transitions: [see the list](docs/EFFECTS.md).
 
 ![Some of the effects, with their sample words](docs/effects.jpg)
+
+## Film paper, an optional look
+
+`film-paper` takes the same scenes as `paper` and builds them from real cards in [Blender](https://www.blender.org), with real light and shadows. Between scenes the last picture is ripped, cut, peeled or crushed. It is slow, so it is a choice for special reels and not the normal way. Set it up once with `python studio.py setup --film`, then:
+
+```bash
+python studio.py make examples/paper-cut/scenes.json --look film-paper --stills
+```
+
+![The paper-cut example in the look film-paper](docs/examples/film-paper.jpg)
+
+More: [film paper](docs/examples/6-film-paper.md).
 
 ## How a reel is made
 
@@ -99,6 +111,7 @@ Measured on a computer with 4 cores and no graphics card:
 | The same clip again in the look `echo`, which needs the person cut out | 1 minute 33 seconds |
 | 30 second reel without a presenter, look `bold` | 1 minute 44 seconds |
 | Pictures only of that 30 second reel | 8 seconds |
+| 32 second reel in the look `film-paper` | 45 minutes |
 
 `python studio.py speed` finds the fastest way to draw on your computer. A second run is quicker, because finished steps and unchanged parts of the film are kept.
 
@@ -111,6 +124,7 @@ Measured on a computer with 4 cores and no graphics card:
 - AI answers about a business change from day to day. Repeat an audit every month.
 - ElevenLabs voices need your own account. Speech made on its free plan may not be used commercially.
 - The studio never posts anything. That step is yours.
+- The look `film-paper` was tested on Linux without a graphics card, with Blender 5.3 as a Python package. It should use a graphics card, or the Blender app, when it finds one, but that has not been tried.
 - Tested on Linux. See the note about Windows and Mac above.
 
 ## Find your way
@@ -124,11 +138,12 @@ projects/          your work, never sent to GitHub
 core/              plan checker, number lock, reports
 editor/            reel maker, script to reel, clip finder, framing
 fx/                effects engine
+paperfilm/         film paper: paper scenes built in Blender
 sound/             sound effects and music
 yt-to-skill/  ai-visibility/  site-kit/  toolbox/     the other tools
 .claude/skills/    one short guide for each job
 ```
 
-Worked examples: [talking video](docs/examples/1-talking-video.md), [no presenter](docs/examples/2-no-presenter.md), [paper-cut](docs/examples/3-paper-cut.md), [long video to clips](docs/examples/4-long-video-to-clips.md), [website](docs/examples/5-website-from-a-form.md). File formats: [plan.json](docs/plan-format.md), [scenes.json](docs/scenes-format.md).
+Worked examples: [talking video](docs/examples/1-talking-video.md), [no presenter](docs/examples/2-no-presenter.md), [paper-cut](docs/examples/3-paper-cut.md), [film paper](docs/examples/6-film-paper.md), [long video to clips](docs/examples/4-long-video-to-clips.md), [website](docs/examples/5-website-from-a-form.md). File formats: [plan.json](docs/plan-format.md), [scenes.json](docs/scenes-format.md).
 
 The code here was written from scratch. Fonts, models, sounds and libraries by other people are listed in [CREDITS.md](CREDITS.md).
