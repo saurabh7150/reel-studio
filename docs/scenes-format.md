@@ -42,7 +42,7 @@ Name the file, not the folder, when you start from an example. With a folder, `m
 
 | Setting | What it is |
 |---|---|
-| `look` | `paper`, `bold`, `neon`, `class` or `luxe`. It sets captions, cuts, music and the first choice of effects. |
+| `look` | `paper`, `film-paper`, `bold`, `neon`, `class` or `luxe`. It sets captions, cuts, music and the first choice of effects. |
 | `voice` | A recording such as `"voice.mp3"`, `"elevenlabs:VOICE_ID"`, or `"none"`. |
 | `lang` | Language of the voice, such as `"hi"` or `"en"`. |
 | `music` | A style from `python studio.py sounds` (`desi`, `upbeat`, `calm`, `tense`, `bold`), a music file, or `"none"`. |
@@ -69,7 +69,7 @@ Files are named from the folder of `scenes.json`.
 | `drop` | `true`: the music opens up here. Mark one scene at most. Without a mark the studio chooses one near the middle. |
 | `note` | Anything you want to remember. |
 
-Transitions: `paper-rip`, `paper-sheets`, `paper-strips`, `cut-bars`, `cut-iris`, `cut-flash`. When two scenes in a row have the same background and options, the place goes on and there is no transition unless you set `cut`.
+Transitions: `paper-rip`, `paper-sheets`, `paper-strips`, `paper-scissors`, `paper-peel`, `paper-crumple`, `paper-iris`, `cut-bars`, `cut-iris`, `cut-flash`. When two scenes in a row have the same background and options, the place goes on and there is no transition unless you set `cut`.
 
 Some effects already show the whole sentence, for example `tight-type` in the look `bold`. The captions hide themselves in those scenes.
 

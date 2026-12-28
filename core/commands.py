@@ -22,7 +22,7 @@ COMMANDS = {
     ),
     'make': dict(
         group='make',
-        does='reel without a presenter, from a script: voice, scenes, music, paper-cut or graphic look',
+        does='reel without a presenter, from a script: voice, scenes, music, one of 6 looks',
         tool='editor/make.py',
         project='make',
         example='make script.txt --look paper --voice voice.mp3',
@@ -163,7 +163,7 @@ COMMANDS = {
         tool='toolbox/get.py',
         example='toolbox humanizer',
     ),
-    'setup': dict(group='machine', does='install what the tools need', example='setup'),
+    'setup': dict(group='machine', does='install what the tools need; --film adds Blender for the look film-paper', example='setup'),
     'check': dict(group='machine', does='what is installed and what is missing', example='check'),
     'selftest': dict(
         group='machine',

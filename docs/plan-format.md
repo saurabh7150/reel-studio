@@ -54,6 +54,7 @@ All paths are relative to the folder of `plan.json`. All times are seconds from 
 | `script` | Text file with what should be said. Every number on screen must be in it. |
 | `confirmed` | Numbers a person has checked by ear, such as `["10 lakh"]`. `python studio.py confirm` writes it. |
 | `voice` | Voice recording, for a film with no clip. |
+| `film` | `true`: paper scenes are built and lit in Blender, as in the look `film-paper`. Backgrounds must be `bg-paper-...`. |
 | `music` | Music file. It gets quieter while someone speaks. |
 | `music_level` | Loudness of the music, 0 to 1. Left out: 0.34 under a voice, 0.8 alone. |
 | `sfx_level` | Loudness of the sound effects, 0 to 1. Left out: 0.5. |

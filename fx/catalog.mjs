@@ -51,6 +51,7 @@ const effects = (await collect())
       (e.cat === 'captions' ? 'caption' : e.hold || ['punch-zoom'].includes(e.id) ? 'camera' : 'graphic'),
     needs_footage: facts.needs_footage.includes(e.id),
     uses_cutout: facts.uses_cutout.includes(e.id),
+    ...(e.film ? { film: true } : {}), // can be built from real cards, see paperfilm/
     file: e.file,
     options: Object.fromEntries(
       Object.entries(e.opts || {}).map(([k, v]) => [k, describeOption(e.id, k, v)]),

@@ -1,6 +1,6 @@
 # Effects engine
 
-213 effects, backgrounds, transitions and caption styles, written as web pages that are drawn frame by frame. The same second always gives the same picture, so a still shows exactly what the film will show.
+217 effects, backgrounds, transitions and caption styles, written as web pages that are drawn frame by frame. The same second always gives the same picture, so a still shows exactly what the film will show.
 
 When a filmed clip is used, the person can be cut out of the background. That is how words sit behind a head. The studio cuts out only the frames where an effect needs it, because this is slow work.
 
@@ -12,6 +12,7 @@ Most people don't need this folder. Use `python studio.py render`, which checks 
 |---|---|
 | `prep.py` | turns a clip into frames and face positions, and cuts out the person where a plan needs it |
 | `render.mjs` | draws a plan as a film or as pictures |
+| `film.mjs` | notes where every paper card is, for the look film-paper |
 | `sheet.mjs`, `gallery.mjs` | pictures of effects, to choose by eye |
 | `preview.mjs`, `preview/` | the preview page in the browser |
 | `catalog.mjs` | writes `effects.json` and `docs/EFFECTS.md` from the effects |

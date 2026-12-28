@@ -8,6 +8,16 @@
   "colors": ["#F5B72E", "#E2412E", "#1F8A84", "#533D76"],
   "sfx": 0.62
  },
+ "film-paper": {
+  "for": "the same paper scenes built from real cards in Blender, with real shadows and torn scene changes; 30 to 50 minutes a reel",
+  "paper": true,
+  "film": true,
+  "music": "desi",
+  "caption": ["cap-paper", {}],
+  "cuts": ["paper-rip", "paper-scissors", "paper-strips", "paper-crumple", "paper-peel", "paper-iris", "paper-sheets"],
+  "colors": ["#F5B72E", "#E2412E", "#1F8A84", "#533D76"],
+  "sfx": 0.62
+ },
  "bold": {
   "for": "comic yellow and sunset, huge type; offers and loud claims",
   "music": "upbeat",

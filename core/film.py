@@ -12,13 +12,14 @@ PROJECT is a folder with plan.json in it.
 
 import argparse
 import json
+import re
 import shutil
 import subprocess
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path[:0] = [p for p in (str(ROOT), str(ROOT / 'editor'), str(ROOT / 'fx')) if p not in sys.path]
+sys.path[:0] = [p for p in (str(ROOT), str(ROOT / 'editor'), str(ROOT / 'fx'), str(ROOT / 'paperfilm')) if p not in sys.path]
 from common import ff, loudness, norm, probe, run  # noqa: E402
 from hinglish import romanise  # noqa: E402
 
@@ -155,6 +156,11 @@ def validate(plan_file, look=True):
     """All problems of a plan. look=True also draws it once to see where the words sit."""
     place_cues(plan_file)
     problems = plans.check(plan_file)
+    plan = plans.load(plan_file)[1]
+    if isinstance(plan, dict) and plan.get('film'):
+        import camera
+
+        problems += camera.problems(plan)
     errors, _ = plans.split(problems)
     if look and not errors:
         problems += layout(plans.load(plan_file)[0])
@@ -210,11 +216,22 @@ def stills(plan_file, at=None):
         times = [plan['duration'] / 2]
     import prep
 
-    prep.cut_for(plan_file)
+    drawn = plan_file
+    if plan.get('film'):
+        import camera
+
+        if camera.blender():
+            drawn = camera.footage(plan_file, times)
+        else:
+            report.warn(
+                f'Blender is not installed, so these pictures show the quick paper look; get it with: {camera.ALONE}'
+            )
+    else:
+        prep.cut_for(plan_file)
     folder = plan_file.parent / 'stills'
     if folder.exists():
         shutil.rmtree(folder)
-    run('node', RENDER, plan_file, folder, '--still', ','.join(map(str, times)), '--scale', '.4')
+    run('node', RENDER, drawn, folder, '--still', ','.join(map(str, times)), '--scale', '.4')
     sheet = plan_file.parent / 'stills.jpg'
     contact_sheet([folder / f't{t:.2f}.jpg' for t in times], sheet)
     return sheet
@@ -290,8 +307,12 @@ def sound(plan_file):
 
 def render(project, draft=False, anyway=False, name=None):
     """Draw a project. Returns (film, checks)."""
-    plan_file, _ = plans.load(project)
+    plan_file, plan = plans.load(project)
     folder = plan_file.parent
+    if plan.get('film') and not draft:
+        import camera
+
+        camera.need_blender()  # better now than after the sound is mixed
     problems = validate(plan_file)
     if anyway:
         for p in problems:
@@ -300,12 +321,16 @@ def render(project, draft=False, anyway=False, name=None):
         stop_on_errors(problems, folder)
     voice = sound(plan_file)
     _, plan = plans.load(plan_file)
-    import prep
+    drawn = plan_file
+    if plan.get('film') and not draft:  # a draft is for timing, and the quick look has the same timing
+        drawn = camera.footage(plan_file)
+    else:
+        import prep
 
-    prep.cut_for(plan_file)
+        prep.cut_for(plan_file)
     film = folder / (name or ('draft.mp4' if draft else 'reel.mp4'))
     small = ['--scale', '0.5', '--crf', '23', '--preset', 'veryfast'] if draft else []
-    run('node', RENDER, plan_file, film, *small)
+    run('node', RENDER, drawn, film, *small)
     length = plan.get('duration') or probe(film)['dur']
     checks = check_film(film, length, only_hits=not voice and not plan.get('music'))
     if draft:

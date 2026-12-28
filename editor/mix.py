@@ -51,13 +51,18 @@ SOUND = {
     'paper-rip': 'rip',
     'paper-sheets': 'flutter',
     'paper-strips': 'swipe',
+    'paper-scissors': 'snip',
+    'paper-peel': 'page',
+    'paper-crumple': 'crumple',
+    'paper-iris': 'paper',
     'cut-bars': 'whoosh',
     'cut-iris': 'swipe',
     'cut-flash': 'swipe',
 }
 SILENT = ('cap-', 'bg-', 'zoom-hold', 'grade')
 EARLY = {'whoosh': 0.12, 'swipe': 0.12}  # these peak late, so they start before the picture
-LATE = {'paper-rip': 0.34, 'paper-drive': 0.05}  # the sheet lands first, then it tears
+# the sheet lands first, then it tears
+LATE = {'paper-rip': 0.34, 'paper-scissors': 0.26, 'paper-crumple': 0.34, 'paper-drive': 0.05}
 OF_THING = {
     'coin': 'coin',
     'note': 'coins',
@@ -80,6 +85,9 @@ OF_THING = {
 }
 
 
+CHANGES = [f'paper-{x}' for x in ('rip', 'sheets', 'strips', 'scissors', 'peel', 'crumple', 'iris')]
+
+
 def sound_of(effect):
     if effect.get('sfx') is not None:
         return effect['sfx']
@@ -93,15 +101,18 @@ def sound_of(effect):
     return SOUND.get(effect['fx'], 'pop')
 
 
-def effects_track(effects, seconds, level):
-    """All sound effects on one mono track."""
+def effects_track(effects, seconds, level, film=False):
+    """All sound effects on one mono track. film: scene changes start at the cut, there is no sheet that lands first."""
     track = np.zeros(int(seconds * SR) + SR)
     for k, e in enumerate(effects):
         name = sound_of(e)
         if not name:
             continue
         sound = make(name, k) * level * 0.34
-        i = max(0, int((e['start'] - EARLY.get(name, 0) + LATE.get(e['fx'], 0)) * SR))
+        late = LATE.get(e['fx'], 0)
+        if film and e['fx'] in CHANGES:
+            late = (e['end'] - e['start']) / 2
+        i = max(0, int((e['start'] - EARLY.get(name, 0) + late) * SR))
         if i < len(track):
             track[i : i + len(sound)] += sound[: len(track) - i]
     return track[: int(seconds * SR)]
@@ -110,7 +121,7 @@ def effects_track(effects, seconds, level):
 def mix(folder, plan, voice=None):
     folder = Path(folder)
     seconds = plan['duration']
-    track = effects_track(plan['effects'], seconds, plan.get('sfx_level', 0.5))
+    track = effects_track(plan['effects'], seconds, plan.get('sfx_level', 0.5), bool(plan.get('film')))
     wavfile.write(folder / 'sfx.wav', SR, (np.clip(track, -1, 1) * 32767).astype(np.int16))
     music = plan.get('music')
     inputs = ['-i', folder / 'sfx.wav']

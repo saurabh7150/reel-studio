@@ -37,6 +37,11 @@ INSTALL = {
         Darwin='brew install --cask google-chrome',
         Linux='install it from https://www.google.com/chrome',
     ),
+    'blender': dict(
+        Windows='winget install BlenderFoundation.Blender',
+        Darwin='brew install --cask blender',
+        Linux='install it from https://www.blender.org/download/',
+    ),
 }
 
 
@@ -104,7 +109,37 @@ def parts():
             packages and speech_model(),
             'fetched the first time a tool listens (1.6 GB)',
         ),
+        (
+            'film paper',
+            False,
+            packages and film_ready(),
+            'optional, for the look film-paper: python studio.py setup --film (about 430 MB)',
+        ),
     ]
+
+
+def film_ready():
+    """Which Blender the look film-paper would use, or None."""
+    code = 'import camera, shapely; b = camera.blender(); print("Blender" if b else "")'
+    return version(PY, '-c', f'import sys; sys.path.insert(0, {str(ROOT / "paperfilm")!r}); {code}')
+
+
+def setup_film():
+    """Blender for the look film-paper: as a Python package where there is one, else the app."""
+    if not PY.exists():
+        raise Stop('Set up the studio first', next='python studio.py setup')
+    sh(PY, '-m', 'pip', 'install', '-q', '--disable-pip-version-check', 'shapely>=2')
+    if not film_ready():
+        try:
+            sh(PY, '-m', 'pip', 'install', '--disable-pip-version-check', '--only-binary', ':all:', 'bpy')
+        except subprocess.CalledProcessError:
+            pass
+    if not film_ready():
+        raise Stop(
+            'Blender is not offered as a package for this Python version',
+            next=f"install the Blender app, then run this again: {INSTALL['blender'][platform.system()]}",
+        )
+    check()
 
 
 def speech_model():
@@ -242,12 +277,13 @@ def main():
             return 2
         raise problem
     if name in ('setup', 'check'):
-        job = setup if name == 'setup' else check
+        film = name == 'setup' and '--film' in args
+        job = setup_film if film else setup if name == 'setup' else check
         if not as_json:
             return job()
         file = empty_file()
         env = {**os.environ, 'STUDIO_RESULT': str(file)}
-        code = subprocess.run([sys.executable, __file__, name], env=env, stdout=sys.stderr).returncode
+        code = subprocess.run([sys.executable, __file__, name, *args], env=env, stdout=sys.stderr).returncode
         print(file.read_text(encoding='utf-8') or json.dumps(dict(ok=code == 0)))
         file.unlink()
         return code

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """A reel with no presenter, from a script.
 
-  make.py script.txt -o PROJECT [--look paper] [--voice voice.mp3 | --voice elevenlabs:VOICE_ID] [--music desi]
+  make.py script.txt -o PROJECT [--look bold] [--voice voice.mp3 | --voice elevenlabs:VOICE_ID] [--music desi]
   make.py PROJECT                 build it again after editing PROJECT/scenes.json
   make.py --looks                 list the looks
 
@@ -117,7 +117,9 @@ def read_scenes(source, look_name, settings):
         if not isinstance(data, dict):
             data = dict(scenes=data)
     else:
-        data = dict(look=look_name or 'paper')
+        if not look_name:
+            report.warn(f'no look was chosen, so this is bold; the others: {", ".join(k for k in LOOKS if k != "bold")}')
+        data = dict(look=look_name or 'bold')
         data.update({k: v for k, v in settings.items() if v is not None})
         look = look_named(data['look'])
         found = drafts.from_text(text, look, data.get('hero') or 'man', data.get('friend') or 'woman')
@@ -373,6 +375,8 @@ def make_plan(data, words, owner, cuts, seconds, music, facts, voice):
         plan.update(music=music, beats=facts.get('beats', []))
         if data.get('music_level') is not None:
             plan['music_level'] = data['music_level']
+    if look.get('film'):
+        plan['film'] = True
     if data.get('confirmed'):
         plan['confirmed'] = data['confirmed']
     unknown = [e['fx'] for e in plan['effects'] if e['fx'] not in known]

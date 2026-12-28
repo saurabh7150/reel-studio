@@ -44,6 +44,8 @@ python studio.py make projects/paper-cut-make
 
 Paper moves at 12 poses a second on purpose, like stop motion. That is the look and not a fault.
 
+For real cards, shadows and torn scene changes, see [film paper](6-film-paper.md).
+
 ## Your own story
 
 ```

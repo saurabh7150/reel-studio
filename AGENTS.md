@@ -29,6 +29,21 @@ python studio.py COMMAND --help
 
 Longer instructions for each job: `.claude/skills/*/SKILL.md` (same files in `.agents/skills`).
 
+## Which look for `make`?
+
+Pick the look that suits the topic, not the last one used. Paper is one theme among six and never the default choice for everything.
+
+| Look | Good for |
+|---|---|
+| `bold` | loud claims, offers |
+| `neon` | apps, data, technology |
+| `class` | lessons, how-to |
+| `luxe` | premium products, quiet stories |
+| `paper` | stories and everyday tips with paper people; a few minutes |
+| `film-paper` | the same scenes built from real cards in Blender, with real shadows and torn scene changes; 30 to 50 minutes. Only when the person wants that finish and has the time |
+
+`film-paper` needs `python studio.py setup --film` once (about 430 MB). Work in `paper` first, then switch: `make PROJECT --look film-paper`. Details: `docs/examples/6-film-paper.md`.
+
 ## The loop
 
 1. **Describe.** Look up looks and effects. Never guess a name: `effects WORD`, then `describe NAME`.
