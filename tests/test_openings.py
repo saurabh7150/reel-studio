@@ -335,3 +335,84 @@ def test_words_after_the_first_moment_are_late_but_no_words_are_fine():
     for im in plain:
         im[:215] = 200
     assert 'words are there in time' not in weak(plain)
+
+
+# ---- amounts people can see ----
+@pytest.mark.parametrize(
+    'line, fx, opts',
+    [
+        ('Bill 2 lakh. Aaye 1,90,500?', 'open-tear', {'from': '₹2 lakh', 'to': '₹1,90,500'}),
+        ('Do lakh maange, ek lakh nabbe hazaar mile', 'open-tear', {'from': '₹2,00,000', 'to': '₹1,90,000'}),
+        ('Price 8 lakh, you pay 9.6 lakh', 'open-grow', {'items': 'Price::₹8 lakh|You pay::₹9.6 lakh'}),
+        ('Salary 50,000, rent 20,000', 'open-grow', {'items': 'Salary::50,000|Rent::20,000'}),
+        ('I paid $200 and saved $300', 'open-grow', {'items': 'I paid::$200|Saved::$300'}),
+        ('36 se 60 mahine', 'open-months', {'from': '36 mahine', 'to': '60 mahine'}),
+    ],
+)
+def test_two_amounts_become_things(line, fx, opts):
+    made = openings.two_amounts(line)
+    assert made[0] == fx and opts.items() <= made[1].items()
+    assert openings.options(line, LOOKS['bold'])[0]['name'] == 'two amounts'
+
+
+@pytest.mark.parametrize(
+    'line',
+    ['From 2026 to 2027 nothing changed', '10% se 16%', 'Fare 2,100 to 2,150', 'Only 500 left', 'It took 10 minutes, not 20'],
+)  # fmt: skip
+def test_other_numbers_stay_words(line):
+    assert openings.two_amounts(line) is None
+
+
+@pytest.mark.parametrize('look', ['bold', 'neon', 'class', 'luxe', 'paper', 'film-paper'])
+def test_amounts_are_drawn_in_every_look_but_film_paper(tmp_path, monkeypatch, look):
+    text = 'Bill 2 lakh. Haath mein aaye 1,90,500!\nPrice 8 lakh, total bhara 9.6 lakh.\n36 se 60 mahine ho gaye.\nSend this to a friend.'  # fmt: skip
+    folder, plan = build(tmp_path, monkeypatch, text, look)
+    used = {e['fx'] for e in plan['effects']}
+    want = {'open-tear', 'open-grow', 'open-months'}
+    assert used & want == (set() if look == 'film-paper' else want)
+    assert not [p for p in film.validate(folder / 'plan.json') if p['level'] == 'error']
+
+
+def test_amounts_wait_for_the_voice_however_they_are_said():
+    said = 'Bill do lakh ka, mile ek lakh nabbe hazaar paanch sau'.split()
+    words = [dict(w=w, s=10 + k * 0.5, e=10.4 + k * 0.5) for k, w in enumerate(said)]
+    tear = dict(fx='open-tear', opts={'from': '₹2,00,000', 'to': '₹1,90,500'})
+    assert make.with_speech(tear, words, 10)['at'] == '2.15'  # "ek" is heard at 2.5
+    grow = dict(fx='open-grow', opts=dict(items='Bill::₹2 lakh|Mile::₹1,90,500'))
+    assert make.with_speech(grow, words, 10)['times'] == '0.00|2.20'
+    never = dict(fx='open-tear', opts={'from': '₹2,00,000', 'to': '₹1,20,000'})
+    assert 'at' not in make.with_speech(never, words, 10)
+
+
+def test_amounts_are_heard_when_they_change():
+    tear = dict(fx='open-tear', start=0, end=4, opts=dict(at='2.0'))
+    assert mix.more_sounds(tear)[0] == (2.0, 'rip')
+    grow = dict(fx='open-grow', start=0, end=4, opts=dict(items='a::1|b::2|c::3', times='0|1.1|2.2', thing='coin'))
+    assert mix.more_sounds(grow) == [(1.1, 'coins'), (2.2, 'coins')]
+
+
+@pytest.mark.slow
+@pytest.mark.skipif(not chrome(), reason='Chrome or fx/node_modules is missing')
+def test_the_sizes_are_true(tmp_path):
+    """A quarter less is a bar that is a quarter lower, and lengths that make no picture are named."""
+
+    def draw(name, at, **e):
+        plan = dict(duration=4, effects=[e])
+        folder = tmp_path / name
+        folder.mkdir()
+        (folder / 'plan.json').write_text(json.dumps(plan))
+        args = [folder / 'plan.json', folder, '--still', str(at)]
+        done = subprocess.run(['node', ROOT / 'fx/render.mjs', *args], capture_output=True, text=True)
+        return done, cv2.imread(str(folder / f't{at:.2f}.jpg'))
+
+    def green(im):
+        b, g, r = (im[..., k].astype(int) for k in range(3))
+        return (g > r + 25) & (g > b + 25)
+
+    bars = dict(text='Hi', items='a::₹400|b::₹300', thing='bar', hl='#ffffff')
+    done, im = draw('bars', 3, fx='open-grow', start=0, end=4, opts=bars)
+    high = [green(im)[:, x].sum() for x in (290, 790)]
+    assert abs(high[1] / high[0] - 0.75) < 0.02
+    months = dict(text='Hi', **{'from': '2 years', 'to': '2 years'})
+    done, _ = draw('months', 1, fx='open-months', start=0, end=4, opts=months)
+    assert done.returncode and 'two different lengths' in done.stderr + done.stdout

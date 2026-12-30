@@ -75,6 +75,9 @@ The first frame decides whether people stay. Use one of these alone in scene 1. 
 | `open-chat` | `items`: `them::Hi!\|me::Yes?\|them::Look at this`, `name`: "Friend" | a chat; scenes in a row with the same `name` go on in one chat |
 | `open-talk` | `items`: `man::Free?::cheer::happy\|friend::Wait.::stop::calm`, 2 to 4 lines of up to 6 words | two people disagree |
 | `open-call` | `name`: "Unknown number", `time`: "9:14 PM", `note`: "Incoming call" | a phone rings |
+| `open-tear` | `text`: up to 6 words, `from`: "₹2,000", `to`: "₹1,500", `part`: "fees", `cast`: `man::stand::happy::shock` or "" | money that goes missing |
+| `open-grow` | `text`, `items`: `Price::₹800\|You pay::₹1,100` (2 to 4), `thing`: note, coin or bar | amounts to compare |
+| `open-months` | `text`, `from`: "36 months", `to`: "60 months" | longer or shorter |
 
 On `bg-halftone` and `bg-notebook` add `"color": "#1a1024", "hl": "#ff3d2e"`. `open-headline` also works well for later scenes. People, poses, moods and things are listed under the paper effects.
 

@@ -5,8 +5,8 @@ Version 3 is about the first three seconds: openings that are complete and movin
 Next, in this order. Each step is one change with its own test and its own sample.
 
 1. **Words that land with the voice.** In scenes after the opening, each part of a headline arrives when it is said.
-2. **Objects for numbers.** Coin stacks, bars and jars that grow to the amount that is spoken.
-3. **The check against more results.** The rule for words now rests on 19 published reels; the others are still judgement. Real people in the first frame did best there, and the check can't see that yet.
+2. **A real person in the first frame.** Teach the check to see one, because reels with real people did best.
+3. **The check against more results.** The rule for words now rests on 19 published reels; the others are still judgement.
 4. **A 12-second format.** One idea, one picture change every two seconds, an end that runs into the start.
 5. **The end meets the start.** A check that the last frame and the first fit together when the reel repeats.
 6. **More things and people** for cut-paper scenes, so fewer lines fall back on a person who points.

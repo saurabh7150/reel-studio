@@ -30,6 +30,7 @@ const COMMON = {
   name: text('name or handle shown'),
   num: text('the number shown'),
   price: text('the price shown'),
+  part: text('what a part is called'),
   items: list(),
   lead: text('words before the main word'),
   tag: text('small tag'),
@@ -99,6 +100,11 @@ const COMMON = {
   stop: choice(['yes', 'no'], 'stop in the middle, or drive through'),
 };
 
+const WATCH = {
+  kind: 'data',
+  help: `one paper person who watches, or empty: who::pose::mood::mood or pose afterwards. who: ${PEOPLE}. pose: ${MOVES}. mood: ${FEEL}`,
+};
+
 /** Where an option means something else in one effect. */
 const SPECIAL = {
   'brand-tag.name': text('your name, used when there is no logo picture in "images"'),
@@ -136,6 +142,25 @@ const SPECIAL = {
   'open-call.label': text('what stands there after the button was pressed, or ""'),
   'open-chat.times': data('seconds when each message lands, split by |; empty lets them follow each other quickly'),
   'open-strike.at': number(0.2, 20, 'second when it is crossed out'),
+  'open-tear.text': text('the hook over the note, up to 6 words; *stars* mark the key words'),
+  'open-tear.from': text('the whole amount in figures, such as ₹2,00,000 or 8 lakh'),
+  'open-tear.to': text('what is left, in figures; the torn piece has exactly the missing share'),
+  'open-tear.part': text('what the piece is for, 1 to 5 words, or ""'),
+  'open-tear.at': data('second when it tears; empty: when "to" is said, or after 1.2 seconds'),
+  'open-tear.note': color('colour of the note'),
+  'open-tear.cast': WATCH,
+  'open-grow.text': text('the hook over the piles, up to 7 words; *stars* mark the key words'),
+  'open-grow.items': list('2 to 4 piles split by |, each label::amount in figures. With two, what the second has more is coloured and what it has less is a dashed gap'),
+  'open-grow.thing': choice(['note', 'coin', 'bar'], 'what the piles are made of'),
+  'open-grow.times': data('seconds when each pile grows, split by |; empty: when its amount is said'),
+  'open-grow.note': color('colour of the notes or bars'),
+  'open-grow.color2': color('colour of what is more or missing'),
+  'open-grow.cast': WATCH,
+  'open-months.text': text('the hook over the months, up to 6 words; *stars* mark the key words'),
+  'open-months.from': text('first length, such as 60 months or 5 years'),
+  'open-months.to': text('second length; longer adds pages, shorter lets them fall off'),
+  'open-months.at': data('second when the number changes; empty: when "to" is said, or after 1.2 seconds'),
+  'open-months.color2': color('colour of the extra months'),
   'open-chat.name': text('name at the top of the chat; use a first name nobody can mistake for a real person'),
   'paper-things.items': list(`things split by |, each thing or thing::label. Things: ${PROPS.join(', ')}`),
   'paper-things.colors': {

@@ -34,6 +34,7 @@ from hinglish import romanise  # noqa: E402
 from core import film, report  # noqa: E402
 from core import plan as plans  # noqa: E402
 from core import people as characters  # noqa: E402
+from core.amounts import find  # noqa: E402
 from core.lock import clean, lock  # noqa: E402
 from core.report import Stop  # noqa: E402
 from core.steps import Steps, stamp  # noqa: E402
@@ -325,6 +326,23 @@ def start_of(entry, words, begin, end, where):
     )
 
 
+def amount_at(said, shown, after=0):
+    """The place in the spoken words where this amount begins, however it is written: "₹1,90,500" is also
+    heard in "1 lakh 90 hazaar 500"."""
+    want = next(iter(find(shown)), None)
+    if not want:
+        return None
+    text, starts = '', []
+    for w in said:
+        starts.append(len(text))
+        text += w['w'].replace('*', '') + ' '
+    for n in find(text):
+        i = max(k for k, s in enumerate(starts) if s <= n.start)
+        if i >= after and n.key == want.key:
+            return i
+    return None
+
+
 def with_speech(x, said, begin):
     """Openings that answer themselves do so when the voice does."""
     opts = dict(x.get('opts') or {})
@@ -341,6 +359,18 @@ def with_speech(x, said, begin):
         i = when(str(opts.get('label', '')))
         if i:
             opts['at'] = f"{max(0.3, said[i]['s'] - begin - 0.4):.2f}"
+    if x['fx'] in ('open-tear', 'open-months') and not opts.get('at'):
+        i = amount_at(said, opts.get('to', ''))
+        if i is not None:  # the picture changes just before the new amount is heard
+            opts['at'] = f"{max(0.3, said[i]['s'] - begin - 0.35):.2f}"
+    if x['fx'] == 'open-grow' and not opts.get('times'):
+        found, i = [0.0], -1
+        for item in str(opts.get('items', '')).split('|')[1:]:
+            i = amount_at(said, item.split('::')[-1], i + 1)
+            if i is None:
+                return opts
+            found.append(max(0.3, said[i]['s'] - begin - 0.3))
+        opts['times'] = '|'.join(f'{t:.2f}' for t in found)
     if x['fx'] in ('open-chat', 'open-talk') and not opts.get('times'):
         found, i = [], -1
         items = [item.split('::') for item in str(opts.get('items', '')).split('|')]

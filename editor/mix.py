@@ -71,6 +71,9 @@ SOUND = {
     'open-chat': 'notify',
     'open-talk': 'pop',
     'open-call': 'ring',
+    'open-tear': 'thud',
+    'open-grow': 'coins',
+    'open-months': 'page',
     'brand-tag': '',
     'brand-card': 'whoosh',
 }
@@ -141,6 +144,14 @@ def more_sounds(effect):
         at = float(opts.get('at') or max(1.2, long * 0.6)) if opts.get('pick') else long
         rings = [(float(k), 'ring') for k in range(2, int(at) + 1, 2) if k + 0.6 < at]
         return rings + ([(at, 'click')] if opts.get('pick') else [])
+    if effect['fx'] in ('open-tear', 'open-months'):  # the same moments as in n_amounts.js
+        at = float(opts.get('at') or min(1.2, (effect['end'] - effect['start']) * 0.5))
+        return [(at, 'rip'), (at + 0.72, 'thud')] if effect['fx'] == 'open-tear' else [(at, 'flutter')]
+    if effect['fx'] == 'open-grow':
+        many = len([x for x in str(opts.get('items', '')).split('|') if x.strip()][:4])
+        told = [float(t) for t in str(opts.get('times') or '').split('|') if t]
+        what = {'coin': 'coins', 'bar': 'swipe'}.get(opts.get('thing'), 'flutter')
+        return [(told[k] if k < len(told) else 0.7 + (k - 1) * 0.8, what) for k in range(1, many)]
     if effect['fx'] == 'open-strike':
         at = float(opts.get('at') or 0.6)
         return [(at, 'swipe'), (at + 0.5, 'slam')]

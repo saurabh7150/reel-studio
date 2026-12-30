@@ -8,14 +8,14 @@ import { act, MOODS, person, WHO } from '../people.js';
 import { prop } from '../props.js';
 
 const { abs, clamp, el, esc, F, lerp, list, pr, svg } = K;
-const def = (id, cue, desc, opts, make) => add(id, { cat: 'opening', hold: true, cue, desc, opts }, make);
+export const def = (id, cue, desc, opts, make) => add(id, { cat: 'opening', hold: true, cue, desc, opts }, make);
 const dark = (c) => S.bright(c) < 0.5;
 const shadow = (c) => (dark(c) ? 'none' : '0 10px 44px rgba(0,0,0,.5)');
 
 /** A knock that is strongest in the first frame and gone after half a second. */
-const knock = (t, at = 0) => (t < at ? 0 : Math.exp(-(t - at) * 8) * Math.cos((t - at) * 17));
+export const knock = (t, at = 0) => (t < at ? 0 : Math.exp(-(t - at) * 8) * Math.cos((t - at) * 17));
 /** The background jumps back from a close-up and then keeps coming nearer. It never shrinks below the frame. */
-function camera(c, t, hits = []) {
+export function camera(c, t, hits = []) {
   const hit = hits.reduce((a, at) => a + 0.09 * Math.max(0, knock(t, at)), 0);
   c.V.s *= 1.03 + 0.3 * Math.exp(-t * 6) + 0.014 * t + hit;
 }
@@ -38,7 +38,7 @@ function marked(text) {
 }
 
 /** Words set as large as they go in a box: tries 1 to 6 lines and keeps the arrangement with the biggest letters. */
-function headline(parent, text, { x = 60, y, w = 960, h, font = F.fat, color, hl, line = 1.02, most = 330 }) {
+export function headline(parent, text, { x = 60, y, w = 960, h, font = F.fat, color, hl, line = 1.02, most = 330 }) {
   const words = marked(text);
   const box = el(
     parent,

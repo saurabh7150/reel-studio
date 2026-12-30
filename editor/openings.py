@@ -86,6 +86,64 @@ def thing_in(line):
     return next((THING_OF[w] for w in (plain(romanise(x.replace('*', ''))) for x in line.split()) if w in THING_OF), None)  # fmt: skip
 
 
+MONTHS = r'(?:months?|mahin[ae]|mahino|years?|saal)\b'
+# what is left of the first amount, not another thing with its own price
+LEFT = set('aaye aaya aayi aye mile mila mili bache bacha bachi haath sirf only left got get gets received remain remains arrived'.split())  # fmt: skip
+RUPEES = r'₹|\brs\b|rupay|rupees|lakh|crore|karod|hazaa?r|\d,\d\d,\d{3}'
+
+
+def grouped(value):
+    """190500 -> 1,90,500"""
+    text = f'{value:.0f}'
+    head, tail = text[:-3], text[-3:]
+    return ','.join([*re.findall(r'\d{1,2}(?=(?:\d\d)*$)', head), tail]) if head else tail
+
+
+def two_amounts(line):
+    """(effect, options) when the line sets two amounts or two lengths of time against each other, else None."""
+    line = line.replace('*', '')
+    found = find(line)
+    if len(found) != 2 or any(n.percent for n in found):
+        return None
+    a, b = found
+    digits = lambda n: re.search(r'\d', n.text)
+    unit = [re.match(r'\s*(' + MONTHS + ')', line[n.end :], re.I) for n in found]
+    if unit[1]:
+        names = [(u or unit[1]).group(1) for u in unit]
+        # both the same kind, or one in months and one in years, as the script has it
+        if a.value != b.value or names[0] != names[1]:
+            long = [n.value * (12 if re.match('y|s', w, re.I) else 1) for n, w in zip(found, names)]
+            if max(long) <= 360 and long[0] != long[1] and all(digits(n) for n in found):
+                return 'open-months', {'from': f'{a.text} {names[0]}', 'to': f'{b.text} {names[1]}'}
+        return None
+    year = lambda n: re.fullmatch(r'(19|20)\d\d', n.text) and '₹' not in line
+    if min(a.value, b.value) < 100 or year(a) or year(b) or a.value == b.value:
+        return None
+    sign = '$' if '$' in line else '₹' if re.search(RUPEES, line, re.I) else ''
+    show = lambda n: sign + (n.text if digits(n) else grouped(n.value)).strip('₹$,. ')
+    gap = line[a.end : b.start]
+    after = {plain(w) for w in (gap + ' ' + line[b.end :]).split()}
+    if 0.05 < b.value / a.value < 1 and (after & LEFT or plain(gap) in ('to', 'se')):
+        return 'open-tear', {'from': show(a), 'to': show(b), 'part': ''}
+    more = max(a.value, b.value) / min(a.value, b.value)
+    if not 1.08 < more < 12:
+        return None  # nobody would see the difference, or the small pile
+
+    def name(text):
+        words = re.split(r'[.!?,;:]', re.sub(r'[₹$]', ' ', text).strip(' .,!?;:'))[-1].split()[-2:]
+        while words and plain(words[0]) in ('and', 'aur', 'but', 'lekin', 'or', 'ya', 'the', 'a'):
+            words = words[1:]
+        text = tidy(' '.join(words))
+        return text[:1].upper() + text[1:]
+
+    first, second = name(line[: a.start]), name(gap)
+    if plain(gap) in ('to', 'se'):
+        first, second = 'Before', 'After'
+    if not first or not second:
+        return None
+    return 'open-grow', dict(items=f'{first}::{show(a)}|{second}::{show(b)}')
+
+
 def options(line, look, hero='man', friend='woman'):
     """Every opening that suits this line, the safest first. -> [{name, why, show, bg?, bg_opts?}]"""
     line = clean(line)
@@ -113,6 +171,12 @@ def options(line, look, hero='man', friend='woman'):
         clock = plain(after.split(' ')[0]) in ('am', 'pm', 'baje') if after else False
         if 2 <= len(amount) <= 12 and not clock:
             add('number', 'the number is the surprise', 'open-number', dict(text=amount, lead=before, label=after, **ink))  # fmt: skip
+    pair = two_amounts(line)
+    if pair:
+        why = dict(tear='what is missing gets torn off', grow='the difference is a pile you can see', months='every month is a page')  # fmt: skip
+        watch = dict(cast=f'{hero or "man"}::stand::happy::shock') if pair[0] == 'open-tear' else {}
+        add('two amounts', why[pair[0][5:]], pair[0], dict(text=text, **pair[1], **watch, **ink))
+        out.insert(0, out.pop())  # a change you can see says more than any words
     if (
         len(said) >= 2
         and len(said[-1].split()) <= 4

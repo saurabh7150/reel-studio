@@ -215,6 +215,9 @@ def paper_scene(line, kind, timed, k, look, hero, friend):
             dict(fx='paper-title', opts=dict(text=title, y='.17')),
             person(hero, 'talk', 'shock' if sad or '!' in line else 'smile'),
         ]  # fmt: skip
+    two = not look.get('film') and two_amounts(line, kind, look.get('opening', {}), hero, friend)
+    if two:
+        return 'bg-paper-rays', dict(color='#533D76' if k % 2 else '#1F8A84'), two
     if kind == 'number':
         return ['bg-paper-stage', 'bg-paper-hills', 'bg-paper-rays'][k % 3], {}, [
             dict(fx='paper-number', on=p['$key'].split()[0], opts=dict(num=p['$NUM'], text=p['$REST'], color=colour)),
@@ -259,6 +262,17 @@ def paper_scene(line, kind, timed, k, look, hero, friend):
     ]  # fmt: skip
 
 
+def two_amounts(line, kind, ink, hero, friend):
+    """Two amounts set against each other are drawn as things: a torn note, piles, months. None when there aren't two."""
+    if kind == 'list':
+        return None
+    first = openings.options(line, {'opening': ink}, hero, friend)[0]
+    if first['name'] != 'two amounts':
+        return None
+    show = first['show'][0]
+    return [dict(fx=show['fx'], opts={**show['opts'], 'text': openings.headline(line, 13)})]
+
+
 LIGHT = {'bg-halftone', 'bg-notebook'}  # white words can't be read on these
 
 
@@ -273,6 +287,9 @@ def graphic_scene(line, kind, timed, k, look, used, hero='man', friend='woman'):
         ink = {x: style[x] for x in ('color', 'hl') if x in style}
     else:
         ink = dict(color='#ffffff', hl='#ffd400')
+    two = two_amounts(line, kind, dict(ink), hero, friend)
+    if two:
+        return back, back_opts, two
     if kind == 'number':
         big = next((o for o in openings.options(line, look, hero, friend) if o['name'] == 'number'), None)
         if big:

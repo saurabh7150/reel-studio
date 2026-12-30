@@ -4691,6 +4691,70 @@
   }
  },
  {
+  "id": "open-grow",
+  "group": "opening",
+  "say": "two to four amounts to compare",
+  "does": "Piles of notes or coins, or bars, as high as their amounts: the first stands there at once, the next ones pile up when they are said; what is more, or missing, is marked",
+  "kind": "camera",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/n_amounts.js",
+  "options": {
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "the hook over the piles, up to 7 words; *stars* mark the key words",
+    "default": "What you *really* pay"
+   },
+   "items": {
+    "kind": "list",
+    "shown": true,
+    "help": "2 to 4 piles split by |, each label::amount in figures. With two, what the second has more is coloured and what it has less is a dashed gap",
+    "default": "Price::₹800|You pay::₹1,100"
+   },
+   "thing": {
+    "kind": "choice",
+    "choices": [
+     "note",
+     "coin",
+     "bar"
+    ],
+    "help": "what the piles are made of",
+    "default": "note"
+   },
+   "cast": {
+    "kind": "data",
+    "help": "one paper person who watches, or empty: who::pose::mood::mood or pose afterwards. who: man, uncle, boss, friend, woman, girlfriend, lady, grandma, boy, girl. pose: stand, talk, point, show, cheer, worry, think, stop, wave, shrug, walk, hold. mood: happy, smile, shock, worried, angry, calm",
+    "default": ""
+   },
+   "times": {
+    "kind": "data",
+    "help": "seconds when each pile grows, split by |; empty: when its amount is said",
+    "default": ""
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffffff"
+   },
+   "hl": {
+    "kind": "color",
+    "help": "highlight colour",
+    "default": "#ffd400"
+   },
+   "color2": {
+    "kind": "color",
+    "help": "colour of what is more or missing",
+    "default": "#ff5340"
+   },
+   "note": {
+    "kind": "color",
+    "help": "colour of the notes or bars",
+    "default": "#6cc487"
+   }
+  }
+ },
+ {
   "id": "open-headline",
   "group": "opening",
   "say": "first words of a reel",
@@ -4799,6 +4863,56 @@
     ],
     "help": "letter style",
     "default": "fat"
+   }
+  }
+ },
+ {
+  "id": "open-months",
+  "group": "opening",
+  "say": "how long it takes: more or fewer months",
+  "does": "Every month is a small calendar page, twelve in a row: extra months drop in one by one, or months that are saved fall off",
+  "kind": "camera",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/n_amounts.js",
+  "options": {
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "the hook over the months, up to 6 words; *stars* mark the key words",
+    "default": "Two more *years*"
+   },
+   "from": {
+    "kind": "text",
+    "shown": true,
+    "help": "first length, such as 60 months or 5 years",
+    "default": "36 months"
+   },
+   "to": {
+    "kind": "text",
+    "shown": true,
+    "help": "second length; longer adds pages, shorter lets them fall off",
+    "default": "60 months"
+   },
+   "at": {
+    "kind": "data",
+    "help": "second when the number changes; empty: when \"to\" is said, or after 1.2 seconds",
+    "default": ""
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffffff"
+   },
+   "hl": {
+    "kind": "color",
+    "help": "highlight colour",
+    "default": "#ffd400"
+   },
+   "color2": {
+    "kind": "color",
+    "help": "colour of the extra months",
+    "default": "#ff5340"
    }
   }
  },
@@ -4925,6 +5039,67 @@
     "max": 2,
     "help": "size, 1 is normal",
     "default": "1"
+   }
+  }
+ },
+ {
+  "id": "open-tear",
+  "group": "opening",
+  "say": "money that goes missing: fees, tax, a cut",
+  "does": "A huge note with the amount on it; the share that goes gets torn off at its true size, and the note shows what is left",
+  "kind": "camera",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/n_amounts.js",
+  "options": {
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "the hook over the note, up to 6 words; *stars* mark the key words",
+    "default": "You get *less*"
+   },
+   "from": {
+    "kind": "text",
+    "shown": true,
+    "help": "the whole amount in figures, such as ₹2,00,000 or 8 lakh",
+    "default": "₹2,000"
+   },
+   "to": {
+    "kind": "text",
+    "shown": true,
+    "help": "what is left, in figures; the torn piece has exactly the missing share",
+    "default": "₹1,500"
+   },
+   "part": {
+    "kind": "text",
+    "shown": true,
+    "help": "what the piece is for, 1 to 5 words, or \"\"",
+    "default": "fees"
+   },
+   "cast": {
+    "kind": "data",
+    "help": "one paper person who watches, or empty: who::pose::mood::mood or pose afterwards. who: man, uncle, boss, friend, woman, girlfriend, lady, grandma, boy, girl. pose: stand, talk, point, show, cheer, worry, think, stop, wave, shrug, walk, hold. mood: happy, smile, shock, worried, angry, calm",
+    "default": ""
+   },
+   "at": {
+    "kind": "data",
+    "help": "second when it tears; empty: when \"to\" is said, or after 1.2 seconds",
+    "default": ""
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffffff"
+   },
+   "hl": {
+    "kind": "color",
+    "help": "highlight colour",
+    "default": "#ffd400"
+   },
+   "note": {
+    "kind": "color",
+    "help": "colour of the note",
+    "default": "#7ccf94"
    }
   }
  },

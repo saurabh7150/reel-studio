@@ -79,9 +79,21 @@ Transitions: `paper-rip`, `paper-sheets`, `paper-strips`, `paper-scissors`, `pap
 
 ## The first scene
 
-Most people who leave do so before three seconds, so scene 1 is complete and moving in its first frame. These effects are made for it: `open-headline` (words with people or a thing), `open-number`, `open-strike` (a belief, then the answer), `open-versus` (two claims), `open-chat` (messages), `open-talk` (two people talk) and `open-call` (a ringing phone). They work in later scenes too. With a voice, the messages and the strike wait for the words.
+Most people who leave do so before three seconds, so scene 1 is complete and moving in its first frame. These effects are made for it: `open-headline` (words with people or a thing), `open-number`, `open-strike` (a belief, then the answer), `open-versus` (two claims), `open-chat` (messages), `open-talk` (two people talk), `open-call` (a ringing phone), and for amounts `open-tear`, `open-grow` and `open-months`. They work in later scenes too. With a voice, the messages, the strike and the amounts wait for the words.
 
 `python studio.py openings PROJECT` draws every opening that fits your first line, side by side. `--pick 2` puts number 2 into `scenes.json`. `python studio.py hookcheck PROJECT` measures the finished film.
+
+## Amounts people can see
+
+A line with two amounts or two lengths of time gets one of these by itself. The sizes are true, so give the real amounts.
+
+| Effect | Shows | Example |
+|---|---|---|
+| `open-tear` | A note loses its true share. What is left is written on it. | `"from": "₹2,000", "to": "₹1,500", "part": "fees", "cast": "man::stand::happy::shock"` |
+| `open-grow` | 2 to 4 piles as high as their amounts. With two, the extra part gets its own colour, and a missing part is a dashed gap. | `"items": "Price::₹800\|You pay::₹1,100", "thing": "coin"` (or `note`, `bar`) |
+| `open-months` | Every month is a page. Extra months drop in, saved months fall off. | `"from": "36 months", "to": "60 months"` |
+
+`cast` is one person who watches: `who::pose::mood::mood afterwards`. The change comes when the voice says the second amount; `at` (or `times` for the piles) sets it by hand. Write amounts in figures: `₹1,90,500`, `8.5 lakh`, `$200`. Under 8% difference two piles look alike, so use `open-tear` there.
 
 Some effects already show the whole sentence, for example `open-headline`, and `tight-type` in the look `bold`. The captions hide themselves in those scenes.
 
