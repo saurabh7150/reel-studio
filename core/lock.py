@@ -92,6 +92,10 @@ def lock(words, script):
             continue
         out += _spread(words[i1:i2], written[j1:j2])
         ours, theirs = [n.key for n in find(heard)], [n.key for n in find(said)]
+        if sorted(ours) != sorted(theirs):  # "do" alone may be "give"; together with "lakh" it is a number
+            around = lambda items, i, j: ' '.join(items[max(0, i - 1) : j + 1])
+            ours = [n.key for n in find(around([w['w'] for w in words], i1, i2))]
+            theirs = [n.key for n in find(around(written, j1, j2))]
         if sorted(ours) != sorted(theirs):
             notes.append(
                 _note('number', at, heard, said, 'the voice and the script seem to give different numbers')

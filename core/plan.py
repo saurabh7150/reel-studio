@@ -60,6 +60,7 @@ PART = {
     'sfx': 'sound effect name, or "" for none',
     'seed': 'number that changes the random details',
     'hold': 'true keeps it from fading out at the end',
+    'ready': 'seconds it is already along when it appears; 1.2 skips its entrance',
     'note': 'anything you want to remember',
 }
 COLOUR = re.compile(r'^(#[0-9a-f]{3,8}|(rgb|hsl)a?\([^)]*\)|[a-z]+)$', re.I)

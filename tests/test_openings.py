@@ -1,0 +1,254 @@
+"""The first seconds: openings that are complete in frame one, the check that measures them, the brand and the mix."""
+
+import json
+import subprocess
+import sys
+
+import cv2
+import numpy as np
+import pytest
+from conftest import ROOT, chrome, say, write_sound
+
+import brands
+import hookcheck
+import make
+import mix
+import openings
+import voice
+from core import film
+from core.lock import lock
+from core.report import Stop
+
+LOOKS = make.LOOKS
+SCRIPT = 'My coffee was cold. Again?\nA cup loses 20 degrees in 10 minutes.\nWarm the cup first. That is all.'
+
+
+def names(line, look='bold'):
+    return [o['name'] for o in openings.options(line, LOOKS[look])]
+
+
+def build(tmp_path, monkeypatch, text=SCRIPT, look='bold', **settings):
+    monkeypatch.setattr(film, 'stills', lambda *a: 'stills.jpg')
+    (tmp_path / 's.txt').write_text(text, encoding='utf-8')
+    file = make.build(tmp_path / 's.txt', tmp_path / 'p', look, True, music='none', **settings)[0]
+    return file.parent, json.loads(file.read_text(encoding='utf-8'))
+
+
+# ---- which openings fit a line ----
+@pytest.mark.parametrize(
+    'line, name',
+    [
+        ('A cup loses 20 percent of its heat', 'number'),
+        ('Zero down payment! Wah, free? Arre nahi, ruk!', 'chat'),
+        ('Drink 8 glasses a day. Not true.', 'crossed out'),
+        ('Buy it or rent it?', 'two sides'),
+        ('My coffee was cold', 'one thing'),
+    ],
+)
+def test_a_line_gets_the_openings_that_fit(line, name):
+    assert name in names(line)
+
+
+def test_a_time_of_day_is_no_big_number():
+    assert 'number' not in names('Wake up at 9 am every day')
+
+
+def test_a_headline_is_short_and_marks_its_punch():
+    assert openings.headline('My coffee was cold. Again?') == 'My coffee was cold. *Again?*'
+    long = openings.headline('Yesterday I walked all the way to the market because the price of rice went up')
+    assert len(long.split()) <= 9 and '*' in long
+    assert openings.headline('Keep *my* stars') == 'Keep *my* stars'
+
+
+@pytest.mark.parametrize('look', [k for k, v in LOOKS.items() if not v.get('film')])
+def test_the_first_scene_is_there_in_frame_one(tmp_path, monkeypatch, look):
+    folder, plan = build(tmp_path, monkeypatch, look=look)
+    first = [e for e in plan['effects'] if e['start'] == 0]
+    assert any(e['fx'].startswith('open-') for e in first)
+    assert all(e.get('ready') for e in first if not e['fx'].startswith(('open-', 'cap-')))
+    assert not film.validate(folder / 'plan.json')
+
+
+def test_opening_false_builds_up_slowly(tmp_path, monkeypatch):
+    folder, _ = build(tmp_path, monkeypatch)
+    data = json.loads((folder / 'scenes.json').read_text(encoding='utf-8'))
+    data['opening'] = False
+    (folder / 'scenes.json').write_text(json.dumps(data), encoding='utf-8')
+    plan = json.loads(make.build(folder, folder, stop_at_plan=True)[0].read_text(encoding='utf-8'))
+    assert not any('ready' in e for e in plan['effects'])
+
+
+def test_picking_an_opening_changes_only_the_picture():
+    scene = dict(say='My coffee was cold. Again?', speak='x', bg='bg-sunset', show=[dict(fx='tight-type')])
+    for option in openings.options(scene['say'], LOOKS['bold']):
+        new = openings.first_scene(scene, option)
+        assert (new['say'], new['speak'], new['show']) == (scene['say'], 'x', option['show'])
+
+
+def test_the_chat_waits_for_the_voice():
+    said = 'Zero down payment! Wah, free? Arre nahi!'.split()
+    words = [dict(w=w, s=10 + k * 0.5, e=10.4 + k * 0.5) for k, w in enumerate(said)]
+    show = dict(fx='open-chat', opts=dict(items='them::Zero down payment!|me::Wah, free?|them::Arre nahi!'))
+    assert make.with_speech(show, words, 10)['times'] == '0.00|1.40|2.40'
+    other = dict(fx='open-chat', opts=dict(items='them::Something else|me::Never said'))
+    assert 'times' not in make.with_speech(other, words, 10)
+
+
+# ---- the check ----
+def moving(empty_until=0.0, still=False, seconds=3.2):
+    """A picture with a headline and a block that moves; it may start empty."""
+    out = []
+    for k in range(int(seconds * 10) + 1):
+        t = k / 10
+        im = np.full((480, 270, 3), 200, np.uint8)
+        if t >= empty_until:
+            x = 0 if still else k * 9 % 200
+            for y in range(230, 470, 16):
+                cv2.rectangle(im, (x, y), (x + 120, y + 8), (30, 60, 160), -1)
+            if t >= 1.5 and not still:
+                cv2.rectangle(im, (0, 150), (270, 215), (20, 20, 20), -1)
+            for j, word in enumerate(('COLD', 'COFFEE')):
+                cv2.putText(im, word, (20, 60 + j * 50), cv2.FONT_HERSHEY_DUPLEX, 1.6, (10, 10, 10), 4)
+        out.append(im)
+    return np.stack(out)
+
+
+def weak(frames, sound=None):
+    return {r['name'] for r in hookcheck.judge(frames, sound) if not r['ok']}
+
+
+def test_a_good_opening_passes():
+    assert weak(moving()) == set()
+
+
+def test_a_late_opening_is_named():
+    assert {'hook in the first frame', 'full first picture'} <= weak(moving(empty_until=0.8))
+
+
+def test_a_still_picture_is_named():
+    assert {'moves at once', 'keeps moving', 'something new'} <= weak(moving(still=True))
+
+
+def test_late_sound_is_named():
+    t = np.arange(48000) / 16000
+    tone = (0.3 * np.sin(2 * np.pi * 300 * t)).astype(np.float32)
+    assert 'sound at once' not in weak(moving(), tone)
+    assert 'sound at once' in weak(moving(), np.where(t < 0.9, 0, tone))
+    assert 'sound at once' in weak(moving(), tone * 0)
+
+
+def test_empty_and_still_stretches_are_found():
+    full, bare = moving()[:10], np.full((10, 480, 270, 3), 40, np.uint8)
+    at, length, usual = hookcheck.empty_part(np.concatenate([full, bare, full]))
+    assert (at, length) == (2.0, 2.0) and usual > 0.2
+    at, length = hookcheck.longest_still(np.concatenate([full, bare, full]))
+    assert at == 2.0 and length == pytest.approx(1.8)
+
+
+# ---- the brand ----
+def brand(folder, **more):
+    data = dict(name='Corner Cafe', link='cornercafe.com', **more)
+    (folder / 'brand.json').write_text(json.dumps(data), encoding='utf-8')
+    return str(folder / 'brand.json')
+
+
+def test_a_brand_adds_a_tag_and_an_end_card(tmp_path, monkeypatch):
+    cv2.imwrite(str(tmp_path / 'logo.png'), np.full((40, 90, 3), 255, np.uint8))
+    file = brand(tmp_path, logo='logo.png', seconds=2)
+    folder, plan = build(tmp_path, monkeypatch, brand=file)
+    tag, card = (next(e for e in plan['effects'] if e['fx'] == k) for k in ('brand-tag', 'brand-card'))
+    assert tag['start'] == 0 and tag['ready'] and tag['images'] == 'brand-logo.png'
+    assert card['end'] == plan['duration'] and card['opts']['cta'] == 'cornercafe.com'
+    assert card['end'] - card['start'] >= 1.8 and (folder / 'brand-logo.png').exists()
+    assert not film.validate(folder / 'plan.json')
+
+
+def test_mistakes_in_a_brand_file_are_all_named(tmp_path):
+    file = tmp_path / 'brand.json'
+    file.write_text('{"name": "A", "colour": "#fff", "seconds": 9, "logo": "no.png"}', encoding='utf-8')
+    with pytest.raises(Stop) as stop:
+        brands.load(str(file), tmp_path)
+    said = ' '.join(p['problem'] + p['fix'] for p in stop.value.problems)
+    assert all(x in said for x in ('did you mean color', 'needs "link"', '"seconds"', 'no logo'))
+    with pytest.raises(Stop, match='No brand file'):
+        brands.load('nothing.json', tmp_path)
+
+
+# ---- word times that came with a recording ----
+def test_given_word_times_are_used_and_nothing_is_heard(tmp_path, monkeypatch):
+    x, letters = say(SCRIPT)
+    write_sound(tmp_path / 'me.wav', x)
+    (tmp_path / 'times.json').write_text(json.dumps(dict(alignment=letters)), encoding='utf-8')
+    monkeypatch.setitem(sys.modules, 'faster_whisper', None)  # listening would stop here
+    folder, _ = build(tmp_path, monkeypatch, voice=str(tmp_path / 'me.wav'), voice_words=str(tmp_path / 'times.json'))  # fmt: skip
+    shown = json.loads((folder / 'words.json').read_text(encoding='utf-8'))
+    assert ' '.join(w['w'] for w in shown) == ' '.join(SCRIPT.split())
+
+
+def test_word_times_in_other_shapes(tmp_path):
+    file = tmp_path / 'w.json'
+    rows = [('[very', 0, 0.1), ('calm]', 0.1, 0.2), ('Hello', 0.4, 0.7), ('.', 0.7, 0.7), ('you', 0.8, 1)]
+    file.write_text(json.dumps([dict(text=a, start=b, end=c) for a, b, c in rows]))
+    assert voice.given(file) == [dict(w='Hello', s=0.4, e=0.7), dict(w='you', s=0.8, e=1.0)]
+    file.write_text('[]')
+    with pytest.raises(Stop, match='No word times in'):
+        voice.given(file)
+
+
+# ---- the mix ----
+def test_music_steps_back_under_the_voice_but_the_bass_stays():
+    t = np.arange(mix.SR * 2) / mix.SR
+    talking = (t < 1).astype(float)
+    kept = {}
+    for hz in (70, 1000):
+        x = np.repeat(np.sin(2 * np.pi * hz * t)[:, None], 2, 1)
+        y = mix.under(x, talking, 15, 1, 5)
+        part = lambda a, b: mix.decibel(y[int(a * mix.SR) : int(b * mix.SR)])
+        kept[hz] = part(0.2, 0.8) - part(1.2, 1.8)
+    assert kept[1000] < -13 and kept[70] > -3
+
+
+def test_clarity_finds_the_line_that_drowns():
+    t = np.arange(mix.SR * 4) / mix.SR
+    v = 0.2 * np.sin(2 * np.pi * 900 * t)
+    music = np.repeat((np.where(t < 2, 0.01, 0.2) * np.sin(2 * np.pi * 1300 * t))[:, None], 2, 1)
+    words = [dict(w='clear', s=0.5, e=1.5), dict(w='drowned', s=2.5, e=3.5)]
+    good, bad = mix.clarity(v, music, words, [dict(end=2), dict(end=4)])
+    assert good[0] == 'clear' and good[1] > 20
+    assert bad[0] == 'drowned' and abs(bad[1]) < 3
+
+
+# ---- numbers that speech recognition writes in its own way ----
+@pytest.mark.parametrize('heard, wrong', [('दो लाख', False), ('दो लाग', False), ('तीन लाख', True)])
+def test_lakh_as_it_is_heard(heard, wrong):
+    said = f'Usne pehle {heard} diye'.split()
+    words = [dict(w=w, s=k, e=k + 0.5) for k, w in enumerate(said)]
+    notes = lock(words, 'Usne pehle 2 lakh diye')[1]
+    assert any(n['kind'] == 'number' for n in notes) == wrong
+
+
+# ---- an effect looks the same whatever else is in the film ----
+@pytest.mark.slow
+@pytest.mark.skipif(not chrome(), reason='Chrome or fx/node_modules is missing')
+def test_paper_does_not_depend_on_its_neighbours(tmp_path):
+    shots = []
+    for k, before in enumerate(([], ['paper-people'])):
+        effects = [dict(fx=x, start=0, end=3) for x in before] + [dict(fx='paper-iris', start=3, end=6)]
+        folder = tmp_path / str(k)
+        folder.mkdir()
+        (folder / 'plan.json').write_text(json.dumps(dict(duration=6, effects=effects)))
+        args = [folder / 'plan.json', folder, '--still', '4.4', '--scale', '.25', '--loop']
+        subprocess.run(['node', ROOT / 'fx/render.mjs', *args], check=True, stderr=subprocess.DEVNULL)
+        shots.append(cv2.imread(str(folder / 't4.40.jpg')).astype(int))
+    assert np.abs(shots[0] - shots[1]).max() <= 2
+
+
+# ---- the scenes after the opening ----
+@pytest.mark.parametrize('look', ['bold', 'neon', 'class', 'luxe'])
+def test_every_scene_shows_the_line_large(look):
+    text = 'Crying again?\nThat gas reaches your eyes and stings.\nSo chill the onion first.\nSend this to a friend.'
+    made = make.drafts.from_text(text, LOOKS[look])
+    assert [s['show'][0]['fx'] for s in made] == ['open-headline'] * 4
+    assert all(s['bg'] != 'bg-sunset' for s in made[1:])
+    shown = made[1]['show'][0]['opts']['text'].replace('*', '')
+    assert shown == made[1]['say']

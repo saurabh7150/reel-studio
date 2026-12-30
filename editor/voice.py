@@ -248,6 +248,45 @@ def silent(lines, pace=2.7):
     return out
 
 
+def given(file):
+    """Word times that came with a recording, so it need not be heard again. -> [{w, s, e}]
+
+    Takes [{"w", "s", "e"}], [{"text", "start", "end"}] and the letter times of ElevenLabs. [directions] are left out.
+    """
+    if not Path(file).exists():
+        raise Stop(f'No word times at {file}')
+    try:
+        data = json.loads(Path(file).read_text(encoding='utf-8-sig'))
+    except ValueError as e:
+        raise Stop(f'{Path(file).name} is not valid JSON: {e}') from None
+    if isinstance(data, dict):
+        letters = data.get('alignment') or data.get('normalized_alignment') or data
+        if 'characters' in letters:
+            return words_from_letters(letters)
+        data = data.get('words') or []
+    out = []
+    for q in data:
+        if not isinstance(q, dict):
+            continue
+        text = str(q.get('w') or q.get('text') or q.get('word') or '').strip()
+        start, end = q.get('s', q.get('start')), q.get('e', q.get('end'))
+        if text and isinstance(start, (int, float)) and isinstance(end, (int, float)):
+            out.append(dict(w=text, s=float(start), e=float(end)))
+    words, inside = [], False
+    for w in out:  # a direction such as [very calm] may be several entries
+        inside = inside or w['w'].startswith('[')
+        if not inside and re.search(r'\w', w['w']):
+            words.append(w)
+        if w['w'].endswith(']'):
+            inside = False
+    if not words:
+        raise Stop(
+            f'No word times in {Path(file).name}',
+            next='it needs a list such as [{"w": "hello", "s": 0.4, "e": 0.7}], or leave it out',
+        )
+    return words
+
+
 def recorded(source, lang, folder):
     """Listen to a recording."""
     if not Path(source).exists():

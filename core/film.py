@@ -19,7 +19,11 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path[:0] = [p for p in (str(ROOT), str(ROOT / 'editor'), str(ROOT / 'fx'), str(ROOT / 'paperfilm')) if p not in sys.path]
+sys.path[:0] = [
+    p
+    for p in (str(ROOT), str(ROOT / 'editor'), str(ROOT / 'fx'), str(ROOT / 'paperfilm'))
+    if p not in sys.path
+]
 from common import ff, loudness, norm, probe, run  # noqa: E402
 from hinglish import romanise  # noqa: E402
 
@@ -31,6 +35,7 @@ from core.steps import Steps, stamp  # noqa: E402
 RENDER = ROOT / 'fx/render.mjs'
 # apps cover the top of the frame with their header and the bottom with the caption and buttons
 TOP_EDGE, BOTTOM_EDGE = 0.06, 0.86
+CLEAR = 6  # decibels the voice must stay above music and effects, in the band where words live
 
 
 def save(plan_file, plan):
@@ -305,6 +310,19 @@ def sound(plan_file):
     return voice
 
 
+def first_seconds(film):
+    """Warn about plain faults in the opening, where most viewers leave."""
+    from hookcheck import check
+
+    try:
+        rows = check(film)[1]
+    except Stop:  # too short to judge
+        return
+    for r in rows:
+        if not r['ok']:
+            report.warn(f"{r['name']}: {r['value']}. {r['fix'][:1].upper() + r['fix'][1:]}")
+
+
 def render(project, draft=False, anyway=False, name=None):
     """Draw a project. Returns (film, checks)."""
     plan_file, plan = plans.load(project)
@@ -333,6 +351,24 @@ def render(project, draft=False, anyway=False, name=None):
     run('node', RENDER, drawn, film, *small)
     length = plan.get('duration') or probe(film)['dur']
     checks = check_film(film, length, only_hits=not voice and not plan.get('music'))
+    heard = folder / 'voice-check.json'
+    if voice and heard.exists():
+        rows = json.loads(heard.read_text(encoding='utf-8'))
+        weak = min(rows, key=lambda r: r['above'], default=None)
+        if weak:
+            checks.append(
+                dict(
+                    name='voice over the music',
+                    ok=weak['above'] >= CLEAR,
+                    value=f"{weak['above']:.0f} dB at least"
+                    + (
+                        ''
+                        if weak['above'] >= CLEAR
+                        else f", too little at \"{weak['said'][:50]}\": lower music_level or sfx_level"
+                    ),
+                )
+            )
+    first_seconds(film)
     if draft:
         checks = [c for c in checks if c['name'] != 'size']
     return film, checks

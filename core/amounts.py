@@ -87,7 +87,8 @@ SCALE = {}
 for _value, _names in {
     100: 'hundred sau सौ',
     1000: 'thousand hazaar hazar hajar हज़ार हजार k',
-    100000: 'lakh lakhs lac lacs laakh लाख l',
+    # लाग and लाक: how speech recognition often writes lakh
+    100000: 'lakh lakhs lac lacs laakh लाख लाग लाक l',
     1000000: 'million mn',
     10000000: 'crore crores karod करोड़ करोड cr',
     1000000000: 'billion bn',

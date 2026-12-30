@@ -22,7 +22,7 @@ You write a vertical reel with no presenter: words, pictures and music. Answer w
  "voice": "none",
  "scenes": [
   {"say": "Your bread goes hard in two days?",
-   "show": [{"fx": "basic-headline", "opts": {"text": "Bread goes hard in *two days?*"}}]},
+   "show": [{"fx": "open-headline", "opts": {"text": "Bread hard in *two days?*", "cast": "man::shrug::shock"}}]},
   {"say": "The fridge is the reason. Cold air dries it faster.",
    "bg": "bg-blueprint",
    "show": [{"fx": "struck-pill", "on": "fridge", "opts": {"text": "Fridge", "lead": ""}}]}
@@ -61,6 +61,20 @@ Choose one for the whole reel.
 | `neon` | apps, data, technology, dark |
 | `class` | lessons and how-to, chalkboard |
 | `luxe` | premium products and quiet stories, dark and gold |
+
+## Scene 1, in every look but film-paper
+
+The first frame decides whether people stay. Use one of these alone in scene 1. They are complete from the first frame.
+
+| `fx` | Options | Use it for |
+|---|---|---|
+| `open-headline` | `text`: up to 9 words with *stars*; then `cast`: `man::shrug::shock\|woman::talk::angry`, or `item`: one thing from the list below, or neither; `color`: words, `hl`: starred words | most hooks |
+| `open-number` | `lead`: up to 4 words, `text`: the number with its unit, `label`: up to 5 words | a surprising number |
+| `open-strike` | `text`: what people believe, `label`: the answer in 1 to 3 words | a wrong belief |
+| `open-versus` | `left`, `right`: 1 to 4 words each, `pick`: "2" | two sides |
+| `open-chat` | `items`: `them::Hi!\|me::Yes?\|them::Look at this`, `name`: "Friend" | a talk between two people |
+
+On `bg-halftone` and `bg-notebook` add `"color": "#1a1024", "hl": "#ff3d2e"`. `open-headline` also works well for later scenes. People, poses, moods and things are listed under the paper effects.
 
 ## Effects for bold, neon, class and luxe
 
@@ -113,4 +127,5 @@ In paper, these go together: `paper-title` with `paper-people`; `paper-bubble` w
 - Is every `on` copied from the same scene's `say`?
 - Is every number on screen also in a `say`?
 - Is every effect name and option in the lists above, spelled the same way?
+- Does scene 1 use an `open-` effect?
 - Could a stranger understand the reel with the sound off?

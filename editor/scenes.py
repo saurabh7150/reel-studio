@@ -12,6 +12,7 @@ import sys
 from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent)]
+import openings  # noqa: E402
 import planner  # noqa: E402
 from hinglish import romanise  # noqa: E402
 from planner import EVERYDAY, NEGATIVE, moment, plain, tidy  # noqa: E402
@@ -53,7 +54,8 @@ THINGS = {
     'fire': 'fire viral trending hot',
     'plant': 'plant ped nature khet farm',
     'umbrella': 'insurance baarish rain',
-    'food': 'food khana restaurant pizza',
+    'food': 'food khana restaurant pizza sabzi vegetables',
+    'cloud': 'gas smoke dhuaan badal cloud clouds',
     'sun': 'sun morning subah garmi summer',
     'moon': 'night raat',
 }
@@ -257,16 +259,47 @@ def paper_scene(line, kind, timed, k, look, hero, friend):
     ]  # fmt: skip
 
 
-def graphic_scene(line, kind, timed, k, look, used):
-    """The same for the looks made of type and graphics."""
+LIGHT = {'bg-halftone', 'bg-notebook'}  # white words can't be read on these
+
+
+def graphic_scene(line, kind, timed, k, look, used, hero='man', friend='woman'):
+    """The same for the looks made of type and graphics: the line in large words, with a person or a thing under it."""
+    backs = look.get('backs_for', {}).get(kind) or look['backs']
+    back, back_opts = backs[k % len(backs)]
+    if back == 'bg-sunset':  # its yellow sun swallows the coloured words
+        back, back_opts = 'bg-gradient', dict(color='#5a1030', color2='#c2375a', color3='#f08a4b')
+    style = look.get('opening', {})
+    if back in LIGHT or style.get('color', '#ffffff') == '#ffffff':
+        ink = {x: style[x] for x in ('color', 'hl') if x in style}
+    else:
+        ink = dict(color='#ffffff', hl='#ffd400')
+    if kind == 'number':
+        big = next((o for o in openings.options(line, look, hero, friend) if o['name'] == 'number'), None)
+        if big:
+            opts = {**big['show'][0]['opts'], **ink}
+            return back, back_opts, [dict(fx='open-number', opts=opts, sfx='slam')]
+    elif kind != 'list' and len(timed) <= 13:
+        used['picture'] = turn = used.get('picture', -1) + 1
+        opts = dict(text=openings.headline(line, 13), **ink)
+        if style.get('font'):
+            opts['font'] = style['font']
+        thing = openings.thing_in(line)
+        first, second = openings.faces(line, hero, friend)
+        if first.endswith('cheer::happy'):  # nothing wrong and nothing asked: somebody shows how it is done
+            first, second = f'{hero}::point::smile', f'{friend}::show::happy'
+        if kind == 'end':
+            opts['cast'] = f'{hero}::cheer::happy|{friend}::wave::happy'
+        elif thing and thing != used.get('thing'):
+            opts['item'] = used['thing'] = thing
+        elif turn % 3 < 2:  # now and then the words stand alone, so that not every scene is built the same
+            opts['cast'] = second if turn % 3 else first
+        return back, back_opts, [dict(fx='open-headline', opts=opts, sfx='thud' if turn % 2 else 'pop')]
     cues = look['cues']
     kind = kind if kind in cues else 'key'
     choices = cues[kind]
     fx, opts = choices[used.get(kind, 0) % len(choices)]
     used[kind] = used.get(kind, 0) + 1
     p = pieces(line, timed, look['colors'][k % len(look['colors'])])
-    backs = look.get('backs_for', {}).get(kind) or look['backs']
-    back, back_opts = backs[k % len(backs)]
     show = dict(fx=fx, opts={a: p.get(b, b) for a, b in opts.items()})
     if kind == 'number':
         show['on'] = p['$key'].split()[0]
@@ -282,7 +315,10 @@ def from_text(text, look, hero='man', friend='woman'):
         if look.get('paper'):
             back, opts, show = paper_scene(line, kind, timed, k, look, hero, friend)
         else:
-            back, opts, show = graphic_scene(line, kind, timed, k, look, used)
+            back, opts, show = graphic_scene(line, kind, timed, k, look, used, hero, friend)
+        if k == 0 and not look.get('film'):  # the first scene decides whether anybody sees the second
+            chosen = openings.options(line, look, hero, friend)[0]
+            back, opts, show = chosen.get('bg', back), chosen.get('bg_opts', opts), chosen['show']
         scene = dict(say=line, bg=back, show=show)  # the stars stay: captions colour those words
         if '[' in spoken:
             scene['speak'] = spoken.replace('*', '')
@@ -290,7 +326,8 @@ def from_text(text, look, hero='man', friend='woman'):
             scene['bg_opts'] = opts
         shown = ' '.join(str(v) for x in show for v in x['opts'].values())
         if len(timed) < 9 and all(
-            plain(w['w']) in {plain(x) for x in re.split(r'[\s|]+', shown)} for w in timed
+            plain(w['w']) in {plain(x) for x in re.split(r'[\s|]+', shown)} | {'and', 'aur', 'or', 'ya'}
+            for w in timed
         ):
             scene['captions'] = False  # the picture already says all of it
         out.append(scene)

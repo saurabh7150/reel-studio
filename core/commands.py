@@ -27,6 +27,12 @@ COMMANDS = {
         project='make',
         example='make script.txt --look paper --voice voice.mp3',
     ),
+    'openings': dict(
+        group='make',
+        does='several openings for one reel from `make`, side by side, to choose the best first 3 seconds',
+        tool='editor/openings.py',
+        example='openings projects/my-reel --pick 2',
+    ),
     'clips': dict(
         group='make',
         does='long video to scored vertical clips',
@@ -73,6 +79,12 @@ COMMANDS = {
         tool='core/film.py',
         extra=['render'],
         example='render projects/talk-reel --draft',
+    ),
+    'hookcheck': dict(
+        group='project',
+        does='measure the first 3 seconds of a film: full first frame, words, movement, sound',
+        tool='editor/hookcheck.py',
+        example='hookcheck projects/talk-reel',
     ),
     'confirm': dict(
         group='project',
@@ -163,7 +175,11 @@ COMMANDS = {
         tool='toolbox/get.py',
         example='toolbox humanizer',
     ),
-    'setup': dict(group='machine', does='install what the tools need; --film adds Blender for the look film-paper', example='setup'),
+    'setup': dict(
+        group='machine',
+        does='install what the tools need; --film adds Blender for the look film-paper',
+        example='setup',
+    ),
     'check': dict(group='machine', does='what is installed and what is missing', example='check'),
     'selftest': dict(
         group='machine',

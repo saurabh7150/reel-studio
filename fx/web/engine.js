@@ -179,7 +179,7 @@ window.FX = {
         W: 1080,
         H: 1920,
         o: opts,
-        D: e.end - e.start,
+        D: e.end - e.start + (e.ready || 0),
         under: mk($('under')),
         behind: mk($('behind')),
         front: mk($('front')),
@@ -344,7 +344,8 @@ window.FX = {
       l.c.V = V;
       l.c.ctx = ctx;
       // hand-made looks hold each pose: all of them change together, on the same tick of the film
-      const lt = Math.max(0, (l.R.steps ? K.step(t, l.R.steps) : t) - l.start);
+      // ready: the effect is that many seconds along when it appears, so an opening is complete in its first frame
+      const lt = Math.max(0, (l.R.steps ? K.step(t, l.R.steps) : t) - l.start) + (l.ready || 0);
       await l.fn(lt, K.clamp(lt / l.c.D), l.c);
     }
     this.last = { cutout: usesCutout(act, V, ctx), plate: ctx.asked.has('plate'), frame: fi };

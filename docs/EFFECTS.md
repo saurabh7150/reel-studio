@@ -1,6 +1,6 @@
 # Effects and caption styles
 
-217 in all. Made by `node fx/catalog.mjs --write`; don't edit by hand.
+224 in all. Made by `node fx/catalog.mjs --write`; don't edit by hand.
 
 Search instead of reading it all: `python studio.py effects money`. Exact options with limits: `python studio.py describe tight-type`.
 
@@ -25,6 +25,13 @@ Search instead of reading it all: `python studio.py effects money`. Exact option
 | `bg-paper-stage` | reveal, prize, announcement | A paper theatre: curtains open, lights and a round floor | `color` `color2` `push` |  |
 | `bg-spotlight` | premium, reveal, product | A dark studio with a light cone and floating dust | `color` `color2` |  |
 | `bg-sunset` | travel, freedom, retro | A striped sun sinks behind layered hills and a shining sea | `color` `color2` `color3` |  |
+
+## Brand
+
+| Effect | Say this | What it does | Options | Needs |
+|---|---|---|---|---|
+| `brand-card` | last seconds of a reel | End card: logo or name, one line, a button with your web address that gets tapped, and the small print | `name` `title` `cta` `note` `color` `button` |  |
+| `brand-tag` | who made this | Your logo or name on a small white tag at the top, there from the first frame when it opens the reel | `name` `color` `y` |  |
 
 ## Camera
 
@@ -217,6 +224,16 @@ Search instead of reading it all: `python studio.py effects money`. Exact option
 | `milestone-counter` | crossed, paar | Odometer digits roll up; at the milestone the frame flashes and dots burst | `to` `label` `color` |  |
 | `mission-dots` | mission, goal, X out of Y | A stamp lands, then a field of dots fills to show how far along you are | `text` `done` `total` `label` `color` |  |
 | `tile-tunnel` | so many, hazaaron | Fly through a tunnel of your pictures while a counter races | `to` `label` |  |
+
+## Opening
+
+| Effect | Say this | What it does | Options | Needs |
+|---|---|---|---|---|
+| `open-chat` | a message that starts a story | A chat between two people is already open; the next message is being typed and lands while you look | `items` `name` `color` `color2` `paper` `times` |  |
+| `open-headline` | first words of a reel | The whole hook in huge letters from the very first frame; the key words get a marker stroke, people or a thing stand under it | `text` `color` `hl` `cast` `item` `font` |  |
+| `open-number` | a surprising number | One enormous number from the first frame, cracks shoot out behind it, the line that explains it above and below | `text` `lead` `label` `color` `hl` |  |
+| `open-strike` | a common belief that is wrong | What everybody says stands there in full, then a brush crosses it out and the truth slams over it | `text` `label` `color` `hl` `at` |  |
+| `open-versus` | two people disagree | The screen is split between two short claims that push each other back and forth; the chosen one takes over | `left` `right` `color` `color2` `pick` |  |
 
 ## Paper
 

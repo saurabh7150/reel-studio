@@ -90,6 +90,7 @@ Fix a wrongly heard word here. The plan may show the same word as an effect text
 | `words` | Its own timed words, counted from its own start. Rarely needed. |
 | `seed` | A number that changes the random details. |
 | `hold` | `true` keeps it from fading out at the end. |
+| `ready` | Seconds the effect is already along when it appears. `1.2` skips its entrance, so it is complete in its first frame. |
 | `said` | What is said there. For reading only. |
 | `note` | Anything you want to remember. |
 

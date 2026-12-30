@@ -384,7 +384,6 @@ function grain() {
 }
 
 // ---------- cards ----------
-let count = 0;
 /** Draw a card once: thickness, colour, grain, lit edge, shaded edge. Returns {img, x, y, u}. */
 function bake(card, u, turn) {
   const key = `${u.toFixed(1)} ${turn}`;
@@ -490,7 +489,7 @@ const times = (a, b) => [
 ];
 
 class Node {
-  constructor(parent, o, id = ++count) {
+  constructor(parent, o, id) {
     this.kids = [];
     this.id = id;
     this.hidden = false;
@@ -523,8 +522,8 @@ export function paper(layer, { jitter = 1 } = {}) {
     e = blurred.getContext('2d', CPU);
   const camera = { x: 0, y: 0, k: 1, r: 0 };
   const filming = !!globalThis.FILMING; // the cards go to a real camera instead of this canvas, see ../film.mjs
-  let own = 0; // when filming, numbers start again for each effect: the same effect then gives the same pictures
-  const number = () => (filming ? ++own : ++count);
+  let own = 0; // numbers start again for each effect, so what else is in the film never changes its grain or cut
+  const number = () => ++own;
 
   /** Every visible card with its place on screen, far to near. */
   function flat(pose) {

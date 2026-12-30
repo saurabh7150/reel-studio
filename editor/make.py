@@ -25,6 +25,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parent), str(HERE), str(HERE.parent / 'fx'), str(HERE.parent / 'sound')]
+import brands  # noqa: E402
 import scenes as drafts  # noqa: E402
 import voice as speech  # noqa: E402
 from common import ff, norm, pcm, probe  # noqa: E402
@@ -40,6 +41,7 @@ LOOKS = json.loads((HERE / 'looks.json').read_text(encoding='utf-8'))
 TOP = {
     'look': 'name of the look',
     'voice': 'recording, "elevenlabs:VOICE_ID", or "none"',
+    'voice_words': 'word times of the recording, if you have them, such as those from ElevenLabs; then nothing has to be heard',
     'music': 'style from `studio.py sounds`, a music file, or "none"',
     'lang': 'language of the voice, such as hi or en',
     'hero': 'paper person who appears most',
@@ -49,6 +51,8 @@ TOP = {
     'sfx_level': 'loudness of the sound effects, 0 to 1',
     'music_level': 'loudness of the music, 0 to 1',
     'confirmed': 'numbers a person has checked',
+    'opening': 'false lets the first scene build up slowly; left out, it is complete in the first frame',
+    'brand': 'brand.json with your logo, web address and small print; adds a tag and an end card',
     'scenes': 'the scenes',
     'note': 'anything you want to remember',
 }
@@ -61,6 +65,7 @@ SCENE = {
     'cut': 'change into this scene, or "none" for a plain cut',
     'captions': 'false hides the captions in this scene',
     'drop': 'true: the music opens up here',
+    'brand': 'true: the logo tag comes back in this scene',
     'note': 'anything you want to remember',
 }
 SHOW = {
@@ -73,9 +78,11 @@ SHOW = {
     'images': 'picture or folder',
     'sfx': 'sound effect name, or "" for none',
     'seed': 'number that changes the random details',
+    'ready': 'seconds it is already along when it appears; 1.2 skips its entrance',
     'hold': 'true keeps it from fading out at the end',
     'note': 'anything you want to remember',
 }
+AHEAD = 1.2  # seconds after which entrances of effects are over
 CUT_LENGTH = {'cut-flash': 0.4}  # the others take 0.7 s; the picture changes in their middle
 
 
@@ -118,7 +125,9 @@ def read_scenes(source, look_name, settings):
             data = dict(scenes=data)
     else:
         if not look_name:
-            report.warn(f'no look was chosen, so this is bold; the others: {", ".join(k for k in LOOKS if k != "bold")}')
+            report.warn(
+                f'no look was chosen, so this is bold; the others: {", ".join(k for k in LOOKS if k != "bold")}'
+            )
         data = dict(look=look_name or 'bold')
         data.update({k: v for k, v in settings.items() if v is not None})
         look = look_named(data['look'])
@@ -194,7 +203,7 @@ def get_voice(data, project, steps):
     out, heard = project / 'voice.wav', project / 'words-voice.json'
     file = None if source.startswith('elevenlabs') else (project / source).resolve()
     spoken = '\n\n'.join(s.get('speak') or s['say'] for s in scenes) if file is None else file
-    asked = [source, spoken, data.get('lang')]
+    asked = [source, spoken, data.get('lang'), data.get('voice_words')]
     raw, raw_words = file or project / 'voice-raw.mp3', project / 'words-raw.json'
     # speech from ElevenLabs costs credits, so it is kept as soon as it is there
     if file is None and steps.needed('speech', asked, [raw, raw_words]):
@@ -209,6 +218,8 @@ def get_voice(data, project, steps):
     if steps.needed('voice', [*asked, raw, speech.says_twice(said)], [out, heard]):
         if file:
             raw_words.unlink(missing_ok=True)
+            if data.get('voice_words'):
+                write(raw_words, dict(words=speech.given(project / data['voice_words'])))
         words = speech.recorded(raw, data.get('lang'), project)
         write(heard, speech.tighten(raw, words, out, script=said))
         steps.finished('voice')
@@ -311,11 +322,40 @@ def start_of(entry, words, begin, end, where):
     )
 
 
-def make_plan(data, words, owner, cuts, seconds, music, facts, voice):
+def with_speech(x, said, begin):
+    """Openings that answer themselves do so when the voice does."""
+    opts = dict(x.get('opts') or {})
+    heard = [norm(romanise(w['w'].replace('*', ''))) for w in said]
+
+    def when(text, after=0):
+        want = [norm(romanise(w)) for w in text.split() if norm(w)]
+        for i in range(after, len(heard) - len(want) + 1):
+            if want and heard[i : i + len(want)] == want:
+                return i
+        return None
+
+    if x['fx'] == 'open-strike' and not opts.get('at'):
+        i = when(str(opts.get('label', '')))
+        if i:
+            opts['at'] = f"{max(0.3, said[i]['s'] - begin - 0.4):.2f}"
+    if x['fx'] == 'open-chat' and not opts.get('times'):
+        found, i = [], -1
+        for item in str(opts.get('items', '')).split('|'):
+            i = when(item.split('::')[-1].strip(), i + 1)
+            if i is None:
+                return opts
+            found.append(f"{max(0, said[i]['s'] - begin - 0.1):.2f}")
+        opts['times'] = '|'.join(found)
+    return opts
+
+
+def make_plan(data, words, owner, cuts, seconds, music, facts, voice, card=None):
+    """card: (brand, when the end card starts), or None"""
     look = look_named(data['look'])
     scenes = data['scenes']
     changes = data.get('cuts') or look['cuts']
-    edges = [0.0] + cuts + [seconds]
+    edges = [0.0] + cuts + [card[1] if card else seconds]
+    ready = data.get('opening', True) is not False
     known = plans.effects()
     effects, over, hidden, info = [], [], [], []
     for i, s in enumerate(scenes):
@@ -323,6 +363,8 @@ def make_plan(data, words, owner, cuts, seconds, music, facts, voice):
         said = [w for w, o in zip(words, owner) if o == i]
         info.append(dict(say=s['say'], start=a, end=b))
         back = dict(fx=s.get('bg') or look.get('backs', [['bg-paper-rays', {}]])[0][0], start=a, end=b, opts=s.get('bg_opts') or {})  # fmt: skip
+        if ready and not i:
+            back['ready'] = AHEAD  # no curtain that still has to open in the first frame
         last = next((e for e in reversed(effects) if e['fx'].startswith('bg-')), None)
         if last and (last['fx'], last['opts']) == (back['fx'], back['opts']):
             last['end'] = b  # the same place goes on
@@ -337,6 +379,8 @@ def make_plan(data, words, owner, cuts, seconds, music, facts, voice):
         t = a + (0.1 if i else 0.0)
         for k, x in enumerate(s['show']):
             x = dict(x)
+            if voice:
+                x['opts'] = with_speech(x, said, a)
             start = start_of(x, said, a, b, f'scene {i + 1}, {x["fx"]}') if x.get('on') else t
             if isinstance(x.get('start'), (int, float)):
                 start = a + x['start']  # inside a scene file, times count from the start of the scene
@@ -344,14 +388,20 @@ def make_plan(data, words, owner, cuts, seconds, music, facts, voice):
             if isinstance(x.get('end'), (int, float)):
                 end = min(b, a + x['end'])
             entry = dict(fx=x['fx'], start=round(start, 3), end=round(end, 3), opts=x.get('opts') or {})
-            entry.update({key: x[key] for key in ('images', 'sfx', 'seed', 'hold', 'note') if key in x})
+            entry.update(
+                {key: x[key] for key in ('images', 'sfx', 'seed', 'hold', 'ready', 'note') if key in x}
+            )
+            if ready and start < 0.05 and not x['fx'].startswith('open-'):
+                entry.setdefault('ready', AHEAD)
             if end >= b - 0.01:
                 entry.setdefault('hold', True)  # stay until the cut covers it
             if k and 'sfx' not in entry and abs(start - t) < 0.3:
                 entry['sfx'] = ''  # two things landing together make one sound
             effects.append(entry)
             t = max(t, start) + 0.15
-        if s.get('captions') is False or any(x['fx'] in look.get('own_words', []) for x in s['show']):
+        if s.get('captions') is False or any(
+            x['fx'] in look.get('own_words', []) or x['fx'].startswith('open-') for x in s['show']
+        ):
             hidden.append((a, b))
     style = data.get('captions', look['caption'])
     if style:
@@ -359,6 +409,13 @@ def make_plan(data, words, owner, cuts, seconds, music, facts, voice):
         for a, b in zip(edges, edges[1:]):  # one for each scene, so no caption stays over the cut
             if (a, b) not in hidden:
                 effects.append(dict(fx=style[0], start=round(a, 3), end=round(b, 3), opts=style[1]))
+    if card:
+        sender, at = card
+        change = changes[(len(scenes) - 1) % len(changes)]
+        half = CUT_LENGTH.get(change, 0.7) / 2
+        effects += brands.effects(sender, scenes, edges, at, seconds)
+        over.append(dict(fx=change, start=round(at - half, 3), end=round(at + half, 3), opts=dict(color='#ffffff' if change == 'cut-flash' else look['colors'][0])))  # fmt: skip
+        info.append(dict(say='', start=at, end=seconds))
     plan = dict(
         words='words.json',
         duration=seconds,
@@ -388,6 +445,14 @@ def make_plan(data, words, owner, cuts, seconds, music, facts, voice):
     return plan
 
 
+def plan_again(data, project, timing):
+    """The plan for changed scenes with the voice, cuts and music that are already there."""
+    words = json.loads((Path(project) / 'words.json').read_text(encoding='utf-8'))
+    voice = Path(project) / 'voice.wav' if timing['voice'] else None
+    sender = brands.load(data.get('brand'), project)
+    return make_plan(data, words, timing['owner'], timing['cuts'], timing['seconds'], timing['music'], dict(beats=timing['beats']), voice, (sender, timing['card']) if sender else None)  # fmt: skip
+
+
 def build(source, project, look=None, stop_at_plan=False, draft=False, **settings):
     """Make the project. Returns (path, checks): the plan with stop_at_plan, else the film."""
     source, project = Path(source), Path(project).resolve()
@@ -401,13 +466,18 @@ def build(source, project, look=None, stop_at_plan=False, draft=False, **setting
         old = project / 'scenes-before.json'
         shutil.copyfile(keep, old)
         report.warn(f'a new scenes.json was made from the script; the old one is {old.name}')
-    for name in ('voice', 'music'):  # files are named from where the person is, or from the scene file
+    for name in (
+        'voice',
+        'voice_words',
+        'music',
+        'brand',
+    ):  # files are named from where the person is, or from the scene file
         value = settings.get(name)
         if value and Path(value).is_file():
             settings[name] = str(Path(value).resolve())
     data = read_scenes(source, look, settings)
     if source.resolve().parent != project:
-        for name in ('voice', 'music'):
+        for name in ('voice', 'voice_words', 'music', 'brand'):
             near = source.resolve().parent / str(data.get(name))
             if data.get(name) and near.is_file():
                 data[name] = str(near)
@@ -421,16 +491,25 @@ def build(source, project, look=None, stop_at_plan=False, draft=False, **setting
     scenes = data['scenes']
     owner = scene_of_words(words, scenes)
     end = speech.ends_at(voice, words) if voice else words[-1]['e']
-    seconds = round((end + (0.75 if voice else 0.9)) * 30) / 30
     gaps = rough_cuts(words, owner, len(scenes), speech.level(pcm(voice)) if voice else None)
+    sender = brands.load(data.get('brand'), project)
+    if sender:  # the end card follows as one more scene
+        gaps.append((end, end + 0.5))
+        seconds = round((end + 0.35 + sender['seconds']) * 30) / 30
+    else:
+        seconds = round((end + (0.75 if voice else 0.9)) * 30) / 30
     music, facts = get_music(data, project, seconds, gaps, drop_scene(scenes, owner, words))
     cuts = place_cuts(gaps, facts.get('beats', []), 0.03 if voice else 0.14)
+    card = cuts.pop() if sender else None
     words = [dict(w, w=romanise(w['w'])) for w in words]
     for i in range(len(words)):  # captions never run from one scene into the next
         if i + 1 == len(words) or owner[i + 1] != owner[i]:
             words[i]['last'] = True
     write(project / 'words.json', words)
-    plan = make_plan(data, words, owner, cuts, seconds, music, facts, voice)
+    plan = make_plan(
+        data, words, owner, cuts, seconds, music, facts, voice, (sender, card) if sender else None
+    )
+    write(project / 'timing.json', dict(owner=owner, cuts=cuts, seconds=seconds, card=card, music=music, beats=facts.get('beats', []), voice=bool(voice)))  # fmt: skip
     plan_file = project / 'plan.json'
     by_hand = plan_file.exists() and steps.note('plan', 'made') not in (None, stamp(plan_file))
     if by_hand and plan_file.read_text(encoding='utf-8') != json.dumps(plan, ensure_ascii=False, indent=1):
@@ -443,7 +522,7 @@ def build(source, project, look=None, stop_at_plan=False, draft=False, **setting
     steps.finished('plan', made=stamp(plan_file))
     on_beat = sum(any(abs(c - b) < 0.02 for b in facts.get('beats', [])) for c in cuts)
     print(f"{len(scenes)} scenes, {seconds:.1f} s, {on_beat} of {len(cuts)} cuts on a beat", flush=True)
-    short = [i for i, (a, b) in enumerate(zip([0.0] + cuts, cuts + [seconds])) if b - a < 0.9]
+    short = [i for i, (a, b) in enumerate(zip([0.0] + cuts, cuts + [card or seconds])) if b - a < 0.9]
     for i in short:
         report.warn(f'scene {i + 1} is under a second long; join it with its neighbour')
     print('look at:', film.stills(plan_file), flush=True)
@@ -467,8 +546,13 @@ def main():
     p.add_argument('-o', '--out', help='project folder')
     p.add_argument('--look', help='a name from --looks')
     p.add_argument('--voice', help='a recording, elevenlabs:VOICE_ID, or none')
+    p.add_argument(
+        '--voice-words',
+        help='word times of the recording, if you have them (JSON from ElevenLabs or [{w, s, e}])',
+    )
     p.add_argument('--lang', help='language of the voice, such as hi or en')
     p.add_argument('--music', help='a style from `studio.py sounds`, a file, or none')
+    p.add_argument('--brand', help='brand.json: logo, web address and small print, see docs/brand.md')
     p.add_argument('--hero', help='paper person who appears most: man, woman, boy, girl, uncle, lady ...')
     p.add_argument('--stills', action='store_true', help='stop after the plan and the pictures')
     p.add_argument('--draft', action='store_true', help='half size and quick, to judge timing')
@@ -489,7 +573,7 @@ def main():
         project = source if source.is_dir() else source.parent
     else:
         project = Path('make-out')
-    made, checks = build(source, project, a.look, a.stills, a.draft, voice=a.voice, lang=a.lang, music=a.music, hero=a.hero)  # fmt: skip
+    made, checks = build(source, project, a.look, a.stills, a.draft, voice=a.voice, voice_words=a.voice_words, lang=a.lang, music=a.music, hero=a.hero, brand=a.brand)  # fmt: skip
     files = dict(scenes=project / 'scenes.json', plan=project / 'plan.json', stills=project / 'stills.jpg')
     if a.stills:
         problems = film.validate(made)
@@ -504,9 +588,11 @@ def main():
     ok = report.done(
         files=dict(film=made, **files),
         checks=checks,
-        next=f'watch it, then the full film: python studio.py make "{project}"'
-        if a.draft
-        else f'watch it, then: python studio.py finish "{project}"',
+        next=(
+            f'watch it, then the full film: python studio.py make "{project}"'
+            if a.draft
+            else f'watch it, then: python studio.py finish "{project}"'
+        ),
     )
     return 0 if ok else 1
 

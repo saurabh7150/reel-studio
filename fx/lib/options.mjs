@@ -101,6 +101,31 @@ const COMMON = {
 
 /** Where an option means something else in one effect. */
 const SPECIAL = {
+  'brand-tag.name': text('your name, used when there is no logo picture in "images"'),
+  'brand-card.name': text('your name, used when there is no logo picture in "images"'),
+  'brand-card.title': text('one line over the button, or ""'),
+  'brand-card.cta': text('your web address, short'),
+  'brand-card.note': { kind: 'text', shown: false, help: 'small print such as a disclosure, or ""' },
+  'brand-card.button': color('colour of the button'),
+  'open-headline.font': choice(FONTS, 'letter style'),
+  'open-headline.text': text('the whole hook, up to 9 words; *stars* mark the key words'),
+  'open-headline.cast': {
+    kind: 'data',
+    help: `up to 3 paper people under the words, or empty, split by |, each who::pose::mood. who: ${PEOPLE}. pose: ${MOVES}. mood: ${FEEL}`,
+  },
+  'open-headline.item': choice(['', ...PROPS], 'one big paper thing under the words, or empty; not together with cast'),
+  'open-number.text': text('the number with its unit, up to 8 letters'),
+  'open-number.label': text('words under the number, or ""'),
+  'open-number.lead': text('words over the number, or ""'),
+  'open-strike.text': text('what everybody believes, up to 7 words'),
+  'open-strike.label': text('the answer that slams over it, 1 to 3 words'),
+  'open-versus.left': text('claim::small line, for the upper half; 1 to 4 words'),
+  'open-versus.right': text('claim::small line, for the lower half; 1 to 4 words'),
+  'open-versus.pick': number(1, 2, 'which side wins: 1 upper, 2 lower'),
+  'open-chat.items': list('2 to 6 messages split by |, each me::words or them::words'),
+  'open-chat.times': data('seconds when each message lands, split by |; empty lets them follow each other quickly'),
+  'open-strike.at': number(0.2, 20, 'second when it is crossed out'),
+  'open-chat.name': text('name at the top of the chat; use a first name nobody can mistake for a real person'),
   'paper-things.items': list(`things split by |, each thing or thing::label. Things: ${PROPS.join(', ')}`),
   'paper-things.colors': {
     kind: 'colors',

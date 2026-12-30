@@ -44,11 +44,14 @@ Name the file, not the folder, when you start from an example. With a folder, `m
 |---|---|
 | `look` | `paper`, `film-paper`, `bold`, `neon`, `class` or `luxe`. It sets captions, cuts, music and the first choice of effects. |
 | `voice` | A recording such as `"voice.mp3"`, `"elevenlabs:VOICE_ID"`, or `"none"`. |
+| `voice_words` | Word times that came with the recording, such as the JSON from ElevenLabs or `[{"w": "hello", "s": 0.4, "e": 0.7}]`. Then the studio does not have to listen, which saves about a minute. |
 | `lang` | Language of the voice, such as `"hi"` or `"en"`. |
 | `music` | A style from `python studio.py sounds` (`desi`, `upbeat`, `calm`, `tense`, `bold`), a music file, or `"none"`. |
 | `music_level`, `sfx_level` | Loudness of the music and the sound effects, 0 to 1. |
 | `captions` | `false` for none, or a style with its options: `["cap-paper", {"y": "0.76"}]`. Left out: the style of the look. |
 | `cuts` | Scene changes to take in turn, such as `["cut-bars", "cut-flash"]`. Left out: those of the look. |
+| `brand` | Your `brand.json`: a logo tag in the opening and an end card. See [brand.md](brand.md). |
+| `opening` | `false` lets the first scene build up slowly. Left out, everything in it is complete in the very first frame. |
 | `hero`, `friend` | The paper people used when a script is turned into scenes. They change nothing later. |
 | `confirmed` | Numbers a person has checked by ear. `python studio.py confirm` writes it. |
 | `scenes` | The scenes, in order. |
@@ -67,11 +70,18 @@ Files are named from the folder of `scenes.json`.
 | `cut` | How this scene starts: a transition, or `"none"` for a plain cut. |
 | `captions` | `false` hides the captions in this scene. |
 | `drop` | `true`: the music opens up here. Mark one scene at most. Without a mark the studio chooses one near the middle. |
+| `brand` | `true`: the logo tag comes back in this scene. |
 | `note` | Anything you want to remember. |
 
 Transitions: `paper-rip`, `paper-sheets`, `paper-strips`, `paper-scissors`, `paper-peel`, `paper-crumple`, `paper-iris`, `cut-bars`, `cut-iris`, `cut-flash`. When two scenes in a row have the same background and options, the place goes on and there is no transition unless you set `cut`.
 
-Some effects already show the whole sentence, for example `tight-type` in the look `bold`. The captions hide themselves in those scenes.
+## The first scene
+
+Most people who leave do so before three seconds, so scene 1 is complete and moving in its first frame. These effects are made for it: `open-headline` (words with people or a thing), `open-number`, `open-strike` (a belief, then the answer), `open-versus` (two claims) and `open-chat` (messages). With a voice, the messages and the strike wait for the words.
+
+`python studio.py openings PROJECT` draws every opening that fits your first line, side by side. `--pick 2` puts number 2 into `scenes.json`. `python studio.py hookcheck PROJECT` measures the finished film.
+
+Some effects already show the whole sentence, for example `open-headline`, and `tight-type` in the look `bold`. The captions hide themselves in those scenes.
 
 ## Settings of one effect in `show`
 
@@ -83,6 +93,7 @@ Some effects already show the whole sentence, for example `tight-type` in the lo
 | `for` | Seconds it stays. Left out: until the end of the scene. |
 | `start`, `end` | Seconds **from the start of the scene**, not of the film. `start` wins over `on`, and `end` over `for`. |
 | `sfx` | Name of a sound from `python studio.py sounds`, or `""` for silence. |
+| `ready` | Seconds the effect is already along when it appears. `1.2` skips its entrance. The first scene gets this by itself. |
 | `images` | A picture or folder, named from the project folder. Put it there yourself. |
 | `seed`, `hold`, `note` | As in [plan-format.md](plan-format.md). |
 

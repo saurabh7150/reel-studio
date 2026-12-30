@@ -390,6 +390,82 @@
   }
  },
  {
+  "id": "brand-card",
+  "group": "brand",
+  "say": "last seconds of a reel",
+  "does": "End card: logo or name, one line, a button with your web address that gets tapped, and the small print",
+  "kind": "camera",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/m_openings.js",
+  "options": {
+   "name": {
+    "kind": "text",
+    "shown": true,
+    "help": "your name, used when there is no logo picture in \"images\"",
+    "default": "Your name"
+   },
+   "title": {
+    "kind": "text",
+    "shown": true,
+    "help": "one line over the button, or \"\"",
+    "default": "Want the full list?"
+   },
+   "cta": {
+    "kind": "text",
+    "shown": true,
+    "help": "your web address, short",
+    "default": "yourname.com"
+   },
+   "note": {
+    "kind": "text",
+    "shown": false,
+    "help": "small print such as a disclosure, or \"\"",
+    "default": "Small print goes here."
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#17324d"
+   },
+   "button": {
+    "kind": "color",
+    "help": "colour of the button",
+    "default": "#f5b72e"
+   }
+  }
+ },
+ {
+  "id": "brand-tag",
+  "group": "brand",
+  "say": "who made this",
+  "does": "Your logo or name on a small white tag at the top, there from the first frame when it opens the reel",
+  "kind": "camera",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/m_openings.js",
+  "options": {
+   "name": {
+    "kind": "text",
+    "shown": true,
+    "help": "your name, used when there is no logo picture in \"images\"",
+    "default": "Your name"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#17161c"
+   },
+   "y": {
+    "kind": "number",
+    "min": 0,
+    "max": 1,
+    "help": "height on screen, 0 top to 1 bottom; empty places it below the face",
+    "default": "0.086"
+   }
+  }
+ },
+ {
   "id": "grade",
   "group": "camera",
   "say": "whole reel",
@@ -4506,6 +4582,284 @@
     "shown": true,
     "help": "small label",
     "default": "reels later"
+   }
+  }
+ },
+ {
+  "id": "open-chat",
+  "group": "opening",
+  "say": "a message that starts a story",
+  "does": "A chat between two people is already open; the next message is being typed and lands while you look",
+  "kind": "camera",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/m_openings.js",
+  "options": {
+   "items": {
+    "kind": "list",
+    "shown": true,
+    "help": "2 to 6 messages split by |, each me::words or them::words",
+    "default": "them::Are you up?|me::Yes, why?|them::I sold the car."
+   },
+   "name": {
+    "kind": "text",
+    "shown": true,
+    "help": "name at the top of the chat; use a first name nobody can mistake for a real person",
+    "default": "Rahul"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#1f8a5b"
+   },
+   "color2": {
+    "kind": "color",
+    "help": "second colour",
+    "default": "#ffffff"
+   },
+   "paper": {
+    "kind": "color",
+    "help": "paper colour",
+    "default": "#efe7db"
+   },
+   "times": {
+    "kind": "data",
+    "help": "seconds when each message lands, split by |; empty lets them follow each other quickly",
+    "default": ""
+   }
+  }
+ },
+ {
+  "id": "open-headline",
+  "group": "opening",
+  "say": "first words of a reel",
+  "does": "The whole hook in huge letters from the very first frame; the key words get a marker stroke, people or a thing stand under it",
+  "kind": "camera",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/m_openings.js",
+  "options": {
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "the whole hook, up to 9 words; *stars* mark the key words",
+    "default": "Your phone knows *too much*"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffffff"
+   },
+   "hl": {
+    "kind": "color",
+    "help": "highlight colour",
+    "default": "#ffd400"
+   },
+   "cast": {
+    "kind": "data",
+    "help": "up to 3 paper people under the words, or empty, split by |, each who::pose::mood. who: man, uncle, boss, friend, woman, girlfriend, lady, grandma, boy, girl. pose: stand, talk, point, show, cheer, worry, think, stop, wave, shrug, walk, hold. mood: happy, smile, shock, worried, angry, calm",
+    "default": ""
+   },
+   "item": {
+    "kind": "choice",
+    "choices": [
+     "",
+     "car",
+     "bike",
+     "house",
+     "shop",
+     "tree",
+     "sun",
+     "moon",
+     "cloud",
+     "coin",
+     "note",
+     "cash",
+     "piggy",
+     "bag",
+     "phone",
+     "laptop",
+     "clock",
+     "calendar",
+     "lock",
+     "key",
+     "magnifier",
+     "bulb",
+     "heart",
+     "star",
+     "trophy",
+     "chart",
+     "target",
+     "rocket",
+     "plane",
+     "gift",
+     "letter",
+     "book",
+     "cup",
+     "bell",
+     "megaphone",
+     "camera",
+     "fire",
+     "scissors",
+     "check",
+     "cross",
+     "question",
+     "plant",
+     "umbrella",
+     "food"
+    ],
+    "help": "one big paper thing under the words, or empty; not together with cast",
+    "default": ""
+   },
+   "font": {
+    "kind": "choice",
+    "choices": [
+     "sans",
+     "fat",
+     "tall",
+     "bebas",
+     "serif",
+     "ital",
+     "hand",
+     "marker",
+     "mono",
+     "space",
+     "pix",
+     "script",
+     "mont",
+     "pop",
+     "neon",
+     "crt",
+     "type",
+     "dm",
+     "fatface",
+     "round",
+     "block"
+    ],
+    "help": "letter style",
+    "default": "fat"
+   }
+  }
+ },
+ {
+  "id": "open-number",
+  "group": "opening",
+  "say": "a surprising number",
+  "does": "One enormous number from the first frame, cracks shoot out behind it, the line that explains it above and below",
+  "kind": "camera",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/m_openings.js",
+  "options": {
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "the number with its unit, up to 8 letters",
+    "default": "42%"
+   },
+   "lead": {
+    "kind": "text",
+    "shown": true,
+    "help": "words over the number, or \"\"",
+    "default": "You throw away"
+   },
+   "label": {
+    "kind": "text",
+    "shown": true,
+    "help": "words under the number, or \"\"",
+    "default": "of your food"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffffff"
+   },
+   "hl": {
+    "kind": "color",
+    "help": "highlight colour",
+    "default": "#ffd400"
+   }
+  }
+ },
+ {
+  "id": "open-strike",
+  "group": "opening",
+  "say": "a common belief that is wrong",
+  "does": "What everybody says stands there in full, then a brush crosses it out and the truth slams over it",
+  "kind": "camera",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/m_openings.js",
+  "options": {
+   "text": {
+    "kind": "text",
+    "shown": true,
+    "help": "what everybody believes, up to 7 words",
+    "default": "Drink 8 glasses a day"
+   },
+   "label": {
+    "kind": "text",
+    "shown": true,
+    "help": "the answer that slams over it, 1 to 3 words",
+    "default": "Not true."
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffffff"
+   },
+   "hl": {
+    "kind": "color",
+    "help": "highlight colour",
+    "default": "#ff3d2e"
+   },
+   "at": {
+    "kind": "number",
+    "min": 0.2,
+    "max": 20,
+    "help": "second when it is crossed out",
+    "default": "0.6"
+   }
+  }
+ },
+ {
+  "id": "open-versus",
+  "group": "opening",
+  "say": "two people disagree",
+  "does": "The screen is split between two short claims that push each other back and forth; the chosen one takes over",
+  "kind": "camera",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/m_openings.js",
+  "options": {
+   "left": {
+    "kind": "text",
+    "shown": true,
+    "help": "claim::small line, for the upper half; 1 to 4 words",
+    "default": "Buy it::pay once"
+   },
+   "right": {
+    "kind": "text",
+    "shown": true,
+    "help": "claim::small line, for the lower half; 1 to 4 words",
+    "default": "Rent it::pay forever"
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ff3d2e"
+   },
+   "color2": {
+    "kind": "color",
+    "help": "second colour",
+    "default": "#241a52"
+   },
+   "pick": {
+    "kind": "number",
+    "min": 1,
+    "max": 2,
+    "help": "which side wins: 1 upper, 2 lower",
+    "default": "1"
    }
   }
  },

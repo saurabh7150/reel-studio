@@ -57,6 +57,8 @@ The AI reads [AGENTS.md](AGENTS.md) by itself, and finds eight short job guides.
 |---|---|---|
 | `reel` | a video of someone talking | a finished reel in one of 14 looks |
 | `make` | a script or an idea | a reel with nobody on screen, in one of 6 looks: paper-cut, film paper, comic, neon, chalkboard, gold |
+| `openings` | a reel from `make` | several versions of its first 3 seconds, side by side, to pick from |
+| `hookcheck` | any finished reel | what makes people leave early: a slow or empty start, a picture that stands still |
 | `clips` | a long video | its best parts as vertical clips, with a score and reasons |
 | `reframe` | a wide video | 9:16 that follows the person who speaks |
 | `style` | a reel you like | its rhythm, colours and caption place as a look of your own |
@@ -70,7 +72,7 @@ The AI reads [AGENTS.md](AGENTS.md) by itself, and finds eight short job guides.
 | `site`, `sitecheck` | facts about a local business | a fast website, and a check whether AI assistants can read it |
 | `toolbox` | any other job | 39 open tools by other people, with advice |
 
-`python studio.py COMMAND --help` shows every option. There are 145 effects, 47 caption styles, 15 backgrounds and 10 transitions: [see the list](docs/EFFECTS.md).
+`python studio.py COMMAND --help` shows every option. `make` can add [your logo and web address](docs/brand.md). There are 152 effects, 47 caption styles, 15 backgrounds and 10 transitions: [see the list](docs/EFFECTS.md).
 
 ![Some of the effects, with their sample words](docs/effects.jpg)
 

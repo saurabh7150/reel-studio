@@ -19,6 +19,9 @@ python studio.py COMMAND --help
 | a video of someone talking, to become a reel | `reel talk.mp4 --style NAME --script script.txt --stills` | a long talk or podcast: use `clips` |
 | an idea or a script, nobody on screen | `make script.txt --look NAME --stills` | putting effects on a filmed person |
 | a long podcast or webinar | `clips long.mp4 --list` | a short clip: use `reel` |
+| a better first 3 seconds for a reel from `make` | `openings PROJECT`, then `--pick N` | talking reels |
+| to know if a film holds people at the start | `hookcheck FILM` | whether the words are interesting |
+| their logo and web address in the reel | `make ... --brand brand.json`, see `docs/brand.md` | |
 | a wide video as 9:16, nothing else | `reframe wide.mp4 tall.mp4` | captions and effects: `reel` does the framing too |
 | the feel of a reel they like | `style liked.mp4`, then `reel --style FILE` | copying its words, faces or music |
 | one effect or graphic | `effects WORD`, then write a `plan.json` | whole reels: start with `reel` or `make` |
@@ -47,11 +50,12 @@ Pick the look that suits the topic, not the last one used. Paper is one theme am
 ## The loop
 
 1. **Describe.** Look up looks and effects. Never guess a name: `effects WORD`, then `describe NAME`.
-2. **Plan.** Run `reel`, `make` or `clips` with `--stills`. It writes a first plan by fixed rules. Improve it: edit `plan.json` for a talking reel, `scenes.json` for a reel from `make`. The first pictures from `make` are plain, so replace most of them; `docs/paste-into-chat.md` lists the effects that work well. Formats: `docs/plan-format.md`, `docs/scenes-format.md`.
+2. **Plan.** Run `reel`, `make` or `clips` with `--stills`. It writes a first plan by fixed rules. Improve it: edit `plan.json` for a talking reel, `scenes.json` for a reel from `make`. The first pictures from `make` are simple, so replace those that could say more; `docs/paste-into-chat.md` lists the effects that work well. Formats: `docs/plan-format.md`, `docs/scenes-format.md`.
+   For a reel from `make`, also run `openings PROJECT`, open `openings.jpg` and pick the strongest. A sharper first line often helps more than another picture.
 3. **Validate.** `validate PROJECT`, and fix every error. Each one says how.
 4. **Stills.** `stills PROJECT`, or `make PROJECT --stills`. Open `stills.jpg` and really look (each picture is taken at 75% of its scene, so captions that write themselves can be half a word; that is normal): is the face clear, is the text right and easy to read, does the picture fit the sentence?
 5. **Render.** `render PROJECT`, or `make PROJECT`. Add `--draft` to judge timing first (it writes `draft.mp4`; `finish` needs the full `reel.mp4`). Render one thing at a time.
-6. **Read the checks.** Size, length, loudness, peak and black frames must all be ok. Look at frames of the film too.
+6. **Read the checks.** Size, length, loudness, peak and black frames must all be ok. Look at frames of the film too. Warnings about the first 3 seconds or empty pictures are worth fixing: run `hookcheck PROJECT` for the list.
 7. **Finish.** `finish PROJECT` makes a cover, a small copy for WhatsApp and a caption draft.
 
 Changed `scenes.json`? Run `make PROJECT` again. Changed `plan.json`? Run `render PROJECT`. `make` writes `plan.json` new each time.
@@ -62,6 +66,7 @@ Changed `scenes.json`? Run `make PROJECT` again. Changed `plan.json`? Run `rende
 - Never use `--anyway` for a film that people will see.
 - Never invent facts, names, prices, results, reviews or follower counts. Ask the person.
 - Replace all sample text. Leftover sample text stops the render.
+- The first frame must already show the whole hook, large, with something moving. No fade-in, no logo alone, no empty background.
 - Keep words out of the top 6% and the bottom 14% of the frame, and off the face.
 - One idea on screen at a time, 1.5 to 4 seconds each.
 - Never post, send, publish or spend money for the person. ElevenLabs voices and `audit ask` use their paid accounts: ask first.

@@ -13,7 +13,7 @@ description: Turn a video of someone talking into a finished vertical reel with 
 4. Compare `words.json` with what was said, above all numbers and names. Fix wrong words there and in `plan.json`.
 5. Open `stills.jpg` and look. The first plan is made by rules: read `brief.json` and choose better words and effects yourself. Find effects with `python studio.py effects WORD` and `python studio.py describe NAME`. Settings: `docs/plan-format.md`.
 6. `python studio.py validate projects/NAME`, fix every error, then `python studio.py stills projects/NAME` and look again.
-7. `python studio.py render projects/NAME`. All checks must say ok. Look at frames of the film.
+7. `python studio.py render projects/NAME`. All checks must say ok. Fix what it warns about in the first 3 seconds: the hook in large words from the first frame, for example `open-headline` at 0 s or `"ready": 1.2` on the first effect. Look at frames of the film.
 8. `python studio.py finish projects/NAME`, then fill the gaps in `caption.txt` with the person's facts.
 
 A number stops the render: fix the text, or ask the person to listen and then run `python studio.py confirm projects/NAME "10 lakh"`. Never confirm by yourself.

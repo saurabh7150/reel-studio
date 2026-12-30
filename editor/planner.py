@@ -15,7 +15,7 @@ EVERYDAY = set(
     'here what which who how why when hai hain ka ki ke ko se mein me main ne par aur ya to toh bhi hi ye yeh wo woh '
     'vo kya kyun kaise jo jab tab ab ek ho hota hoti hote tha thi the kar karo karte karna raha rahi rahe liye gaya '
     'gayi aap hum tum mera meri aapka aapki aapke aapko apna apni apne kuch koi bahut sab le lo de do sakta sakti '
-    'sakte sake saka saki gaye baje wali wala wale abhi phir shuru dekho karke jaata rakho bolo yaad har'.split()
+    'matlab wah arre are oye achha accha haan sakte sake saka saki gaye baje wali wala wale abhi phir shuru dekho karke jaata rakho bolo yaad har'.split()
 )
 NEGATIVE = set(
     "no not never dont don't stop without mat nahi nahin kabhi bina galat wrong mistake cancel".split()
