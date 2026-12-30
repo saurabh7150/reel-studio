@@ -37,12 +37,14 @@ TOP = {
     'voice': 'voice recording, for a reel with no clip',
     'script': 'script file; numbers on screen must be in it',
     'confirmed': 'numbers checked by a person',
+    'assumed': 'numbers shown as an example, which nobody says; the word "example" must stand beside them',
     'style': 'look used by the planner',
     'sfx_level': 'loudness of the sound effects, 0 to 1',
     'music': 'music file',
     'music_level': 'loudness of the music, 0 to 1',
     'beats': 'times of the music beats',
     'scenes': 'scene list of a reel with no presenter',
+    'people': 'your own paper characters, see docs/characters.md',
     'film': 'true: paper scenes are built and lit in Blender (the look film-paper)',
     'note': 'anything you want to remember',
 }
@@ -63,6 +65,11 @@ PART = {
     'ready': 'seconds it is already along when it appears; 1.2 skips its entrance',
     'note': 'anything you want to remember',
 }
+# words that tell a viewer that a number is only an example
+EXAMPLE = re.compile(
+    r'\b(example|indicative|illustration|illustrative|assume[ds]?|assuming|suppose|maan\s?lo|udaharan|e\.g\.)|उदाहरण|मान लो',
+    re.I,
+)
 COLOUR = re.compile(r'^(#[0-9a-f]{3,8}|(rgb|hsl)a?\([^)]*\)|[a-z]+)$', re.I)
 
 
@@ -150,6 +157,7 @@ class Checker:
         self.words = self.timed_words()
         good = [(i, e) for i, e in enumerate(entries) if self.entry(i, e)]
         self.together(good)
+        self.people(good)
         self.numbers(good)
         return self.problems
 
@@ -391,6 +399,22 @@ class Checker:
             return []
 
     # ---- numbers --------------------------------------------------------------------------------------------------
+    def people(self, good):
+        """Every paper person must exist, and your own characters must be complete."""
+        from core.people import LIKE, problems_in, strangers
+
+        own = self.plan.get('people') or {}
+        for p in problems_in(own):
+            self.add('error', 'people', p['where'], p['problem'], p['fix'])
+        for i, e in good:
+            opts = e.get('opts') or {}
+            casts = [opts.get('cast')] + ([opts.get('items')] if e['fx'] == 'open-talk' else [])
+            for name in dict.fromkeys(n for c in casts if c for n in strangers(c, own)):
+                fix = _mean(name, [*LIKE, *own]) or 'there are: ' + ', '.join([*LIKE, *own])
+                self.add(
+                    'error', 'people', f"effects[{i}] {e['fx']}", f'no paper person called "{name}"', fix
+                )
+
     def numbers(self, good):
         """Every number a viewer sees must be in the script, or be confirmed by a person."""
         script = self.plan.get('script')
@@ -413,9 +437,14 @@ class Checker:
                 f'python studio.py confirm PROJECT "{n["script"] or n["heard"]}"',
             )
         seen = set()
+        assumed = ' ; '.join(map(str, self.plan.get('assumed') or []))
 
         def look(where, text):
             for n in unknown_numbers(text, source):
+                if assumed and not unknown_numbers(n['number'], assumed):
+                    if not EXAMPLE.search(text):
+                        self.add('error', 'number', where, f"\"{n['number']}\" is an assumption, but the picture does not say so", 'add a word such as "Example" or "indicative" to the same text')  # fmt: skip
+                    continue
                 key = (n['number'].lower(), where.split(' ')[0] == 'caption')
                 if key in seen:
                     continue

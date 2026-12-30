@@ -122,7 +122,7 @@ def test_a_good_opening_passes():
 
 
 def test_a_late_opening_is_named():
-    assert {'hook in the first frame', 'full first picture'} <= weak(moving(empty_until=0.8))
+    assert {'words are there in time', 'full first picture'} <= weak(moving(empty_until=0.8))
 
 
 def test_a_still_picture_is_named():
@@ -252,3 +252,86 @@ def test_every_scene_shows_the_line_large(look):
     assert all(s['bg'] != 'bg-sunset' for s in made[1:])
     shown = made[1]['show'][0]['opts']['text'].replace('*', '')
     assert shown == made[1]['say']
+
+
+# ---- your own characters ----
+GOLU = dict(golu=dict(like='man', style='curly', wear='hoodie', top='gold', head=1.25))
+
+
+def scenes_file(tmp_path, scenes, **top):
+    file = tmp_path / 'scenes.json'
+    file.write_text(json.dumps(dict(look='neon', music='none', scenes=scenes, **top)), encoding='utf-8')
+    return file
+
+
+def plan_of(tmp_path, monkeypatch, scenes, **top):
+    monkeypatch.setattr(film, 'stills', lambda *a: 'stills.jpg')
+    file = make.build(scenes_file(tmp_path, scenes, **top), tmp_path / 'p', None, True)[0]
+    return file, json.loads(file.read_text(encoding='utf-8'))
+
+
+def test_own_characters_reach_the_plan_and_strangers_are_named(tmp_path, monkeypatch):
+    (tmp_path / 'people.json').write_text(json.dumps(GOLU))
+    show = lambda who: [dict(fx='open-headline', opts=dict(text='Hello there', cast=f'{who}::talk::happy'))]
+    file, plan = plan_of(tmp_path, monkeypatch, [dict(say='Hello there', show=show('golu'))], people='people.json')  # fmt: skip
+    assert plan['people'] == GOLU and not film.validate(file)
+    file, _ = plan_of(tmp_path, monkeypatch, [dict(say='Hello there', show=show('gollu'))], people=GOLU)
+    assert any('gollu' in p['problem'] and 'golu' in p['fix'] for p in film.validate(file))
+
+
+def test_mistakes_in_characters_are_all_named(tmp_path):
+    from core import people
+
+    bad = {'man': {}, 'a b': {}, 'x': dict(wear='cape', topp='red', head=3, top='nocolour1')}
+    said = ' '.join(p['problem'] + p['fix'] for p in people.problems_in(bad))
+    assert all(x in said for x in ('belongs to', 'no spaces', 'cape', 'did you mean top', '0.8 to 1.5', 'nocolour1'))  # fmt: skip
+
+
+def chat(items, name='Babu'):
+    return [dict(fx='open-chat', opts=dict(name=name, items=items))]
+
+
+def test_chats_in_a_row_are_one_chat(tmp_path, monkeypatch):
+    scenes = [
+        dict(say='Are you awake?', show=chat('note::Missed call|them::Are you awake?')),
+        dict(say='Yes! Who called?', bg='bg-sunset', show=chat('me::Yes!|me::Who called?')),
+        dict(say='Nobody knows.', show=chat('them::Nobody knows.', 'Golu')),
+    ]
+    _, plan = plan_of(tmp_path, monkeypatch, scenes)
+    talks = [e for e in plan['effects'] if e['fx'] == 'open-chat']
+    assert len(talks) == 2 and 'said' not in talks[0]
+    assert talks[0]['opts']['items'].count('|') == 3 and talks[0]['end'] == plan['scenes'][1]['end']
+    times = [float(t) for t in talks[0]['opts']['times'].split('|')]
+    assert times == sorted(times) and len(times) == 4
+    assert plan['scenes'][1]['start'] - 0.2 <= times[2] < plan['scenes'][1]['end']
+    assert not any(
+        e['fx'].startswith('cut-') and e['end'] < plan['scenes'][1]['end'] for e in plan['effects']
+    )
+
+
+def test_nothing_is_blank_where_a_scene_starts_without_a_cut(tmp_path, monkeypatch):
+    call = [dict(fx='open-call', opts=dict(name='Unknown', time='', note='Incoming call'))]
+    _, plan = plan_of(tmp_path, monkeypatch, [dict(say='The phone rings', show=call), dict(say='Are you awake?', show=chat('them::Are you awake?'))])  # fmt: skip
+    talk = next(e for e in plan['effects'] if e['fx'] == 'open-chat')
+    assert talk['start'] == plan['scenes'][0]['end']
+
+
+def test_a_phone_rings_until_it_is_taken():
+    call = dict(fx='open-call', start=0, end=8, opts=dict(pick='yes', at='5'))
+    assert mix.more_sounds(call) == [(2.0, 'ring'), (4.0, 'ring'), (5.0, 'click')]
+    assert all(np.isfinite(mix.make('ring', k)).all() for k in range(2))
+
+
+@pytest.mark.parametrize('text, fine', [('Example: 10% a year', True), ('10% a year', False)])
+def test_a_number_nobody_says_needs_the_word_example(tmp_path, monkeypatch, text, fine):
+    show = [dict(fx='open-headline', opts=dict(text=text))]
+    file, _ = plan_of(tmp_path, monkeypatch, [dict(say='What does it cost?', show=show)], assumed=['10%'])
+    errors = [p for p in film.validate(file) if p['level'] == 'error']
+    assert (not errors) == fine
+
+
+def test_words_after_the_first_moment_are_late_but_no_words_are_fine():
+    plain = moving()
+    for im in plain:
+        im[:215] = 200
+    assert 'words are there in time' not in weak(plain)

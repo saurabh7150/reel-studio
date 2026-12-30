@@ -32,6 +32,14 @@ export const WHO = {
   girl: { body: 'girl', top: 'white', bottom: 'blue', skin: 'brown' },
 };
 
+/** Your own characters, such as {ravi: {like: 'man', hair: 'curly', wear: 'hoodie', top: 'gold'}}. See core/people.py. */
+export function cast(own) {
+  for (const [name, look] of Object.entries(own || {})) {
+    const { like = 'man', ...rest } = look;
+    WHO[name] = { ...(WHO[like] || WHO.man), ...rest };
+  }
+}
+
 /** Named poses. A pose is a function of time, so arms keep moving; numbers are degrees, 0 hangs down, 180 is up. */
 export const POSES = {
   stand: (t) => ({ armL: 9, armR: 9, foreL: 6, foreR: 6, head: 2 * Math.sin(t * 1.7) }),
@@ -58,6 +66,7 @@ export function person(P, parent, who = 'man', change = {}) {
   const skin = SKIN[look.skin] || look.skin,
     skin2 = shade(skin, 0.83),
     hair = look.hair || '#231A1F',
+    wear = man ? look.wear || 'shirt' : '',
     top = look.top,
     top2 = shade(top, SLEEVE);
   const S = kid ? 0.74 : 1,
@@ -161,7 +170,28 @@ export function person(P, parent, who = 'man', change = {}) {
     { z: 0.06 },
   );
   cut(body, rr(0.46 * S, 0.55 * S, 0.1, 0, 2.2 * S), skin2, { z: 0.04 });
-  if (man) {
+  if (wear === 'hoodie') {
+    cut(body, minus(el(0.98, 0.62, 0, 2.22), el(0.42, 0.3, 0, 2.42)), top2, { z: 0.02 }); // the hood lies behind the neck
+    cut(body, minus(el(0.6, 0.36, 0, 2.02), el(0.4, 0.3, 0, 2.16)), top2, { z: 0.12, ...small });
+    for (const q of [-1, 1]) {
+      cut(body, rr(0.06, 0.62, 0.02, q * 0.2, 1.46), 'white', { z: 0.14, ...small });
+      cut(body, el(0.06, 0.08, q * 0.2, 1.12), 'cream', { z: 0.15, ...small });
+    }
+    cut(body, round([[-0.56, 0.16], [0.56, 0.16], [0.4, 0.78], [-0.4, 0.78]], 0.08), top2, { z: 0.1, ...small });
+    cut(body, rr(1.66, 0.2, 0.05, 0, -0.02), top2, { z: 0.1, ...small });
+  } else if (wear === 'jacket') {
+    cut(body, round([[-0.36, -0.06], [0.36, -0.06], [0.42, 2.1], [-0.42, 2.1]], 0.05), look.under || 'white', { z: 0.08, ...small });
+    cut(body, el(0.27, 0.2, 0, 2.12), skin2, { z: 0.09, ...print });
+    for (const q of [-1, 1]) {
+      cut(body, round([[q * 0.32, -0.06], [q * 0.44, -0.06], [q * 0.5, 2.08], [q * 0.36, 2.08]], 0.02), top2, { z: 0.12, ...small });
+      cut(body, round([[q * 0.36, 2.2], [q * 0.74, 2.1], [q * 0.66, 1.8], [q * 0.34, 1.74]], 0.05), top2, { z: 0.14, ...small });
+    }
+    cut(body, rr(0.5, 0.18, 0.04, -0.57, -0.02), top2, { z: 0.11, ...small });
+    cut(body, rr(0.5, 0.18, 0.04, 0.57, -0.02), top2, { z: 0.11, ...small });
+  } else if (wear === 'tshirt') {
+    cut(body, el(0.36, 0.26, 0, 2.12), skin2, { z: 0.09, ...print });
+    cut(body, rr(1.62, 0.12, 0.03, 0, -0.02), top2, { z: 0.1, ...small });
+  } else if (man) {
     if (look.tie) {
       cut(
         body,
@@ -326,9 +356,9 @@ export function person(P, parent, who = 'man', change = {}) {
       w = 0.25 * S;
     cut(sh, round([[-w, 0.2 * S], [w, 0.2 * S], [w * 0.85, -u - 0.08], [-w * 0.85, -u - 0.08]], 0.1), blouse);
     const e = P.group(sh, { y: -u, z: 0.02 });
-    const long = man || look.body === 'kurta';
+    const long = (man && wear !== 'tshirt') || look.body === 'kurta';
     cut(e, round([[-w * 0.8, 0.14], [w * 0.8, 0.14], [w * 0.62, -f], [-w * 0.62, -f]], 0.08), long ? top : skin);
-    if (man) cut(e, rr(w * 1.7, 0.16, 0.03, 0, -f + 0.06), 'white', { z: 0.01, ...small });
+    if (long && man) cut(e, rr(w * 1.7, 0.16, 0.03, 0, -f + 0.06), wear === 'shirt' ? 'white' : top2, { z: 0.01, ...small });
     if (lady) cut(e, rr(w * 1.5, 0.1, 0.03, 0, -f + 0.1), 'gold', { z: 0.01, ...small });
     const h = P.group(e, { y: -f - 0.02, z: 0.02 });
     const finger = (x) => stroke([[x * S, -0.2 * S], [x * 1.35 * S, -0.5 * S]], 0.105 * S);
@@ -344,7 +374,7 @@ export function person(P, parent, who = 'man', change = {}) {
   me.handR = handR;
 
   // head
-  const head = P.group(body, { y: kid ? 1.62 : 2.36, z: 0.24, k: kid ? 0.92 : 1 });
+  const head = P.group(body, { y: kid ? 1.62 : 2.36, z: 0.24, k: (kid ? 0.92 : 1) * (look.head || 1) });
   if (lady) {
     const bun = look.body === 'saree';
     cut(
@@ -429,8 +459,19 @@ export function person(P, parent, who = 'man', change = {}) {
     girl: [[-0.9, 0.95], [-0.92, 1.6], [-0.4, 2], [0.4, 2], [0.92, 1.6], [0.9, 0.95], [0.7, 1.3], [0, 1.42], [-0.7, 1.3]],
     lady: [[-0.9, 0.75], [-0.98, 1.5], [-0.5, 2], [0.5, 2], [0.98, 1.5], [0.9, 0.75], [0.72, 1.25], [0, 1.68], [-0.72, 1.25]],
   }; // prettier-ignore
-  cut(head, smooth(fringe[lady ? 'lady' : look.body]), hair, { z: 0.13 });
-  if (man)
+  if (look.style === 'curly') {
+    // a cloud of curls: some behind the head, some over the forehead
+    const curls = (n, from, to, rx, ry, cy, r) =>
+      Array.from({ length: n }, (_, i) => {
+        const a = ((from + ((to - from) * i) / (n - 1)) * Math.PI) / 180;
+        return el(r, r, rx * Math.cos(a), cy + ry * Math.sin(a));
+      });
+    cut(head, U(el(0.98, 0.86, 0, 1.5), ...curls(11, -12, 192, 1.0, 0.86, 1.42, 0.27)), hair, { z: -0.12 });
+    cut(head, U(...curls(7, 22, 158, 0.78, 0.5, 1.36, 0.27), el(0.6, 0.3, 0, 1.86)), hair, { z: 0.13 });
+    for (const [x, y] of [[-0.62, 1.95], [-0.1, 2.12], [0.45, 2.0], [-0.3, 1.72], [0.22, 1.76], [0.78, 1.62], [-0.86, 1.56]]) // prettier-ignore
+      cut(head, minus(el(0.17, 0.17, x, y), el(0.13, 0.13, x + 0.03, y - 0.05)), shade(hair, 1.2), { z: 0.15, ...print });
+  } else if (look.style !== 'bald') cut(head, smooth(fringe[lady ? 'lady' : look.body]), hair, { z: 0.13 });
+  if (man && !look.style)
     cut(
       head,
       smooth([
@@ -460,7 +501,7 @@ export function person(P, parent, who = 'man', change = {}) {
   ); // prettier-ignore
   if (look.glasses) {
     const ring = (q) => minus(el(0.3, 0.29, q * 0.34, 0.86), el(0.24, 0.23, q * 0.34, 0.86));
-    cut(head, U(ring(-1), ring(1), rr(0.14, 0.06, 0.02, 0, 0.9)), 'black', { z: 0.17, ...small });
+    cut(head, U(ring(-1), ring(1), rr(0.14, 0.06, 0.02, 0, 0.9)), look.glasses === true ? 'black' : look.glasses, { z: 0.17, ...small });
   }
   cut(
     head,

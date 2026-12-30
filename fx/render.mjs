@@ -112,7 +112,7 @@ function partName(S, from, to, look) {
   const files = pictures.map((u) => S.files[+u.slice(5)]).map((f) => [f, time(f)]);
   return crypto
     .createHash('sha1')
-    .update(JSON.stringify([look, from, to, S.fps, effects, footage, files]))
+    .update(JSON.stringify([look, from, to, S.fps, effects, footage, files, S.plan.people]))
     .digest('hex')
     .slice(0, 16);
 }

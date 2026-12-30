@@ -507,7 +507,7 @@ def(
       P.draw(t, (s) => {
         for (const { me, pose = 'stand', mood = 'smile', says, i, x } of all) {
           const p = pr(s, i * 0.12, 0.34 + i * 0.12, 'back');
-          me.g.set({ x, y: feet - 7 * (1 - p), k, z: 0.1 * i, r: 8 * (1 - p) * (i % 2 ? 1 : -1) });
+          me.g.set({ x, y: feet - 7 * (1 - p), k: k / (1 + 0.42 * ((me.look.head || 1) - 1)), z: 0.1 * i, r: 8 * (1 - p) * (i % 2 ? 1 : -1) });
           // the one who speaks is the first, or whoever has "voice" as a fourth word
           const speaks = says === 'voice' || (pose === 'talk' && !who.some((w) => w[3] === 'voice'));
           const look = n > 1 && !speaks ? [i < (n - 1) / 2 ? 0.8 : -0.8, 0.1] : [0, 0];

@@ -69,6 +69,8 @@ SOUND = {
     'open-strike': 'thud',
     'open-versus': 'impact',
     'open-chat': 'notify',
+    'open-talk': 'pop',
+    'open-call': 'ring',
     'brand-tag': '',
     'brand-card': 'whoosh',
 }
@@ -131,6 +133,14 @@ def more_sounds(effect):
         if opts.get('times'):
             return [(float(t), 'notify') for t in str(opts['times']).split('|')[1:many]]
         return [(0.7 + 0.75 * k, 'notify') for k in range(many - max(1, min(2, many - 1)))]
+    if effect['fx'] == 'open-talk':
+        many = len([x for x in str(opts.get('items', '')).split('|') if x.strip()])
+        return [(float(t), 'pop') for t in str(opts.get('times') or '').split('|')[1:many] if t]
+    if effect['fx'] == 'open-call':
+        long = effect['end'] - effect['start']
+        at = float(opts.get('at') or max(1.2, long * 0.6)) if opts.get('pick') else long
+        rings = [(float(k), 'ring') for k in range(2, int(at) + 1, 2) if k + 0.6 < at]
+        return rings + ([(at, 'click')] if opts.get('pick') else [])
     if effect['fx'] == 'open-strike':
         at = float(opts.get('at') or 0.6)
         return [(at, 'swipe'), (at + 0.5, 'slam')]

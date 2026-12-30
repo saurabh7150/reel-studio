@@ -1,6 +1,6 @@
 # Effects and caption styles
 
-224 in all. Made by `node fx/catalog.mjs --write`; don't edit by hand.
+226 in all. Made by `node fx/catalog.mjs --write`; don't edit by hand.
 
 Search instead of reading it all: `python studio.py effects money`. Exact options with limits: `python studio.py describe tight-type`.
 
@@ -229,10 +229,12 @@ Search instead of reading it all: `python studio.py effects money`. Exact option
 
 | Effect | Say this | What it does | Options | Needs |
 |---|---|---|---|---|
+| `open-call` | the phone rings: who is it? | A phone fills the frame and rings: it shakes, rings spread around the caller, and a thumb can take or refuse the call | `name` `time` `note` `pick` `at` `label` `color` `hl` |  |
 | `open-chat` | a message that starts a story | A chat between two people is already open; the next message is being typed and lands while you look | `items` `name` `color` `color2` `paper` `times` |  |
 | `open-headline` | first words of a reel | The whole hook in huge letters from the very first frame; the key words get a marker stroke, people or a thing stand under it | `text` `color` `hl` `cast` `item` `font` |  |
 | `open-number` | a surprising number | One enormous number from the first frame, cracks shoot out behind it, the line that explains it above and below | `text` `lead` `label` `color` `hl` |  |
 | `open-strike` | a common belief that is wrong | What everybody says stands there in full, then a brush crosses it out and the truth slams over it | `text` `label` `color` `hl` `at` |  |
+| `open-talk` | two people disagree, ask, answer | Two paper people close up; a bubble shows what one of them says, the mouth moves with it, the other one reacts, then answers | `items` `cast` `times` `color` `hl` `size` |  |
 | `open-versus` | two people disagree | The screen is split between two short claims that push each other back and forth; the chosen one takes over | `left` `right` `color` `color2` `pick` |  |
 
 ## Paper

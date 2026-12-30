@@ -114,6 +114,7 @@ export const effectModules = () =>
 export const pageData = (S, loop = false) => ({
   clip: S.clip,
   effects: S.plan.effects,
+  people: S.plan.people,
   modules: effectModules(),
   images: S.images,
   loop,

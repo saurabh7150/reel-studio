@@ -53,6 +53,8 @@ Name the file, not the folder, when you start from an example. With a folder, `m
 | `brand` | Your `brand.json`: a logo tag in the opening and an end card. See [brand.md](brand.md). |
 | `opening` | `false` lets the first scene build up slowly. Left out, everything in it is complete in the very first frame. |
 | `hero`, `friend` | The paper people used when a script is turned into scenes. They change nothing later. |
+| `people` | Your own paper characters, or a file with them. See [characters.md](characters.md). |
+| `assumed` | Numbers shown as an example that nobody says. The word "example" must stand beside them. |
 | `confirmed` | Numbers a person has checked by ear. `python studio.py confirm` writes it. |
 | `scenes` | The scenes, in order. |
 | `note` | Anything you want to remember. |
@@ -77,7 +79,7 @@ Transitions: `paper-rip`, `paper-sheets`, `paper-strips`, `paper-scissors`, `pap
 
 ## The first scene
 
-Most people who leave do so before three seconds, so scene 1 is complete and moving in its first frame. These effects are made for it: `open-headline` (words with people or a thing), `open-number`, `open-strike` (a belief, then the answer), `open-versus` (two claims) and `open-chat` (messages). With a voice, the messages and the strike wait for the words.
+Most people who leave do so before three seconds, so scene 1 is complete and moving in its first frame. These effects are made for it: `open-headline` (words with people or a thing), `open-number`, `open-strike` (a belief, then the answer), `open-versus` (two claims), `open-chat` (messages), `open-talk` (two people talk) and `open-call` (a ringing phone). They work in later scenes too. With a voice, the messages and the strike wait for the words.
 
 `python studio.py openings PROJECT` draws every opening that fits your first line, side by side. `--pick 2` puts number 2 into `scenes.json`. `python studio.py hookcheck PROJECT` measures the finished film.
 

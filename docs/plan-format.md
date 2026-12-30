@@ -52,6 +52,8 @@ All paths are relative to the folder of `plan.json`. All times are seconds from 
 | `work` | Folder with the frames of a filmed clip. `reel` and `clips` make it. Leave it out when there is no footage. |
 | `words` | The spoken words: a file such as `words.json`, or the list itself. Captions and `on` need it. |
 | `script` | Text file with what should be said. Every number on screen must be in it. |
+| `people` | Your own paper characters, see [characters.md](characters.md). |
+| `assumed` | Numbers shown as an example; the word "example" must stand beside them. |
 | `confirmed` | Numbers a person has checked by ear, such as `["10 lakh"]`. `python studio.py confirm` writes it. |
 | `voice` | Voice recording, for a film with no clip. |
 | `film` | `true`: paper scenes are built and lit in Blender, as in the look `film-paper`. Backgrounds must be `bg-paper-...`. |

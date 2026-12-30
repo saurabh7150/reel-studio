@@ -147,6 +147,7 @@ window.FX = {
     o = q;
     clip = o.clip;
     const bad = [];
+    (await import('./people.js')).cast(o.people);
     for (const m of o.modules) await import(m);
     // media for tiles: the caller's pictures, or stills from the clip itself, or plain gradients
     const auto = clip

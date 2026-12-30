@@ -211,7 +211,21 @@ def notify(r):
     return room(a, 0.3, 0.1)
 
 
+def ring(r):
+    """A phone that rings twice and buzzes on the table."""
+    t = T(1.25)
+    a = np.zeros(len(t))
+    for at in (0, 0.62):
+        for k, f in enumerate((1175, 1480, 1175, 1480, 1760)):
+            i = int((at + k * 0.09) * SR)
+            q = t[: len(t) - i]
+            a[i:] += (np.sin(2 * np.pi * f * q) + 0.3 * np.sin(4 * np.pi * f * q)) * np.exp(-q * 13) * np.minimum(1, q * 500)  # fmt: skip
+    buzz = np.sign(np.sin(2 * np.pi * 155 * t)) * (0.6 + 0.4 * np.sin(2 * np.pi * 24 * t))
+    return room(a + 0.28 * lp(buzz, 900) * (t % 0.62 < 0.5), 0.2, 0.1)
+
+
 ALL = dict(
+    ring=ring,
     whoosh=whoosh,
     swipe=swipe,
     pop=pop,

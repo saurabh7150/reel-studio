@@ -72,7 +72,9 @@ The first frame decides whether people stay. Use one of these alone in scene 1. 
 | `open-number` | `lead`: up to 4 words, `text`: the number with its unit, `label`: up to 5 words | a surprising number |
 | `open-strike` | `text`: what people believe, `label`: the answer in 1 to 3 words | a wrong belief |
 | `open-versus` | `left`, `right`: 1 to 4 words each, `pick`: "2" | two sides |
-| `open-chat` | `items`: `them::Hi!\|me::Yes?\|them::Look at this`, `name`: "Friend" | a talk between two people |
+| `open-chat` | `items`: `them::Hi!\|me::Yes?\|them::Look at this`, `name`: "Friend" | a chat; scenes in a row with the same `name` go on in one chat |
+| `open-talk` | `items`: `man::Free?::cheer::happy\|friend::Wait.::stop::calm`, 2 to 4 lines of up to 6 words | two people disagree |
+| `open-call` | `name`: "Unknown number", `time`: "9:14 PM", `note`: "Incoming call" | a phone rings |
 
 On `bg-halftone` and `bg-notebook` add `"color": "#1a1024", "hl": "#ff3d2e"`. `open-headline` also works well for later scenes. People, poses, moods and things are listed under the paper effects.
 

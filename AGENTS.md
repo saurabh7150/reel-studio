@@ -22,6 +22,7 @@ python studio.py COMMAND --help
 | a better first 3 seconds for a reel from `make` | `openings PROJECT`, then `--pick N` | talking reels |
 | to know if a film holds people at the start | `hookcheck FILM` | whether the words are interesting |
 | their logo and web address in the reel | `make ... --brand brand.json`, see `docs/brand.md` | |
+| the same characters in every reel, a dialogue, a ringing phone or a chat story | `make ... --people people.json`, see `docs/characters.md` | real people who have not agreed |
 | a wide video as 9:16, nothing else | `reframe wide.mp4 tall.mp4` | captions and effects: `reel` does the framing too |
 | the feel of a reel they like | `style liked.mp4`, then `reel --style FILE` | copying its words, faces or music |
 | one effect or graphic | `effects WORD`, then write a `plan.json` | whole reels: start with `reel` or `make` |

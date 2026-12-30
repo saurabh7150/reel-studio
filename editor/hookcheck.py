@@ -7,6 +7,9 @@
 Instagram counts everyone who leaves before three seconds. The checks are the plain faults that openings share:
 an empty or pale first frame, words that fade in late, a picture that stands still, silence. A film that passes
 has no such fault. That is not a promise: whether the words are interesting, only the audience can tell.
+The rule for words was set on 19 published reels of one account: all 8 whose large words came 0.6 s or later lost
+at least 75% of the viewers before three seconds (middle 80%). The other 11 lost 52 to 78% (middle 67%), and the best
+of them had no large words at all but real people. That is a link in a few reels, not a proof.
 In the whole film it finds the longest stretch that is nearly empty, and the longest that stands still.
 """
 
@@ -98,12 +101,13 @@ def judge(frames, sound=None):
     later = max(a for a, _ in read.values())
     ready = next((i for i, (a, h) in read.items() if h >= 0.022 and a >= 0.45 * later), None)
     if later < 0.012:
-        value = 'no large words in the first 3 s'
+        value = 'no large words; the picture has to do it alone, best with a person'
     elif ready == 0:
         value = f'{area:.0%} of the frame, letters {tall:.1%} high'
     else:
         value = f'missing in frame one; ready after {ready * STEP:.1f} s' if ready else 'too small to read'
-    add('hook in the first frame', ready == 0 and later >= 0.012, value, 'show the whole hook from the first frame, without a fade: use an "open-" effect, or "ready": 1.2 on the first ones')  # fmt: skip
+    in_time = later < 0.012 or (ready is not None and ready <= 3)
+    add('words are there in time', in_time, value, 'show the whole hook from the first frame, without a fade: use an "open-" effect, or "ready": 1.2 on the first ones')  # fmt: skip
 
     # 2 the first frame is a full picture
     now, best = detail(first), max(detail(f) for f in frames[3:])

@@ -4,7 +4,7 @@
 import { def as add } from '../engine.js';
 import * as K from '../kit.js';
 import * as S from '../paper.js';
-import { act, person, WHO } from '../people.js';
+import { act, MOODS, person, WHO } from '../people.js';
 import { prop } from '../props.js';
 
 const { abs, clamp, el, esc, F, lerp, list, pr, svg } = K;
@@ -110,7 +110,7 @@ function people(c, layer, cast, feet = -7.9, size = 1) {
     P.draw(K.step(t, 12), (s) => {
       for (const { me, pose, mood, i, x } of all) {
         const hop = 0.5 * Math.max(0, Math.sin(Math.min(1, s / 0.34) * Math.PI)) * (i % 2 ? 0.6 : 1);
-        me.g.set({ x, y: feet + hop, k, z: 0.1 * i, r: 5 * knock(s) * (i % 2 ? 1 : -1) });
+        me.g.set({ x, y: feet + hop, k: k / (1 + 0.42 * ((me.look.head || 1) - 1)), z: 0.1 * i, r: 5 * knock(s) * (i % 2 ? 1 : -1) });
         const look = n > 1 ? [i < (n - 1) / 2 ? 0.8 : i > (n - 1) / 2 ? -0.8 : 0, 0.1] : [0, 0.2];
         act(me, s, { pose, mood, look, talking: pose === 'talk', seed: i });
       }
@@ -311,13 +311,15 @@ def(
     times: '',
   },
   (c) => {
-    const all = list(c.o.items).slice(0, 6).map((x) => {
+    const all = list(c.o.items).slice(0, 18).map((x) => {
       const [who, ...rest] = x.split('::');
-      return rest.length ? { me: who.trim() === 'me', text: rest.join('::').trim() } : { me: false, text: who.trim() };
+      const text = rest.join('::').trim();
+      return rest.length ? { me: who.trim() === 'me', note: who.trim() === 'note', text } : { me: false, text: who.trim() };
     }); // prettier-ignore
     const told = list(c.o.times).map(Number); // when each message is said
     // these are there from the first frame
-    const ready = told.length ? 1 : Math.max(1, Math.min(2, all.length - 1));
+    const first = Math.max(0, all.findIndex((m) => !m.note)); // a time above it belongs to it
+    const ready = first + (told.length ? 1 : Math.max(1, Math.min(2, all.length - first - 1)));
     const ink = (bg) => (S.bright(bg) > 0.55 ? '#17161c' : '#ffffff');
     const card = el(
       c.front,
@@ -335,6 +337,12 @@ def(
       size = all.length > 4 || longest > 40 ? 74 : 92;
     const talk = all.map((m) => {
       const bg = m.me ? c.o.color : c.o.color2;
+      if (m.note) {
+        // a time or "missed call" in the middle, as chat apps show it
+        const b = el(lane, 'position:absolute;left:0;right:0;top:0;text-align:center;transform-origin:50% 100%', `<span style="display:inline-block;padding:14px 34px;border-radius:30px;background:rgba(0,0,0,.09);color:${ink(c.o.paper)};font:600 48px/1.2 Poppins,Mukta">${esc(m.text)}</span>`); // prettier-ignore
+        b.tall = b.offsetHeight;
+        return b;
+      }
       const b = el(
         lane,
         `position:absolute;${m.me ? 'right' : 'left'}:40px;top:0;max-width:800px;padding:30px 44px 34px;border-radius:52px;border-bottom-${m.me ? 'right' : 'left'}-radius:12px;background:${bg};color:${ink(bg)};font:600 ${size}px/1.16 Poppins,Mukta;box-shadow:0 6px 16px rgba(0,0,0,.12);transform-origin:${m.me ? '100%' : '0%'} 100%`,
@@ -362,7 +370,7 @@ def(
       const next = talk.findIndex((_, i) => lands(i) > t);
       let used = 0;
       talk.forEach((b, i) => (used += (b.tall + gap) * grown(i, t)));
-      const more = next < 0 ? 0 : 150;
+      const more = next < 0 || all[next].note || t <= lands(next) - 1.6 ? 0 : 150;
       let y = Math.min(44, room - used - more);
       talk.forEach((b, i) => {
         const p = i < ready ? 1 : pr(t, lands(i), lands(i) + 0.2, 'back');
@@ -370,8 +378,9 @@ def(
         K.put(b, { y, s: (i < ready ? 1 : lerp(0.5, 1, p)) + pop, o: t < lands(i) ? 0 : 1 });
         y += (b.tall + gap) * grown(i, t);
       });
-      typing.style.visibility = next < 0 ? 'hidden' : 'visible';
-      if (next >= 0) {
+      const types = next >= 0 && !all[next].note && t > lands(next) - 1.6; // nobody types for ten seconds
+      typing.style.visibility = types ? 'visible' : 'hidden';
+      if (types) {
         const me = all[next].me,
           bg = me ? c.o.color : c.o.color2;
         typing.style.background = bg;
@@ -384,6 +393,149 @@ def(
       }
       const k = knock(t);
       K.put(card, { s: 1 + 0.045 * k + 0.008 * t, r: -2 * k });
+    };
+  },
+);
+
+def(
+  'open-talk',
+  'two people disagree, ask, answer',
+  'Two paper people close up; a bubble shows what one of them says, the mouth moves with it, the other one reacts, then answers',
+  {
+    items: 'man::It costs nothing!::cheer::happy|friend::Wait. One question.::stop::calm',
+    cast: '',
+    times: '',
+    color: '#ffffff',
+    hl: '#e8341f',
+    size: '1',
+  },
+  (c) => {
+    const said = list(c.o.items).slice(0, 8).map((x) => {
+      const [who, text = '', pose = 'talk', mood = 'smile', other = ''] = x.split('::').map((q) => q.trim());
+      return { who, text, pose, mood, other };
+    }); // prettier-ignore
+    const names = [...new Set([...list(c.o.cast).map((x) => x.trim()), ...said.map((q) => q.who)])].slice(0, 2);
+    for (const name of [...names, ...said.map((q) => q.who)]) {
+      if (!WHO[name]) throw Error(`no paper person called "${name}"; there are: ${Object.keys(WHO).join(', ')}`);
+      if (!names.includes(name)) throw Error('open-talk has room for two people; give the third a scene of their own');
+    }
+    // when each line starts: told by the voice, or shared out by its length
+    const told = list(c.o.times).map(Number);
+    const long = said.map((q) => 0.7 + 0.3 * q.text.split(/\s+/).length),
+      all = long.reduce((a, b) => a + b, 0),
+      pace = Math.min(1.15, (c.D - 0.2) / all);
+    const starts = said.map((_, i) => (i ? (told[i] ?? long.slice(0, i).reduce((a, b) => a + b, 0) * pace) : 0));
+    const now = (t) => starts.reduce((a, at, i) => (t >= at ? i : a), 0);
+    const P = S.paper(el(c.front, 'position:absolute;inset:0')),
+      n = names.length,
+      k = (n === 1 ? 1.6 : 1.36) * +c.o.size;
+    const crew = names.map((name, i) => ({ name, i, me: person(P, null, name), x: n === 1 ? 0 : i ? 2.5 : -2.5 }));
+    const ink = dark(c.o.color) ? '#ffffff' : '#17161c';
+    const bubbles = said.map((q) => {
+      const right = names.indexOf(q.who) === 1,
+        only = n === 1;
+      const box = el(c.front, abs(60, 210, 960, 560) + 'display:flex;flex-direction:column;justify-content:flex-end;align-items:' + (only ? 'center' : right ? 'flex-end' : 'flex-start')); // prettier-ignore
+      const letters = q.text.replaceAll('*', '').length,
+        size = letters < 14 ? 150 : letters < 26 ? 122 : letters < 44 ? 98 : 80;
+      const b = el(
+        box,
+        `position:relative;max-width:900px;padding:44px 56px 50px;border-radius:64px;background:${c.o.color};color:${ink};font:400 ${size}px/1.08 ${F.fat};text-align:center;text-wrap:balance;box-shadow:0 26px 60px rgba(0,0,0,.32);transform-origin:${only ? 50 : right ? 78 : 22}% 112%`,
+        marked(q.text).map((w) => `<span${w.key ? ` style="color:${c.o.hl}"` : ''}>${esc(w.w)}</span>`).join(' '),
+      );
+      const hold = el(b, `position:absolute;width:120px;height:84px;bottom:-78px;${only ? 'left:44%' : right ? 'right:150px' : 'left:150px'}`); // prettier-ignore
+      svg(hold, 120, 84, `<path d="M8 0 H104 Q${right ? '70 40 96 82 Q30 60 8 0' : '92 60 24 82 Q50 40 8 0'}Z" fill="${c.o.color}"/>`); // prettier-ignore
+      return box;
+    });
+    const saying = (t, i) =>
+      c.words.length && told.length
+        ? c.words.some((w) => t >= w.s - 0.03 && t < w.e + 0.02)
+        : t < starts[i] + 0.25 + 0.052 * said[i].text.length;
+    // how somebody listens when nothing else is asked for
+    const REACT = { happy: 'smile', angry: 'worried', shock: 'shock', worried: 'worried', calm: 'calm', smile: 'smile' };
+    return (t) => {
+      camera(c, t, starts.slice(1));
+      const i = now(t),
+        q = said[i];
+      bubbles.forEach((b, j) => {
+        b.style.visibility = j === i ? 'visible' : 'hidden';
+        const hit = knock(t, starts[j]);
+        K.put(b.firstChild, { s: 1 + 0.1 * hit + 0.006 * (t - starts[j]), r: (names.indexOf(said[j].who) ? 1 : -1) * (1.2 + 2 * hit) }); // prettier-ignore
+      });
+      P.draw(K.step(t, 12), (s) => {
+        for (const { name, me, x, i: place } of crew) {
+          const speaks = name === q.who,
+            since = s - starts[i],
+            jump = 0.34 * Math.max(0, Math.sin(Math.min(1, since / 0.3) * Math.PI));
+          const close = pr(since, 0, 0.3); // the one who speaks comes nearer
+          me.g.set({
+            x: x * (speaks ? 0.94 : 1.04),
+            y: -10.8 * +c.o.size + (speaks ? jump : 0.2 * jump) - 0.5 * (speaks ? close : 0),
+            k: k * (speaks ? 1 + 0.07 * close : 1),
+            z: speaks ? 0.6 : 0,
+            r: (place ? -1 : 1) * (speaks ? 2 : -2.5 * Math.exp(-since * 5) - 1),
+          });
+          const away = n > 1 ? (place ? -0.8 : 0.8) : 0;
+          // the listener keeps the pose of a stop or a think, else stands and watches
+          const rest = q.other ? (MOODS[q.other] ? ['stand', q.other] : [q.other, REACT[q.mood]]) : ['stand', REACT[q.mood] || 'calm']; // prettier-ignore
+          act(me, s, {
+            pose: speaks ? q.pose : rest[0],
+            mood: speaks ? q.mood : rest[1],
+            look: speaks ? [away * 0.5, 0] : [away, 0.1],
+            talking: speaks && saying(s, i),
+            seed: place,
+          });
+        }
+      });
+    };
+  },
+);
+
+def(
+  'open-call',
+  'the phone rings: who is it?',
+  'A phone fills the frame and rings: it shakes, rings spread around the caller, and a thumb can take or refuse the call',
+  { name: 'Unknown number', time: '9:14 PM', note: 'Incoming call', pick: '', at: '', label: '', color: '#182238', hl: '#35c26b' },
+  (c) => {
+    const phone = el(c.front, abs(130, 190, 820, 1400) + `background:#08090d;border-radius:120px;padding:22px;box-shadow:0 60px 140px rgba(0,0,0,.6),inset 0 0 0 4px #3a3e4a;transform-origin:50% 60%`); // prettier-ignore
+    const glass = el(phone, `position:absolute;inset:22px;border-radius:100px;overflow:hidden;color:#fff;text-align:center;background:linear-gradient(170deg,${S.shade(c.o.color, 1.25)},${c.o.color} 45%,${S.shade(c.o.color, 0.5)})`); // prettier-ignore
+    el(glass, 'position:absolute;left:50%;top:24px;width:210px;height:52px;margin-left:-105px;border-radius:30px;background:#08090d');
+    el(glass, 'position:absolute;left:0;right:0;top:112px;font:700 104px/1 Poppins,Mukta', esc(c.o.time));
+    const note = el(glass, 'position:absolute;left:0;right:0;top:246px;font:500 50px/1 Poppins,Mukta;opacity:.85', esc(c.o.note)); // prettier-ignore
+    const rings = [0, 1, 2].map(() => el(glass, 'position:absolute;left:50%;top:520px;width:270px;height:270px;margin:-135px 0 0 -135px;border-radius:50%;border:8px solid #fff')); // prettier-ignore
+    const face = el(glass, `position:absolute;left:50%;top:520px;width:270px;height:270px;margin:-135px 0 0 -135px;border-radius:50%;background:${S.shade(c.o.color, 1.55)};display:grid;place-items:center`); // prettier-ignore
+    face.innerHTML = '<svg viewBox="0 0 24 24" width="190" height="190"><circle cx="12" cy="8.6" r="4.4" fill="#fff"/><path d="M3.6 22c.6-5 4-7.600 8.400-7.600s7.800 2.600 8.400 7.600z" fill="#fff"/></svg>'; // prettier-ignore
+    const long = c.o.name.length;
+    el(glass, `position:absolute;left:36px;right:36px;top:730px;font:800 ${long > 22 ? 62 : long > 14 ? 78 : 96}px/1.08 Poppins,Mukta;text-wrap:balance`, esc(c.o.name)); // prettier-ignore
+    const button = (side, colour, turn) => {
+      const b = el(glass, `position:absolute;${side}:92px;bottom:96px;width:180px;height:180px;border-radius:50%;background:${colour};display:grid;place-items:center;box-shadow:0 16px 40px rgba(0,0,0,.4)`); // prettier-ignore
+      b.innerHTML = `<svg viewBox="0 0 24 24" width="104" height="104" style="transform:rotate(${turn}deg)"><path d="M6.600 10.800c1.400 2.800 3.800 5.100 6.600 6.600l2.200-2.200c.3-.3.7-.4 1-.2 1.100.4 2.300.6 3.600.6.600 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.600 21 3 13.400 3 4c0-.6.4-1 1-1h3.500c.6 0 1 .4 1 1 0 1.300.2 2.500.6 3.600.1.3 0 .7-.2 1z" fill="#fff"/></svg>`; // prettier-ignore
+      return b;
+    };
+    const no = button('left', '#e5372c', 135),
+      yes = button('right', c.o.hl, 0);
+    const pressed = { yes, no }[c.o.pick],
+      at = pressed ? +(c.o.at || Math.max(1.2, c.D * 0.6)) : 1e9;
+    const label = c.o.label && el(glass, `position:absolute;left:50px;right:50px;bottom:120px;font:800 76px/1.1 Poppins,Mukta;text-wrap:balance`, esc(c.o.label)); // prettier-ignore
+    return (t) => {
+      const rung = t % 2 < 1.25 && t < at; // rings, rests, rings again
+      camera(c, t, [0, 2, 4, 6, 8].filter((x) => x && x < at));
+      const shake = rung ? Math.sin(t * 74) : 0,
+        k = knock(t) + 0.5 * knock(t % 2) * (t > 1.9 && t < at ? 1 : 0);
+      K.put(phone, { x: 11 * shake, r: -1.5 + 1.5 * Math.sin(t * 61) * (rung ? 1 : 0), s: 1 + 0.05 * k + 0.008 * t });
+      rings.forEach((r, i) => {
+        const q = ((t * 0.9 + i / 3) % 1 + 1) % 1;
+        K.put(r, { s: 1 + 1.5 * q, o: t < at ? 0.55 * (1 - q) : 0 });
+      });
+      const hop = rung ? 0.12 * Math.abs(Math.sin(t * 9)) : 0;
+      const press = pr(t, at - 0.16, at) * (1 - pr(t, at, at + 0.12));
+      K.put(yes, { s: 1 + hop - (pressed === yes ? 0.25 * press : 0), y: -120 * hop });
+      K.put(no, { s: 1 - (pressed === no ? 0.25 * press : 0) });
+      const over = pr(t, at + 0.05, at + 0.22);
+      if (label) {
+        yes.style.opacity = no.style.opacity = 1 - over;
+        K.put(label, { o: over, s: 1 + 0.16 * knock(t, at + 0.1) });
+      }
+      note.style.opacity = t < at ? 0.55 + 0.4 * Math.abs(Math.sin(t * 3)) : 0.3;
     };
   },
 );

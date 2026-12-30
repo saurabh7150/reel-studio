@@ -204,6 +204,8 @@ def record(plan_file, plan, poses, folder):
     # backgrounds first: everything else lies on them
     paper.sort(key=lambda e: not e['fx'].startswith('bg-'))
     small = dict(duration=plan['duration'], effects=paper)
+    if plan.get('people'):
+        small['people'] = plan['people']
     if plan.get('words'):
         words = plan['words']
         small['words'] = words if isinstance(words, list) else os.path.relpath(plan_file.parent / words, folder)

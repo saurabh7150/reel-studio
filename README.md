@@ -72,7 +72,7 @@ The AI reads [AGENTS.md](AGENTS.md) by itself, and finds eight short job guides.
 | `site`, `sitecheck` | facts about a local business | a fast website, and a check whether AI assistants can read it |
 | `toolbox` | any other job | 39 open tools by other people, with advice |
 
-`python studio.py COMMAND --help` shows every option. `make` can add [your logo and web address](docs/brand.md). There are 152 effects, 47 caption styles, 15 backgrounds and 10 transitions: [see the list](docs/EFFECTS.md).
+`python studio.py COMMAND --help` shows every option. `make` can add [your logo and web address](docs/brand.md). [Your own characters](docs/characters.md) can come back in every reel. There are 154 effects, 47 caption styles, 15 backgrounds and 10 transitions: [see the list](docs/EFFECTS.md).
 
 ![Some of the effects, with their sample words](docs/effects.jpg)
 

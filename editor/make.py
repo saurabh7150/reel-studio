@@ -33,6 +33,7 @@ from hinglish import romanise  # noqa: E402
 
 from core import film, report  # noqa: E402
 from core import plan as plans  # noqa: E402
+from core import people as characters  # noqa: E402
 from core.lock import clean, lock  # noqa: E402
 from core.report import Stop  # noqa: E402
 from core.steps import Steps, stamp  # noqa: E402
@@ -51,7 +52,9 @@ TOP = {
     'sfx_level': 'loudness of the sound effects, 0 to 1',
     'music_level': 'loudness of the music, 0 to 1',
     'confirmed': 'numbers a person has checked',
+    'assumed': 'numbers shown as an example that nobody says, such as ["10%"]; "example" must stand beside them',
     'opening': 'false lets the first scene build up slowly; left out, it is complete in the first frame',
+    'people': 'your own paper characters, or a file with them; their names then work in "cast", "hero" and "friend"',
     'brand': 'brand.json with your logo, web address and small print; adds a tag and an end card',
     'scenes': 'the scenes',
     'note': 'anything you want to remember',
@@ -338,19 +341,56 @@ def with_speech(x, said, begin):
         i = when(str(opts.get('label', '')))
         if i:
             opts['at'] = f"{max(0.3, said[i]['s'] - begin - 0.4):.2f}"
-    if x['fx'] == 'open-chat' and not opts.get('times'):
+    if x['fx'] in ('open-chat', 'open-talk') and not opts.get('times'):
         found, i = [], -1
-        for item in str(opts.get('items', '')).split('|'):
-            i = when(item.split('::')[-1].strip(), i + 1)
-            if i is None:
+        items = [item.split('::') for item in str(opts.get('items', '')).split('|')]
+        for item in items:
+            text = item[1] if len(item) > 1 else item[0]
+            at = when(text.replace('*', '').strip(), i + 1)
+            if at is None and not (x['fx'] == 'open-chat' and item[0].strip() == 'note'):
                 return opts
-            found.append(f"{max(0, said[i]['s'] - begin - 0.1):.2f}")
-        opts['times'] = '|'.join(found)
+            i = i if at is None else at
+            found.append(None if at is None else max(0, said[at]['s'] - begin - 0.1))
+        if any(t is not None for t in found):
+            for k in range(
+                len(found) - 1, -1, -1
+            ):  # a note that nobody says comes just before the next message
+                if found[k] is None:
+                    found[k] = max(0, found[k + 1] - 0.5) if k + 1 < len(found) else found[k - 1] + 0.5
+            opts['times'] = '|'.join(f'{t:.2f}' for t in found)
     return opts
 
 
-def make_plan(data, words, owner, cuts, seconds, music, facts, voice, card=None):
-    """card: (brand, when the end card starts), or None"""
+def chat_of(scene):
+    """The chat of a scene that shows nothing else, or None."""
+    show = scene['show']
+    alone = (
+        len(show) == 1 and show[0]['fx'] == 'open-chat' and not {'start', 'end', 'on', 'for'} & set(show[0])
+    )
+    return show[0] if alone else None
+
+
+def go_on(entry, x, said, a, b):
+    """The chat of the scene before goes on with the messages of this one."""
+
+    def times(opts, start, end, said):
+        many = len(str(opts['items']).split('|'))
+        told = with_speech(dict(fx='open-chat', opts={**opts, 'times': ''}), said, start).get('times')
+        if told:
+            return [float(t) for t in told.split('|')]
+        return [0.15 + (end - start - 0.6) * k / many for k in range(many)]  # not said: shared out
+
+    opts, start = entry['opts'], entry['start']
+    if not opts.get('times'):
+        opts['times'] = '|'.join(f'{t:.2f}' for t in times(opts, start, entry['end'], entry['said']))
+    more = [t + a - start for t in times(x['opts'], a, b, said)]
+    opts['times'] += '|' + '|'.join(f'{t:.2f}' for t in more)
+    opts['items'] += '|' + str(x['opts']['items'])
+    entry['end'] = round(b, 3)
+
+
+def make_plan(data, words, owner, cuts, seconds, music, facts, voice, card=None, people=None):
+    """card: (brand, when the end card starts), or None. people: your own characters"""
     look = look_named(data['look'])
     scenes = data['scenes']
     changes = data.get('cuts') or look['cuts']
@@ -358,10 +398,19 @@ def make_plan(data, words, owner, cuts, seconds, music, facts, voice, card=None)
     ready = data.get('opening', True) is not False
     known = plans.effects()
     effects, over, hidden, info = [], [], [], []
+    talk = None  # the chat that is open: (its entry, its options before the messages)
     for i, s in enumerate(scenes):
         a, b = edges[i], edges[i + 1]
         said = [w for w, o in zip(words, owner) if o == i]
         info.append(dict(say=s['say'], start=a, end=b))
+        chat = chat_of(s)
+        same = lambda x: {k: v for k, v in (x.get('opts') or {}).items() if k not in ('items', 'times')}
+        if talk and chat and same(chat) == talk[1] and s.get('cut') in (None, 'none'):
+            go_on(talk[0], chat, said, a, b)
+            next(e for e in reversed(effects) if e['fx'].startswith('bg-'))['end'] = b
+            hidden.append((a, b))
+            continue
+        talk = None
         back = dict(fx=s.get('bg') or look.get('backs', [['bg-paper-rays', {}]])[0][0], start=a, end=b, opts=s.get('bg_opts') or {})  # fmt: skip
         if ready and not i:
             back['ready'] = AHEAD  # no curtain that still has to open in the first frame
@@ -370,16 +419,18 @@ def make_plan(data, words, owner, cuts, seconds, music, facts, voice, card=None)
             last['end'] = b  # the same place goes on
         else:
             effects.append(back)
+        cut = None
         if i:
             cut = s.get('cut') or (changes[(i - 1) % len(changes)] if last and last['end'] == a else None)
             if cut and cut != 'none':
                 half = CUT_LENGTH.get(cut, 0.7) / 2
                 colour = look['colors'][(i - 1) % len(look['colors'])]
                 over.append(dict(fx=cut, start=round(a - half, 3), end=round(min(seconds, a + half), 3), opts=dict(color='#ffffff' if cut == 'cut-flash' else colour)))  # fmt: skip
-        t = a + (0.1 if i else 0.0)
+        whole = any(x['fx'].startswith('open-') for x in s['show'])  # there at once, so nothing blank shows
+        t = a + (0.1 if cut and cut != 'none' and not whole else 0.0)
         for k, x in enumerate(s['show']):
             x = dict(x)
-            if voice:
+            if voice or x['fx'] == 'open-talk':
                 x['opts'] = with_speech(x, said, a)
             start = start_of(x, said, a, b, f'scene {i + 1}, {x["fx"]}') if x.get('on') else t
             if isinstance(x.get('start'), (int, float)):
@@ -398,11 +449,17 @@ def make_plan(data, words, owner, cuts, seconds, music, facts, voice, card=None)
             if k and 'sfx' not in entry and abs(start - t) < 0.3:
                 entry['sfx'] = ''  # two things landing together make one sound
             effects.append(entry)
+            if chat:
+                entry['opts'] = dict(entry['opts'])
+                entry['said'] = said
+                talk = (entry, same(chat))
             t = max(t, start) + 0.15
         if s.get('captions') is False or any(
             x['fx'] in look.get('own_words', []) or x['fx'].startswith('open-') for x in s['show']
         ):
             hidden.append((a, b))
+    for e in effects:
+        e.pop('said', None)
     style = data.get('captions', look['caption'])
     if style:
         style = look['caption'] if style is True else [style, {}] if isinstance(style, str) else style
@@ -434,8 +491,11 @@ def make_plan(data, words, owner, cuts, seconds, music, facts, voice, card=None)
             plan['music_level'] = data['music_level']
     if look.get('film'):
         plan['film'] = True
-    if data.get('confirmed'):
-        plan['confirmed'] = data['confirmed']
+    if people:
+        plan['people'] = people
+    for key in ('confirmed', 'assumed'):
+        if data.get(key):
+            plan[key] = data[key]
     unknown = [e['fx'] for e in plan['effects'] if e['fx'] not in known]
     if unknown:
         raise Stop(
@@ -450,7 +510,7 @@ def plan_again(data, project, timing):
     words = json.loads((Path(project) / 'words.json').read_text(encoding='utf-8'))
     voice = Path(project) / 'voice.wav' if timing['voice'] else None
     sender = brands.load(data.get('brand'), project)
-    return make_plan(data, words, timing['owner'], timing['cuts'], timing['seconds'], timing['music'], dict(beats=timing['beats']), voice, (sender, timing['card']) if sender else None)  # fmt: skip
+    return make_plan(data, words, timing['owner'], timing['cuts'], timing['seconds'], timing['music'], dict(beats=timing['beats']), voice, (sender, timing['card']) if sender else None, characters.load(data.get('people'), project))  # fmt: skip
 
 
 def build(source, project, look=None, stop_at_plan=False, draft=False, **settings):
@@ -471,13 +531,14 @@ def build(source, project, look=None, stop_at_plan=False, draft=False, **setting
         'voice_words',
         'music',
         'brand',
+        'people',
     ):  # files are named from where the person is, or from the scene file
         value = settings.get(name)
         if value and Path(value).is_file():
             settings[name] = str(Path(value).resolve())
     data = read_scenes(source, look, settings)
     if source.resolve().parent != project:
-        for name in ('voice', 'voice_words', 'music', 'brand'):
+        for name in ('voice', 'voice_words', 'music', 'brand', 'people'):
             near = source.resolve().parent / str(data.get(name))
             if data.get(name) and near.is_file():
                 data[name] = str(near)
@@ -493,6 +554,7 @@ def build(source, project, look=None, stop_at_plan=False, draft=False, **setting
     end = speech.ends_at(voice, words) if voice else words[-1]['e']
     gaps = rough_cuts(words, owner, len(scenes), speech.level(pcm(voice)) if voice else None)
     sender = brands.load(data.get('brand'), project)
+    people = characters.load(data.get('people'), project)
     if sender:  # the end card follows as one more scene
         gaps.append((end, end + 0.5))
         seconds = round((end + 0.35 + sender['seconds']) * 30) / 30
@@ -507,7 +569,7 @@ def build(source, project, look=None, stop_at_plan=False, draft=False, **setting
             words[i]['last'] = True
     write(project / 'words.json', words)
     plan = make_plan(
-        data, words, owner, cuts, seconds, music, facts, voice, (sender, card) if sender else None
+        data, words, owner, cuts, seconds, music, facts, voice, (sender, card) if sender else None, people
     )
     write(project / 'timing.json', dict(owner=owner, cuts=cuts, seconds=seconds, card=card, music=music, beats=facts.get('beats', []), voice=bool(voice)))  # fmt: skip
     plan_file = project / 'plan.json'
@@ -553,7 +615,12 @@ def main():
     p.add_argument('--lang', help='language of the voice, such as hi or en')
     p.add_argument('--music', help='a style from `studio.py sounds`, a file, or none')
     p.add_argument('--brand', help='brand.json: logo, web address and small print, see docs/brand.md')
-    p.add_argument('--hero', help='paper person who appears most: man, woman, boy, girl, uncle, lady ...')
+    p.add_argument(
+        '--hero',
+        help='paper person who appears most: man, woman, boy, girl, uncle, lady ... or one of your own',
+    )
+    p.add_argument('--friend', help='the second person')
+    p.add_argument('--people', help='people.json: your own characters, see docs/characters.md')
     p.add_argument('--stills', action='store_true', help='stop after the plan and the pictures')
     p.add_argument('--draft', action='store_true', help='half size and quick, to judge timing')
     p.add_argument('--looks', action='store_true', help='list the looks')
@@ -573,7 +640,7 @@ def main():
         project = source if source.is_dir() else source.parent
     else:
         project = Path('make-out')
-    made, checks = build(source, project, a.look, a.stills, a.draft, voice=a.voice, voice_words=a.voice_words, lang=a.lang, music=a.music, hero=a.hero, brand=a.brand)  # fmt: skip
+    made, checks = build(source, project, a.look, a.stills, a.draft, voice=a.voice, voice_words=a.voice_words, lang=a.lang, music=a.music, hero=a.hero, friend=a.friend, brand=a.brand, people=a.people)  # fmt: skip
     files = dict(scenes=project / 'scenes.json', plan=project / 'plan.json', stills=project / 'stills.jpg')
     if a.stills:
         problems = film.validate(made)
