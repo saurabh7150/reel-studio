@@ -53,6 +53,7 @@ Name the file, not the folder, when you start from an example. With a folder, `m
 | `brand` | Your `brand.json`: a logo tag in the opening and an end card. See [brand.md](brand.md). |
 | `opening` | `false` lets the first scene build up slowly. Left out, everything in it is complete in the very first frame. |
 | `hero`, `friend` | The paper people used when a script is turned into scenes. They change nothing later. |
+| `place` | One take through `street`, `night`, `road` or `home`, used when a script is turned into scenes. |
 | `people` | Your own paper characters, or a file with them. See [characters.md](characters.md). |
 | `assumed` | Numbers shown as an example that nobody says. The word "example" must stand beside them. |
 | `confirmed` | Numbers a person has checked by ear. `python studio.py confirm` writes it. |
@@ -82,6 +83,19 @@ Transitions: `paper-rip`, `paper-sheets`, `paper-strips`, `paper-scissors`, `pap
 Most people who leave do so before three seconds, so scene 1 is complete and moving in its first frame. These effects are made for it: `open-headline` (words with people or a thing), `open-number`, `open-strike` (a belief, then the answer), `open-versus` (two claims), `open-chat` (messages), `open-talk` (two people talk), `open-call` (a ringing phone), and for amounts `open-tear`, `open-grow` and `open-months`. They work in later scenes too. With a voice, the messages, the strike and the amounts wait for the words.
 
 `python studio.py openings PROJECT` draws every opening that fits your first line, side by side. `--pick 2` puts number 2 into `scenes.json`. `python studio.py hookcheck PROJECT` measures the finished film.
+
+## One take through one place
+
+`python studio.py make script.txt --look paper --place street` tells the whole script in one place. There are no cuts: the camera travels from one spot to the next on the beat, and whoever is in both spots walks along. Places: `street`, `night`, `road`, `home` (every spot is another room). It suits a story with two characters, see [characters.md](characters.md). It works in every look but `film-paper`.
+
+Each scene then holds one spot of `open-place`, written as `words::who/pose/mood::who/pose/mood`, or `words::who/pose/mood::thing`:
+
+```
+{"say": "Wait. One question first.",
+ "show": [{"fx": "open-place", "opts": {"place": "street", "items": "Wait. *One question.*::man/stand/shock::friend/stop/calm"}}]}
+```
+
+Scenes in a row with the same `place` and colours become one take. A scene with another effect between them, such as an amount, is a normal cut. Set `cut` in a scene when you want a cut there too. With the pose `talk` the mouth moves with the voice.
 
 ## Amounts people can see
 

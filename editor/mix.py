@@ -74,6 +74,7 @@ SOUND = {
     'open-tear': 'thud',
     'open-grow': 'coins',
     'open-months': 'page',
+    'open-place': 'thud',
     'brand-tag': '',
     'brand-card': 'whoosh',
 }
@@ -147,6 +148,8 @@ def more_sounds(effect):
     if effect['fx'] in ('open-tear', 'open-months'):  # the same moments as in n_amounts.js
         at = float(opts.get('at') or min(1.2, (effect['end'] - effect['start']) * 0.5))
         return [(at, 'rip'), (at + 0.72, 'thud')] if effect['fx'] == 'open-tear' else [(at, 'flutter')]
+    if effect['fx'] == 'open-place':  # the camera leaves
+        return [(float(t), 'whoosh') for t in str(opts.get('times') or '').split('|')[1:] if t]
     if effect['fx'] == 'open-grow':
         many = len([x for x in str(opts.get('items', '')).split('|') if x.strip()][:4])
         told = [float(t) for t in str(opts.get('times') or '').split('|') if t]

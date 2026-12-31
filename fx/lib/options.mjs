@@ -31,6 +31,7 @@ const COMMON = {
   num: text('the number shown'),
   price: text('the price shown'),
   part: text('what a part is called'),
+  place: text('a place'),
   items: list(),
   lead: text('words before the main word'),
   tag: text('small tag'),
@@ -161,6 +162,9 @@ const SPECIAL = {
   'open-months.to': text('second length; longer adds pages, shorter lets them fall off'),
   'open-months.at': data('second when the number changes; empty: when "to" is said, or after 1.2 seconds'),
   'open-months.color2': color('colour of the extra months'),
+  'open-place.items': list(`2 to 12 spots split by |, each words::person::person or thing. A person is who/pose/mood, such as man/shrug/shock; one or two for each spot. The words: up to 9, *stars* mark the key words. who: ${PEOPLE}, or your own characters. pose: ${MOVES}. mood: ${FEEL}. thing: ${PROPS.join(', ')}`),
+  'open-place.place': choice(['street', 'night', 'road', 'home'], 'where it happens'),
+  'open-place.times': data('seconds when the camera leaves for each spot, split by |; empty shares the time out. In scenes.json the scenes set it'),
   'open-chat.name': text('name at the top of the chat; use a first name nobody can mistake for a real person'),
   'paper-things.items': list(`things split by |, each thing or thing::label. Things: ${PROPS.join(', ')}`),
   'paper-things.colors': {

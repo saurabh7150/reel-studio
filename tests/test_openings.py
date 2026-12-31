@@ -416,3 +416,62 @@ def test_the_sizes_are_true(tmp_path):
     months = dict(text='Hi', **{'from': '2 years', 'to': '2 years'})
     done, _ = draw('months', 1, fx='open-months', start=0, end=4, opts=months)
     assert done.returncode and 'two different lengths' in done.stderr + done.stdout
+
+
+# ---- one take through one place ----
+WALK = 'New shoes, half price! Let us go!\nWait. One question.\nDo they fit in the evening?\nSend this to a friend.'
+
+
+@pytest.mark.parametrize('look', ['paper', 'bold', 'neon', 'class', 'luxe'])
+def test_a_script_becomes_one_take(tmp_path, monkeypatch, look):
+    folder, plan = build(tmp_path, monkeypatch, WALK, look, place='street')
+    takes = [e for e in plan['effects'] if e['fx'] == 'open-place']
+    assert len(takes) == 1 and takes[0]['opts']['items'].count('|') == 3
+    leaves = [float(t) for t in takes[0]['opts']['times'].split('|')]
+    assert leaves == [round(s['start'], 2) for s in plan['scenes']]  # the camera leaves where a cut would be
+    assert not [e for e in plan['effects'] if e['fx'].startswith(('cut-', 'cap-')) or '-rip' in e['fx']]
+    assert [name for _, name in mix.more_sounds(takes[0])] == ['whoosh'] * 3
+    assert not film.validate(folder / 'plan.json')
+
+
+def test_an_amount_between_two_walks_is_a_cut(tmp_path, monkeypatch):
+    text = 'New shoes, half price!\nThe price was 4,000, and I paid 2,400.\nSend this to a friend.\nSee you there.'
+    folder, plan = build(tmp_path, monkeypatch, text, 'paper', place='road')
+    kinds = [e['fx'] for e in plan['effects'] if e['fx'].startswith('open-')]
+    assert kinds == ['open-place', 'open-grow', 'open-place']
+    assert not film.validate(folder / 'plan.json')
+
+
+def test_strangers_in_a_place_are_named(tmp_path, monkeypatch):
+    show = dict(fx='open-place', opts=dict(place='home', items='Hi::gollu/wave/happy'))
+    file = scenes_file(tmp_path, [dict(say='Hi', show=[show])], people=GOLU)
+    monkeypatch.setattr(film, 'stills', lambda *a: 'stills.jpg')
+    made = make.build(file, tmp_path / 'p', 'paper', True, music='none')[0]
+    found = [p for p in film.validate(made) if p['code'] == 'people']
+    assert found and 'gollu' in found[0]['problem'] and 'golu' in found[0]['fix']
+
+
+def test_film_paper_says_that_it_cannot_travel(tmp_path, monkeypatch):
+    with pytest.raises(Stop, match='travelling camera'):
+        build(tmp_path, monkeypatch, WALK, 'film-paper', place='street')
+
+
+def test_a_comma_inside_a_number_is_no_list():
+    assert make.drafts.listed('The price was 4,000, and I paid 2,400') == []
+    assert make.drafts.listed('Photo, script aur time') == ['Photo', 'Script', 'Time']
+
+
+@pytest.mark.slow
+@pytest.mark.skipif(not chrome(), reason='Chrome or fx/node_modules is missing')
+@pytest.mark.parametrize('place', ['street', 'night', 'road', 'home'])
+def test_the_place_fills_the_frame_while_the_camera_travels(tmp_path, place):
+    opts = dict(place=place, times='0|1|2', items='One::man/walk/happy|Two::man/stand/smile::car|Three::friend/wave/happy')
+    (tmp_path / 'plan.json').write_text(json.dumps(dict(duration=3, effects=[dict(fx='open-place', start=0, end=3, opts=opts)])))  # fmt: skip
+    args = [tmp_path / 'plan.json', tmp_path, '--still', '0,1.2,1.3,2.2,2.9', '--scale', '.25']
+    subprocess.run(['node', ROOT / 'fx/render.mjs', *args], check=True, capture_output=True)
+    shots = [cv2.imread(str(f)).astype(int) for f in sorted(tmp_path.glob('t*.jpg'))]
+    assert len(shots) == 5
+    for im in shots:  # no edge of the scenery comes into the picture
+        edges = np.concatenate([im[:, :3], im[:, -3:]], 1).sum(-1)
+        assert (edges < 40).mean() < 0.01  # a car tyre is dark too, a gap is a whole stretch
+    assert np.abs(shots[1] - shots[2]).mean() > 8  # it travels

@@ -78,6 +78,7 @@ The first frame decides whether people stay. Use one of these alone in scene 1. 
 | `open-tear` | `text`: up to 6 words, `from`: "₹2,000", `to`: "₹1,500", `part`: "fees", `cast`: `man::stand::happy::shock` or "" | money that goes missing |
 | `open-grow` | `text`, `items`: `Price::₹800\|You pay::₹1,100` (2 to 4), `thing`: note, coin or bar | amounts to compare |
 | `open-months` | `text`, `from`: "36 months", `to`: "60 months" | longer or shorter |
+| `open-place` | `place`: street, night, road or home, `items`: `Wait. *One question.*::man/stand/shock::friend/stop/calm`, or a thing as the last part | a story told in one take: give every scene in a row one spot with the same `place`; the camera travels, the people walk along |
 
 On `bg-halftone` and `bg-notebook` add `"color": "#1a1024", "hl": "#ff3d2e"`. `open-headline` also works well for later scenes. People, poses, moods and things are listed under the paper effects.
 

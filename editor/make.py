@@ -48,6 +48,7 @@ TOP = {
     'lang': 'language of the voice, such as hi or en',
     'hero': 'paper person who appears most',
     'friend': 'second paper person',
+    'place': 'one take through street, night, road or home, used when a script is turned into scenes',
     'captions': 'false for no captions, or [caption style, {options}]',
     'cuts': 'scene changes to take in turn',
     'sfx_level': 'loudness of the sound effects, 0 to 1',
@@ -135,7 +136,9 @@ def read_scenes(source, look_name, settings):
         data = dict(look=look_name or 'bold')
         data.update({k: v for k, v in settings.items() if v is not None})
         look = look_named(data['look'])
-        found = drafts.from_text(text, look, data.get('hero') or 'man', data.get('friend') or 'woman')
+        if data.get('place') and look.get('film'):
+            raise Stop('The look film-paper has no travelling camera yet', next='choose --look paper')
+        found = drafts.from_text(text, look, data.get('hero') or 'man', data.get('friend') or 'woman', data.get('place'))  # fmt: skip
         data['scenes'] = found
     if look_name:
         data['look'] = look_name
@@ -392,19 +395,23 @@ def with_speech(x, said, begin):
 
 
 def chat_of(scene):
-    """The chat of a scene that shows nothing else, or None."""
+    """The chat, or the place, of a scene that shows nothing else, or None."""
     show = scene['show']
     alone = (
-        len(show) == 1 and show[0]['fx'] == 'open-chat' and not {'start', 'end', 'on', 'for'} & set(show[0])
+        len(show) == 1
+        and show[0]['fx'] in ('open-chat', 'open-place')
+        and not {'start', 'end', 'on', 'for'} & set(show[0])
     )
     return show[0] if alone else None
 
 
 def go_on(entry, x, said, a, b):
-    """The chat of the scene before goes on with the messages of this one."""
+    """The chat of the scene before goes on with the messages of this one, or the camera travels on to its spots."""
 
     def times(opts, start, end, said):
         many = len(str(opts['items']).split('|'))
+        if entry['fx'] == 'open-place':  # the camera leaves where a cut would have been
+            return [(end - start) * k / many for k in range(many)]
         told = with_speech(dict(fx='open-chat', opts={**opts, 'times': ''}), said, start).get('times')
         if told:
             return [float(t) for t in told.split('|')]
@@ -435,7 +442,7 @@ def make_plan(data, words, owner, cuts, seconds, music, facts, voice, card=None,
         info.append(dict(say=s['say'], start=a, end=b))
         chat = chat_of(s)
         same = lambda x: {k: v for k, v in (x.get('opts') or {}).items() if k not in ('items', 'times')}
-        if talk and chat and same(chat) == talk[1] and s.get('cut') in (None, 'none'):
+        if talk and chat and (chat['fx'], same(chat)) == talk[1] and s.get('cut') in (None, 'none'):
             go_on(talk[0], chat, said, a, b)
             next(e for e in reversed(effects) if e['fx'].startswith('bg-'))['end'] = b
             hidden.append((a, b))
@@ -482,7 +489,7 @@ def make_plan(data, words, owner, cuts, seconds, music, facts, voice, card=None,
             if chat:
                 entry['opts'] = dict(entry['opts'])
                 entry['said'] = said
-                talk = (entry, same(chat))
+                talk = (entry, (chat['fx'], same(chat)))
             t = max(t, start) + 0.15
         if s.get('captions') is False or any(
             x['fx'] in look.get('own_words', []) or x['fx'].startswith('open-') for x in s['show']
@@ -651,6 +658,7 @@ def main():
     )
     p.add_argument('--friend', help='the second person')
     p.add_argument('--people', help='people.json: your own characters, see docs/characters.md')
+    p.add_argument('--place', choices=['street', 'night', 'road', 'home'], help='one take: the camera travels through this place, the people walk along')  # fmt: skip
     p.add_argument('--stills', action='store_true', help='stop after the plan and the pictures')
     p.add_argument('--draft', action='store_true', help='half size and quick, to judge timing')
     p.add_argument('--looks', action='store_true', help='list the looks')
@@ -670,7 +678,7 @@ def main():
         project = source if source.is_dir() else source.parent
     else:
         project = Path('make-out')
-    made, checks = build(source, project, a.look, a.stills, a.draft, voice=a.voice, voice_words=a.voice_words, lang=a.lang, music=a.music, hero=a.hero, friend=a.friend, brand=a.brand, people=a.people)  # fmt: skip
+    made, checks = build(source, project, a.look, a.stills, a.draft, voice=a.voice, voice_words=a.voice_words, lang=a.lang, music=a.music, hero=a.hero, friend=a.friend, brand=a.brand, people=a.people, place=a.place)  # fmt: skip
     files = dict(scenes=project / 'scenes.json', plan=project / 'plan.json', stills=project / 'stills.jpg')
     if a.stills:
         problems = film.validate(made)

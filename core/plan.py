@@ -95,6 +95,9 @@ def _mean(word, options):
 def shown_text(entry, known):
     """The words this effect puts on screen: {option: text}."""
     opts = entry.get('opts') or {}
+    if entry.get('fx') == 'open-place' and opts.get('items'):  # people and things are no words
+        words = '|'.join(s.split('::')[0] for s in str(opts['items']).split('|'))
+        opts = {**opts, 'items': words}
     return {
         k: str(opts.get(k, o['default']))
         for k, o in known['options'].items()
@@ -409,6 +412,9 @@ class Checker:
         for i, e in good:
             opts = e.get('opts') or {}
             casts = [opts.get('cast')] + ([opts.get('items')] if e['fx'] == 'open-talk' else [])
+            if e['fx'] == 'open-place':  # words::who/pose/mood::thing
+                parts = [q for s in str(opts.get('items')).split('|') for q in s.split('::')[1:] if '/' in q]
+                casts.append('|'.join(q.split('/')[0] for q in parts))
             for name in dict.fromkeys(n for c in casts if c for n in strangers(c, own)):
                 fix = _mean(name, [*LIKE, *own]) or 'there are: ' + ', '.join([*LIKE, *own])
                 self.add(

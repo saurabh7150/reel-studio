@@ -1,6 +1,6 @@
 # Effects and caption styles
 
-229 in all. Made by `node fx/catalog.mjs --write`; don't edit by hand.
+230 in all. Made by `node fx/catalog.mjs --write`; don't edit by hand.
 
 Search instead of reading it all: `python studio.py effects money`. Exact options with limits: `python studio.py describe tight-type`.
 
@@ -235,6 +235,7 @@ Search instead of reading it all: `python studio.py effects money`. Exact option
 | `open-headline` | first words of a reel | The whole hook in huge letters from the very first frame; the key words get a marker stroke, people or a thing stand under it | `text` `color` `hl` `cast` `item` `font` |  |
 | `open-months` | how long it takes: more or fewer months | Every month is a small calendar page, twelve in a row: extra months drop in one by one, or months that are saved fall off | `text` `from` `to` `at` `color` `hl` `color2` |  |
 | `open-number` | a surprising number | One enormous number from the first frame, cracks shoot out behind it, the line that explains it above and below | `text` `lead` `label` `color` `hl` |  |
+| `open-place` | a story that goes on in one place | One take: the camera travels along a street, a road or through rooms from one spot to the next, and whoever is in both spots walks along | `items` `place` `times` `color` `hl` |  |
 | `open-strike` | a common belief that is wrong | What everybody says stands there in full, then a brush crosses it out and the truth slams over it | `text` `label` `color` `hl` `at` |  |
 | `open-talk` | two people disagree, ask, answer | Two paper people close up; a bubble shows what one of them says, the mouth moves with it, the other one reacts, then answers | `items` `cast` `times` `color` `hl` `size` |  |
 | `open-tear` | money that goes missing: fees, tax, a cut | A huge note with the amount on it; the share that goes gets torn off at its true size, and the note shows what is left | `text` `from` `to` `part` `cast` `at` `color` `hl` `note` |  |

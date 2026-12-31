@@ -1,6 +1,6 @@
 # Effects engine
 
-229 effects, backgrounds, transitions and caption styles, written as web pages that are drawn frame by frame. The same second always gives the same picture, so a still shows exactly what the film will show.
+230 effects, backgrounds, transitions and caption styles, written as web pages that are drawn frame by frame. The same second always gives the same picture, so a still shows exactly what the film will show.
 
 When a filmed clip is used, the person can be cut out of the background. That is how words sit behind a head. The studio cuts out only the frames where an effect needs it, because this is slow work.
 

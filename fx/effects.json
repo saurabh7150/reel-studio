@@ -4957,6 +4957,50 @@
   }
  },
  {
+  "id": "open-place",
+  "group": "opening",
+  "say": "a story that goes on in one place",
+  "does": "One take: the camera travels along a street, a road or through rooms from one spot to the next, and whoever is in both spots walks along",
+  "kind": "camera",
+  "needs_footage": false,
+  "uses_cutout": false,
+  "file": "fx/web/fx/o_places.js",
+  "options": {
+   "items": {
+    "kind": "list",
+    "shown": true,
+    "help": "2 to 12 spots split by |, each words::person::person or thing. A person is who/pose/mood, such as man/shrug/shock; one or two for each spot. The words: up to 9, *stars* mark the key words. who: man, uncle, boss, friend, woman, girlfriend, lady, grandma, boy, girl, or your own characters. pose: stand, talk, point, show, cheer, worry, think, stop, wave, shrug, walk, hold. mood: happy, smile, shock, worried, angry, calm. thing: car, bike, house, shop, tree, sun, moon, cloud, coin, note, cash, piggy, bag, phone, laptop, clock, calendar, lock, key, magnifier, bulb, heart, star, trophy, chart, target, rocket, plane, gift, letter, book, cup, bell, megaphone, camera, fire, scissors, check, cross, question, plant, umbrella, food",
+    "default": "Shoes, *half price!*::man/cheer/happy::shop|Wait. One question.::man/shrug/shock::friend/stop/calm|*Then* you buy.::friend/show/smile::bag"
+   },
+   "place": {
+    "kind": "choice",
+    "choices": [
+     "street",
+     "night",
+     "road",
+     "home"
+    ],
+    "help": "where it happens",
+    "default": "street"
+   },
+   "times": {
+    "kind": "data",
+    "help": "seconds when the camera leaves for each spot, split by |; empty shares the time out. In scenes.json the scenes set it",
+    "default": ""
+   },
+   "color": {
+    "kind": "color",
+    "help": "main colour",
+    "default": "#ffffff"
+   },
+   "hl": {
+    "kind": "color",
+    "help": "highlight colour",
+    "default": "#ffd400"
+   }
+  }
+ },
+ {
   "id": "open-strike",
   "group": "opening",
   "say": "a common belief that is wrong",

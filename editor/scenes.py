@@ -99,7 +99,7 @@ def split_script(text):
 def listed(line):
     """The items of a spoken list: "photo, script aur time" -> [photo, script, time]"""
     body = re.split(r'[:–]\s', line)[-1]
-    parts = [tidy(p) for p in re.split(r',\s*|\s+(?:aur|and|or|ya)\s+', body)]
+    parts = [tidy(p) for p in re.split(r',(?!\d)\s*|\s+(?:aur|and|or|ya)\s+', body)]
     parts = [re.sub(r'^(aur|and|or|ya|bas|sirf|just)\s+', '', p, flags=re.I) for p in parts if p]
     if len(parts) >= 3 and all(len(p.split()) <= 4 for p in parts):
         return [p[:1].upper() + p[1:] for p in parts[:5]]
@@ -262,6 +262,9 @@ def paper_scene(line, kind, timed, k, look, hero, friend):
     ]  # fmt: skip
 
 
+AMOUNTS = ('open-tear', 'open-grow', 'open-months')
+
+
 def two_amounts(line, kind, ink, hero, friend):
     """Two amounts set against each other are drawn as things: a torn note, piles, months. None when there aren't two."""
     if kind == 'list':
@@ -323,7 +326,31 @@ def graphic_scene(line, kind, timed, k, look, used, hero='man', friend='woman'):
     return back, back_opts, [show]
 
 
-def from_text(text, look, hero='man', friend='woman'):
+def spot(line, kind, k, last, hero, friend):
+    """One spot of a place the camera travels through, see open-place: words::who/pose/mood::thing"""
+    slash = lambda who: who.replace('::', '/')
+    first, second = openings.faces(line, hero, friend)
+    thing = openings.thing_in(line)
+    if last:
+        who = [f'{hero}/cheer/happy', f'{friend}/wave/happy']
+    elif thing and k % 2 == 0:
+        who = [slash(first), thing]
+    elif k % 3 == 2:  # now and then the hero is alone, so that not every spot is built the same
+        who = [f'{hero}/point/smile' if first.endswith('cheer::happy') else slash(first)]
+    elif {plain(w) for w in line.split()} & {'wait', 'ruk', 'ruko', 'rukiye', 'stop'}:
+        who = [f'{hero}/stand/shock', f'{friend}/stop/calm']
+    elif k and first.endswith('cheer::happy'):  # nothing wrong and nothing asked: they take turns explaining
+        who = (
+            [f'{hero}/think/calm', f'{friend}/talk/smile']
+            if k % 2
+            else [f'{hero}/show/happy', f'{friend}/stand/smile']
+        )
+    else:
+        who = [slash(first), slash(second)]
+    return '::'.join([openings.headline(line, 9), *who])
+
+
+def from_text(text, look, hero='man', friend='woman', place=None):
     lines = split_script(text)
     out, used = [], {}
     for k, spoken in enumerate(lines):
@@ -336,6 +363,9 @@ def from_text(text, look, hero='man', friend='woman'):
         if k == 0 and not look.get('film'):  # the first scene decides whether anybody sees the second
             chosen = openings.options(line, look, hero, friend)[0]
             back, opts, show = chosen.get('bg', back), chosen.get('bg_opts', opts), chosen['show']
+        if place and show[0]['fx'] not in AMOUNTS and kind != 'list':
+            item = spot(line, kind, k, k == len(lines) - 1, hero, friend)
+            back, opts, show = 'bg-gradient', {}, [dict(fx='open-place', opts=dict(items=item, place=place))]
         scene = dict(say=line, bg=back, show=show)  # the stars stay: captions colour those words
         if '[' in spoken:
             scene['speak'] = spoken.replace('*', '')
