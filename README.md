@@ -59,6 +59,7 @@ The AI reads [AGENTS.md](AGENTS.md) by itself, and finds eight short job guides.
 | `make` | a script or an idea | a reel with nobody on screen, in one of 6 looks: paper-cut, film paper, comic, neon, chalkboard, gold |
 | `openings` | a reel from `make` | several versions of its first 3 seconds, side by side, to pick from |
 | `hookcheck` | any finished reel | what makes people leave early: a slow or empty start, a picture that stands still |
+| `crossing` | any finished reel | the moments when something passes in front of a face or of words, as marked pictures |
 | `clips` | a long video | its best parts as vertical clips, with a score and reasons |
 | `reframe` | a wide video | 9:16 that follows the person who speaks |
 | `style` | a reel you like | its rhythm, colours and caption place as a look of your own |

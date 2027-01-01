@@ -21,6 +21,7 @@ python studio.py COMMAND --help
 | a long podcast or webinar | `clips long.mp4 --list` | a short clip: use `reel` |
 | a better first 3 seconds for a reel from `make` | `openings PROJECT`, then `--pick N` | talking reels |
 | to know if a film holds people at the start | `hookcheck FILM` | whether the words are interesting |
+| to know if something flies over a face or a label | `crossing FILM --pictures`, then open `crossing.jpg` | the first moments after a cut, a travelling camera |
 | their logo and web address in the reel | `make ... --brand brand.json`, see `docs/brand.md` | |
 | a story told in one take: the camera travels, the characters walk along | `make script.txt --look paper --place street`, see `docs/scenes-format.md` | lists and hard numbers |
 | the same characters in every reel, a dialogue, a ringing phone or a chat story | `make ... --people people.json`, see `docs/characters.md` | real people who have not agreed |

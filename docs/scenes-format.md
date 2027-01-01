@@ -82,7 +82,7 @@ Transitions: `paper-rip`, `paper-sheets`, `paper-strips`, `paper-scissors`, `pap
 
 Most people who leave do so before three seconds, so scene 1 is complete and moving in its first frame. These effects are made for it: `open-headline` (words with people or a thing), `open-number`, `open-strike` (a belief, then the answer), `open-versus` (two claims), `open-chat` (messages), `open-talk` (two people talk), `open-call` (a ringing phone), and for amounts `open-tear`, `open-grow` and `open-months`. They work in later scenes too. With a voice, the messages, the strike and the amounts wait for the words.
 
-`python studio.py openings PROJECT` draws every opening that fits your first line, side by side. `--pick 2` puts number 2 into `scenes.json`. `python studio.py hookcheck PROJECT` measures the finished film.
+`python studio.py openings PROJECT` draws every opening that fits your first line, side by side. `--pick 2` puts number 2 into `scenes.json`. `python studio.py hookcheck PROJECT` measures the finished film. `python studio.py crossing PROJECT --pictures` saves marked pictures of the moments when something passes in front of a face or of words; stills miss those.
 
 ## One take through one place
 

@@ -14,7 +14,7 @@ description: Make a vertical reel with nobody on screen, from an idea or a scrip
 7. Characters who come back, a dialogue, a ringing phone or a chat story: `docs/characters.md`.
 8. Logo and web address, if wanted: `--brand brand.json` (`docs/brand.md`).
 9. Voice, if wanted: `--voice voice.mp3 --lang hi` (add `--voice-words times.json` when word times came with it), or `--voice elevenlabs:VOICE_ID` (uses the person's paid account, so ask first). Without a voice the captions carry the reel.
-10. `python studio.py make projects/NAME`. All checks must say ok. Then `python studio.py hookcheck projects/NAME`: fix what it names. Look at frames of the film.
+10. `python studio.py make projects/NAME`. All checks must say ok. Then `python studio.py hookcheck projects/NAME`: fix what it names. When it says something is in the way, `python studio.py crossing projects/NAME --pictures` and open `crossing.jpg`. Look at frames of the film.
 11. `python studio.py finish projects/NAME`.
 
 `make` writes `plan.json` new each time, so change `scenes.json`, not `plan.json`.

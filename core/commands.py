@@ -86,6 +86,12 @@ COMMANDS = {
         tool='editor/hookcheck.py',
         example='hookcheck projects/talk-reel',
     ),
+    'crossing': dict(
+        group='project',
+        does='find what passes in front of a face or of words while it moves; stills miss it',
+        tool='editor/crossing.py',
+        example='crossing projects/talk-reel --pictures',
+    ),
     'confirm': dict(
         group='project',
         does='say that a person listened and these numbers are right',

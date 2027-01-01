@@ -10,7 +10,8 @@ has no such fault. That is not a promise: whether the words are interesting, onl
 The rule for words was set on 19 published reels of one account: all 8 whose large words came 0.6 s or later lost
 at least 75% of the viewers before three seconds (middle 80%). The other 11 lost 52 to 78% (middle 67%), and the best
 of them had no large words at all but real people. That is a link in a few reels, not a proof.
-In the whole film it finds the longest stretch that is nearly empty, and the longest that stands still.
+In the whole film it finds the longest stretch that is nearly empty, the longest that stands still, and anything
+that passes in front of a face or of words (`crossing` shows those as pictures).
 """
 
 import argparse
@@ -34,9 +35,9 @@ BARE = 0.15  # share of the picture with something in it; below this it looks em
 STILL = 3.0  # a picture that stands still longer than this loses people
 
 
-def pictures(film, seconds, fps=1 / STEP, start=0.0):
+def pictures(film, seconds, fps=1 / STEP, start=0.0, size=SIZE):
     """Small pictures of a film, `fps` a second, as (n, height, width, 3)."""
-    w, h = SIZE
+    w, h = size
     raw = subprocess.run(
         ['ffmpeg', '-v', 'error', '-ss', str(start), '-t', f'{seconds:.3f}', '-i', str(film)]
         + ['-vf', f'fps={fps:.4f}:round=down:start_time=0,scale={w}:{h}:force_original_aspect_ratio=increase:flags=area,crop={w}:{h}']  # fmt: skip
@@ -216,6 +217,9 @@ def check(path, whole=True):
                 fix='' if length <= STILL else 'cut sooner there, or add movement',
             )
         )
+        import crossing
+
+        rows.append(crossing.row(crossing.check(film)[1]))
     return film, rows
 
 
